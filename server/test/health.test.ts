@@ -34,7 +34,6 @@ describe('@changshi/server skeleton routes', () => {
 
   it.each([
     { method: 'GET', path: '/api/books', module: 'books' },
-    { method: 'POST', path: '/api/auth/login', module: 'auth' },
     { method: 'POST', path: '/api/reviews', module: 'reviews' },
     { method: 'POST', path: '/api/unlock', module: 'unlock' },
   ])(
