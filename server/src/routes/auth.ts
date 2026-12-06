@@ -263,24 +263,53 @@ function isUniqueViolation(error: unknown): boolean {
   return record.code === '23505' || record.cause?.code === '23505';
 }
 
+type DbTransaction = Parameters<Parameters<Database['transaction']>[0]>[0];
+
 type CodeVerifyResult =
   | { readonly ok: true }
   | { readonly ok: false; readonly error: string; readonly message: string };
 
-async function verifyEmailCode(
-  database: Database,
+type RegisterTxOutcome =
+  | {
+      readonly status: 201;
+      readonly user: { id: string; email: string; createdAt: Date };
+      readonly sessionToken: string;
+    }
+  | {
+      readonly status: 400 | 409;
+      readonly error: string;
+      readonly message: string;
+    };
+
+type ResetPasswordTxOutcome =
+  | { readonly status: 200 }
+  | { readonly status: 400; readonly error: string; readonly message: string };
+
+async function lockEmailCodeScope(
+  tx: DbTransaction,
+  email: string,
+  purpose: EmailCodePurpose,
+): Promise<void> {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtext('email_code'), hashtext(${`${email}:${purpose}`}))`,
+  );
+}
+
+async function verifyLockedEmailCode(
+  tx: DbTransaction,
   email: string,
   purpose: EmailCodePurpose,
   code: string,
   now: Date,
   secret: string,
 ): Promise<CodeVerifyResult> {
-  const rows = await database
+  const rows = await tx
     .select()
     .from(emailCode)
     .where(and(eq(emailCode.email, email), eq(emailCode.purpose, purpose)))
     .orderBy(desc(emailCode.createdAt), desc(emailCode.id))
-    .limit(1);
+    .limit(1)
+    .for('update');
 
   const latest = rows[0];
   if (!latest) {
@@ -309,7 +338,7 @@ async function verifyEmailCode(
 
   const candidateHash = hashVerificationCode(email, purpose, code, secret);
   if (!verifyHexHashEqual(latest.codeHash, candidateHash)) {
-    const updated = await database
+    const updated = await tx
       .update(emailCode)
       .set({ attempts: sql`${emailCode.attempts} + 1` })
       .where(eq(emailCode.id, latest.id))
@@ -395,9 +424,9 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
         );
       }
 
-      const limit = rateLimiter.checkSendCode(email, now.getTime());
-      if (!limit.allowed) {
-        c.header('Retry-After', String(limit.retryAfterSeconds));
+      const reservation = rateLimiter.reserveSendCode(email, now.getTime());
+      if (!reservation.allowed) {
+        c.header('Retry-After', String(reservation.retryAfterSeconds));
         return c.json(
           {
             error: 'RATE_LIMITED',
@@ -418,19 +447,24 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
         now.getTime() + EMAIL_CODE_TTL_SECONDS * 1000,
       );
 
-      const inserted = await database
-        .insert(emailCode)
-        .values({
-          email,
-          purpose: body.purpose,
-          codeHash,
-          attempts: 0,
-          expiresAt,
-          createdAt: now,
-        })
-        .returning({ id: emailCode.id });
-
-      const insertedId = inserted[0]?.id;
+      let insertedId: string | undefined;
+      try {
+        const inserted = await database
+          .insert(emailCode)
+          .values({
+            email,
+            purpose: body.purpose,
+            codeHash,
+            attempts: 0,
+            expiresAt,
+            createdAt: now,
+          })
+          .returning({ id: emailCode.id });
+        insertedId = inserted[0]?.id;
+      } catch (error) {
+        reservation.rollback();
+        throw error;
+      }
 
       try {
         await sendVerificationEmail(
@@ -446,6 +480,7 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
           },
         );
       } catch {
+        reservation.rollback();
         if (insertedId) {
           await database.delete(emailCode).where(eq(emailCode.id, insertedId));
         }
@@ -457,8 +492,6 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
           503,
         );
       }
-
-      rateLimiter.recordSendCode(email, now.getTime());
 
       return c.json(
         {
@@ -474,49 +507,48 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
       const email = normalizeEmail(body.email);
       const now = getNow();
 
-      const existing = await database
-        .select({ id: appUser.id })
-        .from(appUser)
-        .where(eq(appUser.email, email))
-        .limit(1);
-
-      if (existing[0]) {
-        return c.json(
-          {
-            error: 'EMAIL_ALREADY_REGISTERED',
-            message: '该邮箱已注册，请直接登录',
-          },
-          409,
-        );
-      }
-
-      const codeCheck = await verifyEmailCode(
-        database,
-        email,
-        'register',
-        body.code,
-        now,
-        config.SESSION_SECRET,
-      );
-      if (!codeCheck.ok) {
-        return c.json(
-          {
-            error: codeCheck.error,
-            message: codeCheck.message,
-          },
-          400,
-        );
-      }
-
-      const passwordHash = await hashPassword(body.password);
-      const sessionToken = generateSessionToken();
-      const tokenHash = hashSessionToken(sessionToken, config.SESSION_SECRET);
-
-      let createdUser:
-        | { id: string; email: string; createdAt: Date }
-        | undefined;
+      let outcome: RegisterTxOutcome;
       try {
-        createdUser = await database.transaction(async (tx) => {
+        outcome = await database.transaction<RegisterTxOutcome>(async (tx) => {
+          await lockEmailCodeScope(tx, email, 'register');
+
+          const existing = await tx
+            .select({ id: appUser.id })
+            .from(appUser)
+            .where(eq(appUser.email, email))
+            .limit(1);
+
+          if (existing[0]) {
+            return {
+              status: 409,
+              error: 'EMAIL_ALREADY_REGISTERED',
+              message: '该邮箱已注册，请直接登录',
+            };
+          }
+
+          const codeCheck = await verifyLockedEmailCode(
+            tx,
+            email,
+            'register',
+            body.code,
+            now,
+            config.SESSION_SECRET,
+          );
+          if (!codeCheck.ok) {
+            return {
+              status: 400,
+              error: codeCheck.error,
+              message: codeCheck.message,
+            };
+          }
+
+          const passwordHash = await hashPassword(body.password);
+          const sessionToken = generateSessionToken();
+          const tokenHash = hashSessionToken(
+            sessionToken,
+            config.SESSION_SECRET,
+          );
+
           const insertedUsers = await tx
             .insert(appUser)
             .values({
@@ -548,7 +580,11 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
             lastSeenAt: now,
           });
 
-          return user;
+          return {
+            status: 201,
+            user,
+            sessionToken,
+          };
         });
       } catch (error) {
         if (isUniqueViolation(error)) {
@@ -563,12 +599,22 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
         throw error;
       }
 
-      setSessionCookie(c, sessionToken, config);
+      if (outcome.status !== 201) {
+        return c.json(
+          {
+            error: outcome.error,
+            message: outcome.message,
+          },
+          outcome.status,
+        );
+      }
+
+      setSessionCookie(c, outcome.sessionToken, config);
 
       return c.json(
         {
           ok: true as const,
-          user: toAuthUser(createdUser, false),
+          user: toAuthUser(outcome.user, false),
         },
         201,
       );
@@ -579,13 +625,13 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
       const clientIp = getClientIp(c);
       const now = getNow();
 
-      const limit = rateLimiter.checkLoginAttempt(
+      const reservation = rateLimiter.reserveLoginAttempt(
         email,
         clientIp,
         now.getTime(),
       );
-      if (!limit.allowed) {
-        c.header('Retry-After', String(limit.retryAfterSeconds));
+      if (!reservation.allowed) {
+        c.header('Retry-After', String(reservation.retryAfterSeconds));
         return c.json(
           {
             error: 'RATE_LIMITED',
@@ -595,32 +641,47 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
         );
       }
 
-      const rows = await database
-        .select({
-          id: appUser.id,
-          email: appUser.email,
-          passwordHash: appUser.passwordHash,
-          createdAt: appUser.createdAt,
-          entitlementSku: entitlement.sku,
-        })
-        .from(appUser)
-        .leftJoin(
-          entitlement,
-          and(
-            eq(entitlement.userId, appUser.id),
-            eq(entitlement.sku, PHASE1_ENTITLEMENT_SKU),
-          ),
-        )
-        .where(eq(appUser.email, email))
-        .limit(1);
+      let row:
+        | {
+            id: string;
+            email: string;
+            passwordHash: string;
+            createdAt: Date;
+            entitlementSku: string | null;
+          }
+        | undefined;
+      let passwordValid = false;
 
-      const row = rows[0];
-      const passwordValid = row
-        ? await verifyPassword(row.passwordHash, body.password)
-        : false;
+      try {
+        const rows = await database
+          .select({
+            id: appUser.id,
+            email: appUser.email,
+            passwordHash: appUser.passwordHash,
+            createdAt: appUser.createdAt,
+            entitlementSku: entitlement.sku,
+          })
+          .from(appUser)
+          .leftJoin(
+            entitlement,
+            and(
+              eq(entitlement.userId, appUser.id),
+              eq(entitlement.sku, PHASE1_ENTITLEMENT_SKU),
+            ),
+          )
+          .where(eq(appUser.email, email))
+          .limit(1);
+
+        row = rows[0];
+        passwordValid = row
+          ? await verifyPassword(row.passwordHash, body.password)
+          : false;
+      } catch (error) {
+        reservation.rollback();
+        throw error;
+      }
 
       if (!row || !passwordValid) {
-        rateLimiter.recordLoginFailure(email, clientIp, now.getTime());
         return c.json(
           {
             error: 'INVALID_CREDENTIALS',
@@ -630,6 +691,7 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
         );
       }
 
+      reservation.rollback();
       rateLimiter.resetLoginFailures(email, clientIp);
 
       const sessionToken = generateSessionToken();
@@ -674,59 +736,71 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
       const email = normalizeEmail(body.email);
       const now = getNow();
 
-      const existing = await database
-        .select({ id: appUser.id })
-        .from(appUser)
-        .where(eq(appUser.email, email))
-        .limit(1);
+      const outcome = await database.transaction<ResetPasswordTxOutcome>(
+        async (tx) => {
+          await lockEmailCodeScope(tx, email, 'reset');
 
-      const user = existing[0];
-      if (!user) {
-        return c.json(
-          {
-            error: 'INVALID_CODE',
-            message: '验证码无效或已过期',
-          },
-          400,
-        );
-      }
+          const existing = await tx
+            .select({ id: appUser.id })
+            .from(appUser)
+            .where(eq(appUser.email, email))
+            .limit(1);
 
-      const codeCheck = await verifyEmailCode(
-        database,
-        email,
-        'reset',
-        body.code,
-        now,
-        config.SESSION_SECRET,
-      );
-      if (!codeCheck.ok) {
-        return c.json(
-          {
-            error: codeCheck.error,
-            message: codeCheck.message,
-          },
-          400,
-        );
-      }
+          const user = existing[0];
+          if (!user) {
+            return {
+              status: 400,
+              error: 'INVALID_CODE',
+              message: '验证码无效或已过期',
+            };
+          }
 
-      const passwordHash = await hashPassword(body.newPassword);
-
-      await database.transaction(async (tx) => {
-        await tx
-          .update(appUser)
-          .set({ passwordHash })
-          .where(eq(appUser.id, user.id));
-
-        await tx
-          .delete(deviceSession)
-          .where(eq(deviceSession.userId, user.id));
-
-        await tx
-          .delete(emailCode)
-          .where(
-            and(eq(emailCode.email, email), eq(emailCode.purpose, 'reset')),
+          const codeCheck = await verifyLockedEmailCode(
+            tx,
+            email,
+            'reset',
+            body.code,
+            now,
+            config.SESSION_SECRET,
           );
-      });
+          if (!codeCheck.ok) {
+            return {
+              status: 400,
+              error: codeCheck.error,
+              message: codeCheck.message,
+            };
+          }
+
+          const passwordHash = await hashPassword(body.newPassword);
+
+          await tx
+            .update(appUser)
+            .set({ passwordHash })
+            .where(eq(appUser.id, user.id));
+
+          await tx
+            .delete(deviceSession)
+            .where(eq(deviceSession.userId, user.id));
+
+          await tx
+            .delete(emailCode)
+            .where(
+              and(eq(emailCode.email, email), eq(emailCode.purpose, 'reset')),
+            );
+
+          return { status: 200 };
+        },
+      );
+
+      if (outcome.status !== 200) {
+        return c.json(
+          {
+            error: outcome.error,
+            message: outcome.message,
+          },
+          outcome.status,
+        );
+      }
 
       clearSessionCookie(c, config);
 

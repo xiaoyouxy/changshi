@@ -325,6 +325,8 @@ export function createReviewsRoutes(deps: ReviewsRoutesDeps = {}) {
               .select({
                 userId: reviewLog.userId,
                 questionId: reviewLog.questionId,
+                rating: reviewLog.rating,
+                reviewedAt: reviewLog.reviewedAt,
               })
               .from(reviewLog)
               .where(eq(reviewLog.id, body.id))
@@ -334,7 +336,9 @@ export function createReviewsRoutes(deps: ReviewsRoutesDeps = {}) {
             if (
               !existing ||
               existing.userId !== user.id ||
-              existing.questionId !== body.questionId
+              existing.questionId !== body.questionId ||
+              existing.rating !== body.rating ||
+              existing.reviewedAt.getTime() !== reviewedAt.getTime()
             ) {
               return {
                 status: 409,
@@ -618,6 +622,8 @@ export function createProgressRoutes(deps: ProgressRoutesDeps = {}) {
           const updatedCard = {
             ...existingCard,
             dueAt: update.newDueAt,
+            deferredAt: now.toISOString(),
+            deferredUntil: update.newDueAt.toISOString(),
           };
           const serialized = serializeFsrsCard(updatedCard);
           updatedRows.push({

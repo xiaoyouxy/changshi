@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { PAID_TRIAL_LIMIT } from '@changshi/shared/queue';
 import {
   ApiErrorSchema,
   BookQuestionsResponseSchema,
@@ -12,6 +13,7 @@ import {
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
+import { hc } from 'hono/client';
 import postgres from 'postgres';
 import {
   afterAll,
@@ -28,7 +30,7 @@ import {
   parseGenerateCodesArgs,
 } from '../scripts/generate-codes.js';
 import { loadCuratedDataset, seedCuratedDataset } from '../scripts/seed.js';
-import { createApp } from '../src/app.js';
+import { type AppType, createApp } from '../src/app.js';
 import * as schema from '../src/db/schema.js';
 import { parseEnv } from '../src/env.js';
 import {
@@ -49,7 +51,6 @@ import type { Database } from '../src/middleware/session.js';
 import {
   buildBookQuestionsEtag,
   ifNoneMatchMatches,
-  PAID_BOOK_TRIAL_LIMIT,
 } from '../src/routes/books.js';
 import { UnlockRateLimiter } from '../src/routes/unlock.js';
 
@@ -348,7 +349,7 @@ describe('books, revisions, and unlock HTTP routes (PostgreSQL)', () => {
       access: 'paid',
       questionCount: 20,
       revisedCount: 1,
-      trialLimit: PAID_BOOK_TRIAL_LIMIT,
+      trialLimit: PAID_TRIAL_LIMIT,
       unlocked: false,
     });
   });
@@ -358,7 +359,7 @@ describe('books, revisions, and unlock HTTP routes (PostgreSQL)', () => {
       .filter((q) => q.bookId === '02-law')
       .sort((a, b) => a.id.localeCompare(b.id));
     expect(lawQuestions).toHaveLength(20);
-    const lockedOutQuestions = lawQuestions.slice(PAID_BOOK_TRIAL_LIMIT);
+    const lockedOutQuestions = lawQuestions.slice(PAID_TRIAL_LIMIT);
     expect(lockedOutQuestions).toHaveLength(10);
 
     const guestRes = await testApp.request('/api/books/02-law/questions');
@@ -710,5 +711,272 @@ describe('books, revisions, and unlock HTTP routes (PostgreSQL)', () => {
       body: JSON.stringify({ code: generateActivationCode() }),
     });
     expect(afterWindow.status).toBe(404);
+  });
+
+  it('never leaks paid #11+ questions via /api/revisions/samples and leads with free-book samples', async () => {
+    const lawQuestions = fixturesQuestions
+      .filter((q) => q.bookId === '02-law')
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const lockedQuestion = lawQuestions[PAID_TRIAL_LIMIT]!;
+    const secretRevisionId = 'rev-paid-locked-leak-probe';
+    const secretMarker = 'PAYWALL_LEAK_PROBE_REASON_XYZ';
+
+    await testDb.insert(schema.questionRevision).values({
+      id: secretRevisionId,
+      questionId: lockedQuestion.id,
+      kind: 'law',
+      field: 'explanation',
+      before: 'old',
+      after: 'new',
+      reason: secretMarker,
+      basis: '测试法条依据',
+      basisUrl: null,
+      createdAt: new Date('2026-12-07T00:00:00.000Z'),
+    });
+
+    try {
+      const resWithFree = await testApp.request('/api/revisions/samples');
+      expect(resWithFree.status).toBe(200);
+      const rawWithFree = await resWithFree.text();
+      const bodyWithFree = RevisionSamplesResponseSchema.parse(
+        JSON.parse(rawWithFree),
+      );
+      expect(bodyWithFree.samples).toHaveLength(3);
+      expect(bodyWithFree.samples.every((s) => s.bookId === '01-trial')).toBe(
+        true,
+      );
+      expect(rawWithFree).not.toContain(lockedQuestion.id);
+      expect(rawWithFree).not.toContain(lockedQuestion.stem);
+      expect(rawWithFree).not.toContain(secretMarker);
+
+      const savedRevisions = await testDb
+        .select()
+        .from(schema.questionRevision);
+      const freeQuestionIds = new Set(
+        fixturesQuestions
+          .filter((q) => q.bookId === '01-trial')
+          .map((q) => q.id),
+      );
+      const removedFreeRevisions = savedRevisions.filter((r) =>
+        freeQuestionIds.has(r.questionId),
+      );
+      for (const rev of removedFreeRevisions) {
+        await testDb
+          .delete(schema.questionRevision)
+          .where(eq(schema.questionRevision.id, rev.id));
+      }
+
+      try {
+        const resPaidOnly = await testApp.request('/api/revisions/samples');
+        expect(resPaidOnly.status).toBe(200);
+        const rawPaidOnly = await resPaidOnly.text();
+        const bodyPaidOnly = RevisionSamplesResponseSchema.parse(
+          JSON.parse(rawPaidOnly),
+        );
+        expect(bodyPaidOnly.samples.length).toBeGreaterThan(0);
+        expect(
+          bodyPaidOnly.samples.some((s) => s.questionId === lockedQuestion.id),
+        ).toBe(false);
+        expect(rawPaidOnly).not.toContain(lockedQuestion.id);
+        expect(rawPaidOnly).not.toContain(lockedQuestion.stem);
+        expect(rawPaidOnly).not.toContain(secretMarker);
+      } finally {
+        if (removedFreeRevisions.length > 0) {
+          await testDb
+            .insert(schema.questionRevision)
+            .values(removedFreeRevisions)
+            .onConflictDoNothing();
+        }
+      }
+    } finally {
+      await testDb
+        .delete(schema.questionRevision)
+        .where(eq(schema.questionRevision.id, secretRevisionId));
+    }
+  });
+
+  it('infers string version query in hc<AppType> and requires matching ETag (no ?version= 304) for paid books', async () => {
+    const client = hc<AppType>('http://localhost', {
+      fetch: (
+        input: Parameters<typeof fetch>[0],
+        init?: Parameters<typeof fetch>[1],
+      ) => testApp.request(input, init),
+    });
+
+    const free304Res = await client.api.books[':bookId'].questions.$get({
+      param: { bookId: '01-trial' },
+      query: { version: '1' },
+    });
+    expect(free304Res.status).toBe(304);
+
+    const paidVersionOnlyGuest = await client.api.books[
+      ':bookId'
+    ].questions.$get({
+      param: { bookId: '02-law' },
+      query: { version: '1' },
+    });
+    expect(paidVersionOnlyGuest.status).toBe(200);
+    const paidTrialBody = BookQuestionsResponseSchema.parse(
+      await paidVersionOnlyGuest.json(),
+    );
+    expect(paidTrialBody.questions).toHaveLength(PAID_TRIAL_LIMIT);
+
+    const invalidVersionRes = await testApp.request(
+      '/api/books/01-trial/questions?version=0',
+    );
+    expect(invalidVersionRes.status).toBe(400);
+    const nonNumericVersionRes = await testApp.request(
+      '/api/books/01-trial/questions?version=abc',
+    );
+    expect(nonNumericVersionRes.status).toBe(400);
+  });
+
+  it('does not burn a second unused activation code for an already-entitled user (sequential and concurrent)', async () => {
+    const userA = await createAuthenticatedUser('entitled-a@example.com');
+    const userB = await createAuthenticatedUser('buyer-b@example.com');
+    const userC = await createAuthenticatedUser('concurrent-c@example.com');
+    const userD = await createAuthenticatedUser('buyer-d@example.com');
+
+    const outPath = path.join(
+      tmpdir(),
+      `pr04-no-burn-${process.pid}-${Date.now()}.csv`,
+    );
+    tempFiles.push(outPath);
+    const generated = await generateAndStoreActivationCodes(
+      {
+        count: 4,
+        batch: 'no-burn-batch',
+        outPath,
+        pepper: testConfig.ACTIVATION_CODE_PEPPER,
+      },
+      testDb,
+    );
+    const [code1, code2, code3, code4] = generated.codes;
+
+    const firstRedeem = await testApp.request('/api/unlock/redeem', {
+      method: 'POST',
+      headers: {
+        cookie: userA.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ code: code1 }),
+    });
+    expect(firstRedeem.status).toBe(200);
+    expect(RedeemCodeResponseSchema.parse(await firstRedeem.json())).toEqual({
+      ok: true,
+      sku: PHASE1_ENTITLEMENT_SKU,
+      entitled: true,
+      alreadyRedeemed: false,
+    });
+
+    const secondCodeSameUser = await testApp.request('/api/unlock/redeem', {
+      method: 'POST',
+      headers: {
+        cookie: userA.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ code: code2 }),
+    });
+    expect(secondCodeSameUser.status).toBe(200);
+    expect(
+      RedeemCodeResponseSchema.parse(await secondCodeSameUser.json()),
+    ).toEqual({
+      ok: true,
+      sku: PHASE1_ENTITLEMENT_SKU,
+      entitled: true,
+      alreadyRedeemed: true,
+    });
+
+    const code2Hash = hashActivationCode(
+      code2!,
+      testConfig.ACTIVATION_CODE_PEPPER,
+    );
+    const [code2Row] = await testDb
+      .select()
+      .from(schema.activationCode)
+      .where(eq(schema.activationCode.codeHash, code2Hash));
+    expect(code2Row?.redeemedBy).toBeNull();
+    expect(code2Row?.redeemedAt).toBeNull();
+
+    const userBRedeemCode2 = await testApp.request('/api/unlock/redeem', {
+      method: 'POST',
+      headers: {
+        cookie: userB.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ code: code2 }),
+    });
+    expect(userBRedeemCode2.status).toBe(200);
+    expect(
+      RedeemCodeResponseSchema.parse(await userBRedeemCode2.json()),
+    ).toEqual({
+      ok: true,
+      sku: PHASE1_ENTITLEMENT_SKU,
+      entitled: true,
+      alreadyRedeemed: false,
+    });
+
+    const [concRes1, concRes2] = await Promise.all([
+      testApp.request('/api/unlock/redeem', {
+        method: 'POST',
+        headers: {
+          cookie: userC.cookie,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ code: code3 }),
+      }),
+      testApp.request('/api/unlock/redeem', {
+        method: 'POST',
+        headers: {
+          cookie: userC.cookie,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ code: code4 }),
+      }),
+    ]);
+    expect(concRes1.status).toBe(200);
+    expect(concRes2.status).toBe(200);
+    const concBodies = [
+      RedeemCodeResponseSchema.parse(await concRes1.json()),
+      RedeemCodeResponseSchema.parse(await concRes2.json()),
+    ];
+    expect(concBodies.filter((b) => !b.alreadyRedeemed)).toHaveLength(1);
+    expect(concBodies.filter((b) => b.alreadyRedeemed)).toHaveLength(1);
+
+    const code3Hash = hashActivationCode(
+      code3!,
+      testConfig.ACTIVATION_CODE_PEPPER,
+    );
+    const code4Hash = hashActivationCode(
+      code4!,
+      testConfig.ACTIVATION_CODE_PEPPER,
+    );
+    const [row3] = await testDb
+      .select()
+      .from(schema.activationCode)
+      .where(eq(schema.activationCode.codeHash, code3Hash));
+    const [row4] = await testDb
+      .select()
+      .from(schema.activationCode)
+      .where(eq(schema.activationCode.codeHash, code4Hash));
+
+    const sparedCode = row3?.redeemedBy === null ? code3! : code4!;
+    expect([row3?.redeemedBy, row4?.redeemedBy].filter(Boolean)).toEqual([
+      userC.userId,
+    ]);
+
+    const userDRedeemsSpared = await testApp.request('/api/unlock/redeem', {
+      method: 'POST',
+      headers: {
+        cookie: userD.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ code: sparedCode }),
+    });
+    expect(userDRedeemsSpared.status).toBe(200);
+    expect(
+      RedeemCodeResponseSchema.parse(await userDRedeemsSpared.json())
+        .alreadyRedeemed,
+    ).toBe(false);
   });
 });

@@ -195,4 +195,74 @@ describe('@changshi/shared/fsrs', () => {
     expect(isCardMastered(afterAgain!)).toBe(false);
     expect(replayFsrsLogs([], scheduler)).toBeNull();
   });
+
+  it('deduplicates repeated log IDs inside replayFsrsLogs for strict idempotence', async () => {
+    const scheduler = await getFsrsScheduler();
+    const logs = [
+      {
+        id: '00000000-0000-4000-8000-000000000101',
+        rating: 3 as const,
+        reviewedAt: '2026-12-01T08:00:00.000Z',
+      },
+      {
+        id: '00000000-0000-4000-8000-000000000102',
+        rating: 1 as const,
+        reviewedAt: '2026-12-05T08:00:00.000Z',
+      },
+    ];
+
+    const single = replayFsrsLogs(logs, scheduler, { cardId: 'q-dup' });
+    const duplicated = replayFsrsLogs(
+      [logs[0]!, logs[1]!, logs[0]!, logs[1]!],
+      scheduler,
+      { cardId: 'q-dup' },
+    );
+
+    expect(single).not.toBeNull();
+    expect(duplicated).not.toBeNull();
+    expect(duplicated!.reps).toBe(single!.reps);
+    expect(duplicated!.lapses).toBe(single!.lapses);
+    expect(duplicated!.stability).toBe(single!.stability);
+    expect(duplicated!.dueAt.getTime()).toBe(single!.dueAt.getTime());
+  });
+
+  it('preserves optional deferredAt and deferredUntil metadata through serialize/deserialize', async () => {
+    const scheduler = await getFsrsScheduler();
+    const base = scheduler.review({
+      card: createInitialFsrsCard(
+        new Date('2026-12-01T08:00:00.000Z'),
+        'q-defer-meta',
+      ),
+      now: new Date('2026-12-01T08:00:00.000Z'),
+      grade: toFsrsGrade(1),
+    }).card;
+
+    const plainSerialized = serializeFsrsCard(base);
+    expect(plainSerialized.deferredAt).toBeUndefined();
+    expect(plainSerialized.deferredUntil).toBeUndefined();
+
+    const withDefer = serializeFsrsCard({
+      ...base,
+      dueAt: new Date('2026-12-10T00:00:00.000Z'),
+      deferredAt: '2026-12-06T12:00:00.000Z',
+      deferredUntil: '2026-12-10T00:00:00.000Z',
+    });
+    expect(withDefer.deferredAt).toBe('2026-12-06T12:00:00.000Z');
+    expect(withDefer.deferredUntil).toBe('2026-12-10T00:00:00.000Z');
+
+    const revived = deserializeFsrsCard(withDefer);
+    expect(revived.deferredAt).toBe('2026-12-06T12:00:00.000Z');
+    expect(revived.deferredUntil).toBe('2026-12-10T00:00:00.000Z');
+
+    const reserialized = serializeFsrsCard(revived);
+    expect(reserialized.deferredAt).toBe('2026-12-06T12:00:00.000Z');
+    expect(reserialized.deferredUntil).toBe('2026-12-10T00:00:00.000Z');
+
+    expect(() =>
+      deserializeFsrsCard({
+        ...plainSerialized,
+        deferredAt: 'not-a-valid-date',
+      }),
+    ).toThrow();
+  });
 });

@@ -19,7 +19,10 @@ export const TWO_GRADE_RATING_MAP = {
 } as const satisfies Record<ReviewRating, Grade>;
 
 export type FsrsScheduler = Awaited<ReturnType<typeof createFsrsScheduler>>;
-export type FsrsCard = DefaultSchedulerCard;
+export type FsrsCard = DefaultSchedulerCard & {
+  deferredAt?: string | null;
+  deferredUntil?: string | null;
+};
 
 export interface SerializedFsrsCard {
   stability: number;
@@ -34,6 +37,8 @@ export interface SerializedFsrsCard {
   lapses: number;
   scheduledDays: number;
   learningStep: number;
+  deferredAt?: string | null;
+  deferredUntil?: string | null;
 }
 
 export interface FsrsReplayLog {
@@ -162,7 +167,7 @@ function parseScheduleStatus(
 }
 
 export function serializeFsrsCard(card: FsrsCard): SerializedFsrsCard {
-  return {
+  const serialized: SerializedFsrsCard = {
     stability: card.stability,
     stabilityFast: card.stabilityFast,
     difficulty: card.difficulty,
@@ -176,6 +181,13 @@ export function serializeFsrsCard(card: FsrsCard): SerializedFsrsCard {
     scheduledDays: card.scheduledDays,
     learningStep: card.learningStep,
   };
+  if (card.deferredAt !== undefined) {
+    serialized.deferredAt = card.deferredAt;
+  }
+  if (card.deferredUntil !== undefined) {
+    serialized.deferredUntil = card.deferredUntil;
+  }
+  return serialized;
 }
 
 export function deserializeFsrsCard(
@@ -194,7 +206,7 @@ export function deserializeFsrsCard(
       ? record.cardId
       : 'default';
 
-  return {
+  const card: FsrsCard = {
     stability: readFiniteNumber(record, 'stability', 0),
     stabilityFast: readFiniteNumber(record, 'stabilityFast', 0),
     difficulty: readFiniteNumber(record, 'difficulty', 0),
@@ -208,6 +220,20 @@ export function deserializeFsrsCard(
     scheduledDays: readFiniteNumber(record, 'scheduledDays', 0),
     learningStep: readFiniteNumber(record, 'learningStep', 0),
   };
+  if ('deferredAt' in record && record.deferredAt !== undefined) {
+    const parsedDeferredAt = reviveNullableDate(record.deferredAt, 'deferredAt');
+    card.deferredAt = parsedDeferredAt ? parsedDeferredAt.toISOString() : null;
+  }
+  if ('deferredUntil' in record && record.deferredUntil !== undefined) {
+    const parsedDeferredUntil = reviveNullableDate(
+      record.deferredUntil,
+      'deferredUntil',
+    );
+    card.deferredUntil = parsedDeferredUntil
+      ? parsedDeferredUntil.toISOString()
+      : null;
+  }
+  return card;
 }
 
 export function isCardMastered(
@@ -232,7 +258,17 @@ export function replayFsrsLogs(
     return options?.initialCard ? { ...options.initialCard } : null;
   }
 
-  const normalized = logs.map((log) => {
+  const seenIds = new Set<string>();
+  const uniqueLogs: FsrsReplayLog[] = [];
+  for (const log of logs) {
+    if (seenIds.has(log.id)) {
+      continue;
+    }
+    seenIds.add(log.id);
+    uniqueLogs.push(log);
+  }
+
+  const normalized = uniqueLogs.map((log) => {
     const reviewedAtDate = reviveDate(log.reviewedAt, 'reviewedAt');
     return {
       id: log.id,

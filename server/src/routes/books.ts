@@ -1,3 +1,4 @@
+import { PAID_TRIAL_LIMIT } from '@changshi/shared/queue';
 import {
   ApiErrorSchema,
   BookQuestionsResponseSchema,
@@ -11,7 +12,7 @@ import {
   RevisionSamplesResponseSchema,
 } from '@changshi/shared/schemas';
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
-import { asc, desc, eq, inArray, ne, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, lte, ne, or, sql } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { book, question, questionRevision } from '../db/schema.js';
 import { type Env, env } from '../env.js';
@@ -21,7 +22,6 @@ import {
   type Database,
 } from '../middleware/session.js';
 
-export const PAID_BOOK_TRIAL_LIMIT = 10;
 const REVISION_SAMPLES_LIMIT = 3;
 
 export interface BooksRoutesDeps {
@@ -74,7 +74,7 @@ const getBookQuestionsRoute = createRoute({
       bookId: z.string().min(1),
     }),
     query: z.object({
-      version: z.coerce.number().int().min(1).optional(),
+      version: z.string().regex(/^[1-9]\d*$/).optional(),
     }),
   },
   responses: {
@@ -165,7 +165,7 @@ function toBookSummary(row: BookRowWithCounts, entitled: boolean): BookSummary {
     updatedAt: row.updatedAt.toISOString(),
     questionCount: Number(row.questionCount),
     revisedCount: Number(row.revisedCount),
-    trialLimit: isPaid ? PAID_BOOK_TRIAL_LIMIT : null,
+    trialLimit: isPaid ? PAID_TRIAL_LIMIT : null,
     unlocked: !isPaid || entitled,
   };
 }
@@ -326,7 +326,9 @@ export function createBooksRoutes(deps: BooksRoutesDeps = {}) {
     })
     .openapi(getBookQuestionsRoute, async (c) => {
       const { bookId } = c.req.valid('param');
-      const { version: queryVersion } = c.req.valid('query');
+      const { version: rawVersion } = c.req.valid('query');
+      const queryVersion =
+        rawVersion !== undefined ? Number(rawVersion) : undefined;
       const entitled = Boolean(c.get('sessionUser')?.entitled);
 
       const bookRows = await createBooksWithCountsQuery(database)
@@ -362,7 +364,7 @@ export function createBooksRoutes(deps: BooksRoutesDeps = {}) {
         ifNoneMatch === undefined &&
         queryVersion !== undefined &&
         queryVersion === bookRow.version &&
-        (bookRow.access === 'free' || isRestricted);
+        bookRow.access === 'free';
 
       if (notModifiedByEtag || notModifiedByVersion) {
         return c.body(null, 304);
@@ -375,7 +377,7 @@ export function createBooksRoutes(deps: BooksRoutesDeps = {}) {
         .orderBy(asc(question.id));
 
       const questionRows = isRestricted
-        ? await baseQuestionsQuery.limit(PAID_BOOK_TRIAL_LIMIT)
+        ? await baseQuestionsQuery.limit(PAID_TRIAL_LIMIT)
         : await baseQuestionsQuery;
 
       const questionIds = questionRows.map((row) => row.id);
@@ -410,9 +412,9 @@ export function createBooksRoutes(deps: BooksRoutesDeps = {}) {
         {
           book: bookSummary,
           questions,
-          truncated: isRestricted && totalCount > PAID_BOOK_TRIAL_LIMIT,
+          truncated: isRestricted && totalCount > PAID_TRIAL_LIMIT,
           totalCount,
-          trialLimit: isRestricted ? PAID_BOOK_TRIAL_LIMIT : null,
+          trialLimit: isRestricted ? PAID_TRIAL_LIMIT : null,
         },
         200,
       );
@@ -436,6 +438,20 @@ export function createRevisionsRoutes(deps: RevisionsRoutesDeps = {}) {
       ELSE 1
     END`;
 
+    const rankedQuestions = database
+      .select({
+        id: question.id,
+        bookId: question.bookId,
+        stem: question.stem,
+        options: question.options,
+        sourceRef: question.sourceRef,
+        rn: sql<number>`row_number() over (partition by ${question.bookId} order by ${question.id} asc)::int`.as(
+          'rn',
+        ),
+      })
+      .from(question)
+      .as('ranked_questions');
+
     const [countRows, sampleRows] = await Promise.all([
       database
         .select({
@@ -450,26 +466,37 @@ export function createRevisionsRoutes(deps: RevisionsRoutesDeps = {}) {
       database
         .select({
           revision: questionRevision,
-          questionId: question.id,
+          questionId: rankedQuestions.id,
           bookId: book.id,
           bookName: book.name,
-          stem: question.stem,
-          options: question.options,
-          sourceRef: question.sourceRef,
+          stem: rankedQuestions.stem,
+          options: rankedQuestions.options,
+          sourceRef: rankedQuestions.sourceRef,
         })
         .from(questionRevision)
-        .innerJoin(question, eq(questionRevision.questionId, question.id))
-        .innerJoin(book, eq(question.bookId, book.id))
-        .where(ne(questionRevision.kind, 'verified'))
+        .innerJoin(
+          rankedQuestions,
+          eq(questionRevision.questionId, rankedQuestions.id),
+        )
+        .innerJoin(book, eq(rankedQuestions.bookId, book.id))
+        .where(
+          and(
+            ne(questionRevision.kind, 'verified'),
+            or(
+              eq(book.access, 'free'),
+              lte(rankedQuestions.rn, PAID_TRIAL_LIMIT),
+            ),
+          ),
+        )
         .orderBy(
-          kindPriority,
           accessPriority,
+          kindPriority,
           asc(book.sort),
-          asc(question.id),
+          asc(rankedQuestions.id),
           desc(questionRevision.createdAt),
           asc(questionRevision.id),
         )
-        .limit(REVISION_SAMPLES_LIMIT * 4),
+        .limit(REVISION_SAMPLES_LIMIT * 10),
     ]);
 
     const seenQuestionIds = new Set<string>();
