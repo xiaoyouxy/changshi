@@ -496,60 +496,252 @@ describe('auth HTTP routes, session middleware, and rate limits', () => {
     );
   });
 
-  it('returns 429 on 11th failed login for the same email + ip while isolating other IPs', async () => {
+  it('returns 429 on 11th failed login even when rotating X-Forwarded-For while isolating other emails', async () => {
     const app = buildTestApp();
     const email = 'bruteforce@example.com';
+    const otherEmail = 'other-user@example.com';
 
-    await app.request('/api/auth/send-code', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email, purpose: 'register' }),
-    });
-    const code = sentEmails[0]?.code ?? '';
-    const reg = await app.request('/api/auth/register', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email, password: 'CorrectPassword1!', code }),
-    });
-    expect(reg.status).toBe(201);
+    for (const target of [email, otherEmail]) {
+      await app.request('/api/auth/send-code', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: target, purpose: 'register' }),
+      });
+      const code = sentEmails[sentEmails.length - 1]?.code ?? '';
+      const reg = await app.request('/api/auth/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          email: target,
+          password: 'CorrectPassword1!',
+          code,
+        }),
+      });
+      expect(reg.status).toBe(201);
+    }
 
     for (let attempt = 1; attempt <= 10; attempt += 1) {
       const res = await app.request('/api/auth/login', {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          'x-forwarded-for': '203.0.113.10',
+          'x-forwarded-for': `203.0.113.${attempt}`,
         },
         body: JSON.stringify({ email, password: 'WrongPassword!' }),
       });
       expect(res.status).toBe(401);
     }
 
-    const eleventh = await app.request('/api/auth/login', {
+    const eleventhSpoofedIp = await app.request('/api/auth/login', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-forwarded-for': '203.0.113.10',
-      },
-      body: JSON.stringify({ email, password: 'WrongPassword!' }),
-    });
-    expect(eleventh.status).toBe(429);
-    expect(Number(eleventh.headers.get('retry-after'))).toBeGreaterThanOrEqual(
-      1,
-    );
-    expect(ApiErrorSchema.parse(await eleventh.json()).error).toBe(
-      'RATE_LIMITED',
-    );
-
-    const otherIp = await app.request('/api/auth/login', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-forwarded-for': '203.0.113.20',
+        'x-forwarded-for': '203.0.113.99',
       },
       body: JSON.stringify({ email, password: 'CorrectPassword1!' }),
     });
-    expect(otherIp.status).toBe(200);
+    expect(eleventhSpoofedIp.status).toBe(429);
+    expect(
+      Number(eleventhSpoofedIp.headers.get('retry-after')),
+    ).toBeGreaterThanOrEqual(1);
+    expect(ApiErrorSchema.parse(await eleventhSpoofedIp.json()).error).toBe(
+      'RATE_LIMITED',
+    );
+
+    const otherUserLogin = await app.request('/api/auth/login', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-forwarded-for': '203.0.113.99',
+      },
+      body: JSON.stringify({
+        email: otherEmail,
+        password: 'CorrectPassword1!',
+      }),
+    });
+    expect(otherUserLogin.status).toBe(200);
+  });
+
+  it('prevents concurrent send-code race, concurrent login burst race, OTP 5-attempt race, and concurrent reset-password reuse', async () => {
+    const app = buildTestApp();
+    const burstEmail = 'send-burst@example.com';
+
+    const sendBurst = await Promise.all(
+      Array.from({ length: 12 }, () =>
+        app.request('/api/auth/send-code', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: burstEmail, purpose: 'register' }),
+        }),
+      ),
+    );
+    const send200 = sendBurst.filter((r) => r.status === 200);
+    const send429 = sendBurst.filter((r) => r.status === 429);
+    expect(send200).toHaveLength(1);
+    expect(send429).toHaveLength(11);
+    expect(sentEmails).toHaveLength(1);
+
+    const storedBurstCodes = await testDb
+      .select()
+      .from(schema.emailCode)
+      .where(eq(schema.emailCode.email, burstEmail));
+    expect(storedBurstCodes).toHaveLength(1);
+
+    const realRegisterCode = sentEmails[0]?.code ?? '';
+    const wrongRegisterCode = realRegisterCode === '000000' ? '111111' : '000000';
+
+    const wrongCodeBurst = await Promise.all(
+      Array.from({ length: 15 }, () =>
+        app.request('/api/auth/register', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email: burstEmail,
+            password: 'Password123!',
+            code: wrongRegisterCode,
+          }),
+        }),
+      ),
+    );
+    for (const res of wrongCodeBurst) {
+      expect(res.status).toBe(400);
+    }
+
+    const afterWrongBurstCodes = await testDb
+      .select()
+      .from(schema.emailCode)
+      .where(eq(schema.emailCode.email, burstEmail));
+    expect(afterWrongBurstCodes).toHaveLength(1);
+    expect(afterWrongBurstCodes[0]?.attempts).toBe(5);
+
+    const validAfterLockout = await app.request('/api/auth/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        email: burstEmail,
+        password: 'Password123!',
+        code: realRegisterCode,
+      }),
+    });
+    expect(validAfterLockout.status).toBe(400);
+    expect(ApiErrorSchema.parse(await validAfterLockout.json()).error).toBe(
+      'CODE_TOO_MANY_ATTEMPTS',
+    );
+
+    nowMs += 61_000;
+    const freshSend = await app.request('/api/auth/send-code', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: burstEmail, purpose: 'register' }),
+    });
+    expect(freshSend.status).toBe(200);
+    const freshCode = sentEmails[sentEmails.length - 1]?.code ?? '';
+
+    const regOk = await app.request('/api/auth/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        email: burstEmail,
+        password: 'InitialPassword1!',
+        code: freshCode,
+      }),
+    });
+    expect(regOk.status).toBe(201);
+
+    const loginBurst = await Promise.all(
+      Array.from({ length: 15 }, (_, idx) =>
+        app.request('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-forwarded-for': `198.51.100.${idx + 1}`,
+          },
+          body: JSON.stringify({
+            email: burstEmail,
+            password: 'WrongPassword!',
+          }),
+        }),
+      ),
+    );
+    const login401 = loginBurst.filter((r) => r.status === 401);
+    const login429 = loginBurst.filter((r) => r.status === 429);
+    expect(login401).toHaveLength(10);
+    expect(login429).toHaveLength(5);
+
+    nowMs += 61_000;
+    const resetSend = await app.request('/api/auth/send-code', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: burstEmail, purpose: 'reset' }),
+    });
+    expect(resetSend.status).toBe(200);
+    const resetCode = sentEmails[sentEmails.length - 1]?.code ?? '';
+
+    const resetBurst = await Promise.all(
+      [1, 2, 3].map((n) =>
+        app.request('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email: burstEmail,
+            code: resetCode,
+            newPassword: `ResetPass${n}234!`,
+          }),
+        }),
+      ),
+    );
+    const reset200 = resetBurst.filter((r) => r.status === 200);
+    const reset400 = resetBurst.filter((r) => r.status === 400);
+    expect(reset200).toHaveLength(1);
+    expect(reset400).toHaveLength(2);
+    for (const failed of reset400) {
+      expect(ApiErrorSchema.parse(await failed.json()).error).toBe(
+        'INVALID_CODE',
+      );
+    }
+
+    const failingMailConfig = parseEnv({
+      NODE_ENV: 'test',
+      DATABASE_URL: testDbUrl.toString(),
+      SESSION_SECRET: 'test-session-secret-key-for-pr03-auth-suite',
+      EMAIL_PROVIDER: 'resend',
+      RESEND_API_KEY: 're_test_key',
+      EMAIL_FROM: '常识校本 <noreply@example.com>',
+    });
+    let shouldFail = true;
+    const retryableApp = createApp({
+      auth: {
+        db: testDb,
+        config: failingMailConfig,
+        rateLimiter,
+        now: () => new Date(nowMs),
+        mailOptions: {
+          fetchImpl: async () => {
+            if (shouldFail) {
+              return new Response('upstream error', { status: 500 });
+            }
+            return new Response(JSON.stringify({ id: 'msg_ok' }), {
+              status: 200,
+            });
+          },
+        },
+      },
+    });
+    const rollbackEmail = 'rollback-mail@example.com';
+    const failedDelivery = await retryableApp.request('/api/auth/send-code', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: rollbackEmail, purpose: 'register' }),
+    });
+    expect(failedDelivery.status).toBe(503);
+
+    shouldFail = false;
+    const immediateRetry = await retryableApp.request('/api/auth/send-code', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: rollbackEmail, purpose: 'register' }),
+    });
+    expect(immediateRetry.status).toBe(200);
   });
 
   it('supports optionalSessionMiddleware, requireAuthMiddleware, session TTL expiry, and OpenAPI schema', async () => {

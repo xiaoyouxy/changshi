@@ -223,6 +223,40 @@ describe('phase 1 fixture dataset loader and revision patch rules', () => {
       ),
     ).toThrow(/boolean/);
   });
+
+  it('rejects duplicate book.id or question.id in loadCuratedDataset', () => {
+    const dataset = loadCuratedDataset(resolve(ROOT_DIR, 'data/fixtures'));
+    const tempDir = mkdtempSync(join(tmpdir(), 'changshi-dup-seed-'));
+    try {
+      writeFileSync(
+        join(tempDir, 'books.json'),
+        JSON.stringify([dataset.books[0], dataset.books[0]]),
+        'utf-8',
+      );
+      writeFileSync(
+        join(tempDir, 'questions.json'),
+        JSON.stringify(dataset.questions.slice(0, 1)),
+        'utf-8',
+      );
+      expect(() => loadCuratedDataset(tempDir)).toThrow(/Duplicate book id/i);
+
+      writeFileSync(
+        join(tempDir, 'books.json'),
+        JSON.stringify(dataset.books),
+        'utf-8',
+      );
+      writeFileSync(
+        join(tempDir, 'questions.json'),
+        JSON.stringify([dataset.questions[0], dataset.questions[0]]),
+        'utf-8',
+      );
+      expect(() => loadCuratedDataset(tempDir)).toThrow(
+        /Duplicate question id/i,
+      );
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('idempotent database seed and revision publishing', () => {
@@ -344,5 +378,50 @@ describe('idempotent database seed and revision publishing', () => {
     expect(afterSecondQuestion?.answer).toBe(patchedAnswer);
     expect(afterSecondQuestion?.version).toBe(afterFirstQuestion?.version);
     expect(afterSecondBook?.version).toBe(2);
+
+    const baseDataset = loadCuratedDataset(resolve(ROOT_DIR, 'data/fixtures'));
+    const reseedAfterPublish = await seedCuratedDataset(baseDataset, testDb);
+    expect(reseedAfterPublish.questionsUpdated).toBe(0);
+    expect(reseedAfterPublish.questionsUnchanged).toBe(110);
+    expect(reseedAfterPublish.booksVersionBumped).toEqual([]);
+
+    const [afterReseedQuestion] = await testDb
+      .select()
+      .from(schema.question)
+      .where(eq(schema.question.id, targetQuestionId));
+    const [afterReseedBook] = await testDb
+      .select()
+      .from(schema.book)
+      .where(eq(schema.book.id, '01-trial'));
+    expect(afterReseedQuestion?.answer).toBe(patchedAnswer);
+    expect(afterReseedQuestion?.version).toBe(afterFirstQuestion?.version);
+    expect(afterReseedBook?.version).toBe(2);
+
+    const accessChangedDataset = {
+      ...baseDataset,
+      books: baseDataset.books.map((b) =>
+        b.id === '01-trial' ? { ...b, access: 'paid' as const } : b,
+      ),
+    };
+    const metaChangeSeed = await seedCuratedDataset(
+      accessChangedDataset,
+      testDb,
+    );
+    expect(metaChangeSeed.booksUpdated).toBe(1);
+    expect(metaChangeSeed.booksVersionBumped).toEqual(['01-trial']);
+
+    const [afterMetaChangeBook] = await testDb
+      .select()
+      .from(schema.book)
+      .where(eq(schema.book.id, '01-trial'));
+    expect(afterMetaChangeBook?.access).toBe('paid');
+    expect(afterMetaChangeBook?.version).toBe(3);
+
+    const repeatMetaSeed = await seedCuratedDataset(
+      accessChangedDataset,
+      testDb,
+    );
+    expect(repeatMetaSeed.booksUpdated).toBe(0);
+    expect(repeatMetaSeed.booksVersionBumped).toEqual([]);
   });
 });

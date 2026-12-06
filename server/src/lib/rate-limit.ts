@@ -12,19 +12,33 @@ export interface RateLimitResult {
   readonly retryAfterSeconds: number;
 }
 
+export interface RateLimitReservation extends RateLimitResult {
+  readonly rollback: () => void;
+}
+
+interface BucketEntry {
+  readonly ts: number;
+  readonly id: number;
+}
+
 const MAX_TRACKED_KEYS = 10_000;
+const NOOP_ROLLBACK = (): void => {};
 
 export class SlidingWindowRateLimiter {
-  private readonly buckets = new Map<string, number[]>();
+  private readonly buckets = new Map<string, BucketEntry[]>();
+  private nextEntryId = 1;
 
-  private prune(key: string, windowMs: number, nowMs: number): number[] {
+  private prune(key: string, windowMs: number, nowMs: number): BucketEntry[] {
     const existing = this.buckets.get(key);
     if (!existing) {
       return [];
     }
     const cutoff = nowMs - windowMs;
     let firstValid = 0;
-    while (firstValid < existing.length && (existing[firstValid] ?? 0) <= cutoff) {
+    while (
+      firstValid < existing.length &&
+      (existing[firstValid]?.ts ?? 0) <= cutoff
+    ) {
       firstValid += 1;
     }
     const active = firstValid === 0 ? existing : existing.slice(firstValid);
@@ -41,9 +55,9 @@ export class SlidingWindowRateLimiter {
       return;
     }
     const cutoff = nowMs - windowMs;
-    for (const [key, timestamps] of this.buckets) {
-      const latest = timestamps[timestamps.length - 1];
-      if (latest === undefined || latest <= cutoff) {
+    for (const [key, entries] of this.buckets) {
+      const latest = entries[entries.length - 1];
+      if (latest === undefined || latest.ts <= cutoff) {
         this.buckets.delete(key);
       }
     }
@@ -57,7 +71,7 @@ export class SlidingWindowRateLimiter {
   ): RateLimitResult {
     const active = this.prune(key, windowMs, nowMs);
     if (active.length >= limit) {
-      const oldest = active[0] ?? nowMs;
+      const oldest = active[0]?.ts ?? nowMs;
       const retryAfterSeconds = Math.max(
         1,
         Math.ceil((oldest + windowMs - nowMs) / 1000),
@@ -75,11 +89,53 @@ export class SlidingWindowRateLimiter {
     };
   }
 
-  record(key: string, windowMs: number, nowMs: number = Date.now()): void {
+  record(key: string, windowMs: number, nowMs: number = Date.now()): number {
     this.evictIfNeeded(windowMs, nowMs);
     const active = this.prune(key, windowMs, nowMs);
-    active.push(nowMs);
+    const id = this.nextEntryId;
+    this.nextEntryId += 1;
+    active.push({ ts: nowMs, id });
     this.buckets.set(key, active);
+    return id;
+  }
+
+  remove(key: string, entryId: number): void {
+    const existing = this.buckets.get(key);
+    if (!existing) {
+      return;
+    }
+    const idx = existing.findIndex((entry) => entry.id === entryId);
+    if (idx === -1) {
+      return;
+    }
+    existing.splice(idx, 1);
+    if (existing.length === 0) {
+      this.buckets.delete(key);
+    }
+  }
+
+  reserve(
+    key: string,
+    limit: number,
+    windowMs: number,
+    nowMs: number = Date.now(),
+  ): RateLimitReservation {
+    const check = this.check(key, limit, windowMs, nowMs);
+    if (!check.allowed) {
+      return {
+        ...check,
+        rollback: NOOP_ROLLBACK,
+      };
+    }
+    const entryId = this.record(key, windowMs, nowMs);
+    return {
+      allowed: true,
+      remaining: Math.max(0, check.remaining - 1),
+      retryAfterSeconds: 0,
+      rollback: () => {
+        this.remove(key, entryId);
+      },
+    };
   }
 
   reset(key?: string): void {
@@ -94,72 +150,115 @@ export class SlidingWindowRateLimiter {
 export class AuthRateLimiter {
   private readonly sendCodeCooldown = new SlidingWindowRateLimiter();
   private readonly sendCodeDaily = new SlidingWindowRateLimiter();
-  private readonly loginFailures = new SlidingWindowRateLimiter();
+  private readonly loginFailuresByEmail = new SlidingWindowRateLimiter();
+  private readonly loginFailuresByEmailIp = new SlidingWindowRateLimiter();
 
-  checkSendCode(email: string, nowMs: number = Date.now()): RateLimitResult {
-    const cooldown = this.sendCodeCooldown.check(
-      email,
-      1,
-      EMAIL_CODE_COOLDOWN_SECONDS * 1000,
-      nowMs,
-    );
+  reserveSendCode(
+    email: string,
+    nowMs: number = Date.now(),
+  ): RateLimitReservation {
+    const cooldownMs = EMAIL_CODE_COOLDOWN_SECONDS * 1000;
+    const dailyMs = EMAIL_CODE_DAILY_WINDOW_SECONDS * 1000;
+
+    const cooldown = this.sendCodeCooldown.check(email, 1, cooldownMs, nowMs);
     if (!cooldown.allowed) {
-      return cooldown;
+      return {
+        ...cooldown,
+        rollback: NOOP_ROLLBACK,
+      };
     }
-    return this.sendCodeDaily.check(
+    const daily = this.sendCodeDaily.check(
       email,
       EMAIL_CODE_DAILY_LIMIT,
-      EMAIL_CODE_DAILY_WINDOW_SECONDS * 1000,
+      dailyMs,
       nowMs,
     );
+    if (!daily.allowed) {
+      return {
+        ...daily,
+        rollback: NOOP_ROLLBACK,
+      };
+    }
+
+    const cooldownId = this.sendCodeCooldown.record(email, cooldownMs, nowMs);
+    const dailyId = this.sendCodeDaily.record(email, dailyMs, nowMs);
+    return {
+      allowed: true,
+      remaining: Math.max(0, daily.remaining - 1),
+      retryAfterSeconds: 0,
+      rollback: () => {
+        this.sendCodeCooldown.remove(email, cooldownId);
+        this.sendCodeDaily.remove(email, dailyId);
+      },
+    };
   }
 
-  recordSendCode(email: string, nowMs: number = Date.now()): void {
-    this.sendCodeCooldown.record(
-      email,
-      EMAIL_CODE_COOLDOWN_SECONDS * 1000,
-      nowMs,
-    );
-    this.sendCodeDaily.record(
-      email,
-      EMAIL_CODE_DAILY_WINDOW_SECONDS * 1000,
-      nowMs,
-    );
-  }
-
-  checkLoginAttempt(
+  reserveLoginAttempt(
     email: string,
     clientIp: string,
     nowMs: number = Date.now(),
-  ): RateLimitResult {
-    return this.loginFailures.check(
-      `${email}|${clientIp}`,
+  ): RateLimitReservation {
+    const windowMs = LOGIN_FAILURE_WINDOW_SECONDS * 1000;
+    const emailIpKey = `${email}|${clientIp}`;
+
+    const byEmail = this.loginFailuresByEmail.check(
+      email,
       LOGIN_FAILURE_MAX_ATTEMPTS,
-      LOGIN_FAILURE_WINDOW_SECONDS * 1000,
+      windowMs,
       nowMs,
     );
-  }
+    const byEmailIp = this.loginFailuresByEmailIp.check(
+      emailIpKey,
+      LOGIN_FAILURE_MAX_ATTEMPTS,
+      windowMs,
+      nowMs,
+    );
+    if (!byEmail.allowed || !byEmailIp.allowed) {
+      return {
+        allowed: false,
+        remaining: 0,
+        retryAfterSeconds: Math.max(
+          byEmail.retryAfterSeconds,
+          byEmailIp.retryAfterSeconds,
+        ),
+        rollback: NOOP_ROLLBACK,
+      };
+    }
 
-  recordLoginFailure(
-    email: string,
-    clientIp: string,
-    nowMs: number = Date.now(),
-  ): void {
-    this.loginFailures.record(
-      `${email}|${clientIp}`,
-      LOGIN_FAILURE_WINDOW_SECONDS * 1000,
+    const emailEntryId = this.loginFailuresByEmail.record(
+      email,
+      windowMs,
       nowMs,
     );
+    const emailIpEntryId = this.loginFailuresByEmailIp.record(
+      emailIpKey,
+      windowMs,
+      nowMs,
+    );
+    return {
+      allowed: true,
+      remaining: Math.max(
+        0,
+        Math.min(byEmail.remaining, byEmailIp.remaining) - 1,
+      ),
+      retryAfterSeconds: 0,
+      rollback: () => {
+        this.loginFailuresByEmail.remove(email, emailEntryId);
+        this.loginFailuresByEmailIp.remove(emailIpKey, emailIpEntryId);
+      },
+    };
   }
 
   resetLoginFailures(email: string, clientIp: string): void {
-    this.loginFailures.reset(`${email}|${clientIp}`);
+    this.loginFailuresByEmail.reset(email);
+    this.loginFailuresByEmailIp.reset(`${email}|${clientIp}`);
   }
 
   resetAll(): void {
     this.sendCodeCooldown.reset();
     this.sendCodeDaily.reset();
-    this.loginFailures.reset();
+    this.loginFailuresByEmail.reset();
+    this.loginFailuresByEmailIp.reset();
   }
 }
 

@@ -731,4 +731,192 @@ describe('reviews, guest import, and server FSRS progress routes (PostgreSQL)', 
     });
     expect(afterWindowRes.status).toBe(200);
   });
+
+  it('returns 409 REVIEW_ID_CONFLICT when same user reuses review UUID with different rating or reviewedAt', async () => {
+    const user = await createAuthenticatedUser('uuid-conflict@example.com');
+    const questionId = freeQuestionIds[0]!;
+    const reviewId = randomUUID();
+    const reviewedAt = '2026-12-06T08:00:00.000Z';
+
+    const first = await testApp.request('/api/reviews', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: reviewId,
+        questionId,
+        rating: 3,
+        reviewedAt,
+      }),
+    });
+    expect(first.status).toBe(200);
+
+    const diffRating = await testApp.request('/api/reviews', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: reviewId,
+        questionId,
+        rating: 1,
+        reviewedAt,
+      }),
+    });
+    expect(diffRating.status).toBe(409);
+    expect(ApiErrorSchema.parse(await diffRating.json()).error).toBe(
+      'REVIEW_ID_CONFLICT',
+    );
+
+    const diffTime = await testApp.request('/api/reviews', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: reviewId,
+        questionId,
+        rating: 3,
+        reviewedAt: '2026-12-06T09:00:00.000Z',
+      }),
+    });
+    expect(diffTime.status).toBe(409);
+    expect(ApiErrorSchema.parse(await diffTime.json()).error).toBe(
+      'REVIEW_ID_CONFLICT',
+    );
+  });
+
+  it('preserves defer floor against pre-defer out-of-order reviews and clears it on post-defer review', async () => {
+    const user = await createAuthenticatedUser('defer-floor@example.com');
+    const backlogQuestionIds = [...freeQuestionIds, lawQuestionIds[0]!];
+    const pastBaseMs = now.getTime() - 10 * 86_400_000;
+
+    const backlogReviews: ReviewInput[] = backlogQuestionIds.map(
+      (questionId, idx) => ({
+        id: randomUUID(),
+        questionId,
+        rating: 1,
+        reviewedAt: new Date(pastBaseMs + idx * 60_000).toISOString(),
+        source: 'solo',
+      }),
+    );
+
+    const importRes = await testApp.request('/api/reviews/import-guest', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ reviews: backlogReviews }),
+    });
+    expect(importRes.status).toBe(200);
+
+    const deferRes = await testApp.request('/api/progress/defer', {
+      method: 'POST',
+      headers: { cookie: user.cookie },
+    });
+    expect(deferRes.status).toBe(200);
+    const deferBody = DeferProgressResponseSchema.parse(await deferRes.json());
+    expect(deferBody.applied).toBe(true);
+    expect(deferBody.remainingDueCount).toBe(20);
+
+    const deferredRows = (
+      await testDb
+        .select()
+        .from(schema.cardState)
+        .where(eq(schema.cardState.userId, user.userId))
+    ).filter((row) => row.dueAt.getTime() > now.getTime());
+    expect(deferredRows).toHaveLength(26);
+
+    const targetSingle = deferredRows[0]!;
+    const targetImport = deferredRows[1]!;
+    const deferredAtIso = now.toISOString();
+    expect(targetSingle.fsrsState.deferredAt).toBe(deferredAtIso);
+    expect(targetSingle.fsrsState.deferredUntil).toBe(
+      targetSingle.dueAt.toISOString(),
+    );
+
+    const preDeferReviewRes = await testApp.request('/api/reviews', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: randomUUID(),
+        questionId: targetSingle.questionId,
+        rating: 1,
+        reviewedAt: new Date(pastBaseMs - 86_400_000).toISOString(),
+      }),
+    });
+    expect(preDeferReviewRes.status).toBe(200);
+    const preDeferBody = ReviewSubmitResponseSchema.parse(
+      await preDeferReviewRes.json(),
+    );
+    expect(preDeferBody.cardState.dueAt).toBe(targetSingle.dueAt.toISOString());
+    expect(preDeferBody.cardState.fsrsState.deferredAt).toBe(deferredAtIso);
+    expect(preDeferBody.cardState.fsrsState.deferredUntil).toBe(
+      targetSingle.dueAt.toISOString(),
+    );
+
+    const preDeferImportRes = await testApp.request(
+      '/api/reviews/import-guest',
+      {
+        method: 'POST',
+        headers: {
+          cookie: user.cookie,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          reviews: [
+            {
+              id: randomUUID(),
+              questionId: targetImport.questionId,
+              rating: 1,
+              reviewedAt: new Date(pastBaseMs - 86_400_000).toISOString(),
+              source: 'solo',
+            },
+          ],
+        }),
+      },
+    );
+    expect(preDeferImportRes.status).toBe(200);
+    const preDeferImportBody = ImportGuestReviewsResponseSchema.parse(
+      await preDeferImportRes.json(),
+    );
+    expect(preDeferImportBody.progress.dueCount).toBe(20);
+    const importedCardState = preDeferImportBody.progress.cardStates.find(
+      (c) => c.questionId === targetImport.questionId,
+    );
+    expect(importedCardState?.dueAt).toBe(targetImport.dueAt.toISOString());
+
+    const postDeferTime = new Date(now.getTime() + 3_600_000);
+    now = postDeferTime;
+    const postDeferReviewRes = await testApp.request('/api/reviews', {
+      method: 'POST',
+      headers: {
+        cookie: user.cookie,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        id: randomUUID(),
+        questionId: targetSingle.questionId,
+        rating: 3,
+        reviewedAt: postDeferTime.toISOString(),
+      }),
+    });
+    expect(postDeferReviewRes.status).toBe(200);
+    const postDeferBody = ReviewSubmitResponseSchema.parse(
+      await postDeferReviewRes.json(),
+    );
+    expect(postDeferBody.cardState.fsrsState.deferredAt).toBeUndefined();
+    expect(postDeferBody.cardState.fsrsState.deferredUntil).toBeUndefined();
+    expect(postDeferBody.cardState.dueAt).not.toBe(
+      targetSingle.dueAt.toISOString(),
+    );
+  });
 });

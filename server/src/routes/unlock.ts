@@ -5,7 +5,7 @@ import {
   UnlockConfigResponseSchema,
 } from '@changshi/shared/schemas';
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
-import { eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { activationCode, entitlement } from '../db/schema.js';
 import { type Env, env } from '../env.js';
@@ -225,6 +225,10 @@ export function createUnlockRoutes(deps: UnlockRoutesDeps = {}) {
 
       const outcome = await database.transaction<RedeemTxOutcome>(
         async (tx) => {
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtext('redeem'), hashtext(${user.id}))`,
+          );
+
           const rows = await tx
             .select()
             .from(activationCode)
@@ -272,6 +276,24 @@ export function createUnlockRoutes(deps: UnlockRoutesDeps = {}) {
               status: 409,
               error: 'CODE_ALREADY_REDEEMED',
               message: '该激活码已被其他账号使用',
+            };
+          }
+
+          const existingEntitlement = await tx
+            .select({ userId: entitlement.userId })
+            .from(entitlement)
+            .where(
+              and(
+                eq(entitlement.userId, user.id),
+                eq(entitlement.sku, PHASE1_ENTITLEMENT_SKU),
+              ),
+            )
+            .limit(1);
+
+          if (existingEntitlement[0]) {
+            return {
+              status: 200,
+              alreadyRedeemed: true,
             };
           }
 

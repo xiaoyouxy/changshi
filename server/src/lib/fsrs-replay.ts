@@ -184,6 +184,61 @@ export async function filterAccessibleQuestionIds(
   return accessible;
 }
 
+function applyDeferFloor(
+  replayed: FsrsCard,
+  logs: readonly { readonly reviewedAt: Date }[],
+  existingFsrsState: Record<string, unknown> | undefined,
+): FsrsCard {
+  if (!existingFsrsState) {
+    return replayed;
+  }
+  const rawDeferredAt = existingFsrsState.deferredAt;
+  const rawDeferredUntil = existingFsrsState.deferredUntil;
+  if (
+    typeof rawDeferredAt !== 'string' ||
+    typeof rawDeferredUntil !== 'string'
+  ) {
+    return replayed;
+  }
+  const deferredAtDate = new Date(rawDeferredAt);
+  const deferredUntilDate = new Date(rawDeferredUntil);
+  if (
+    Number.isNaN(deferredAtDate.getTime()) ||
+    Number.isNaN(deferredUntilDate.getTime())
+  ) {
+    return replayed;
+  }
+
+  let latestReviewedAtMs = Number.NEGATIVE_INFINITY;
+  for (const log of logs) {
+    const ms = log.reviewedAt.getTime();
+    if (ms > latestReviewedAtMs) {
+      latestReviewedAtMs = ms;
+    }
+  }
+
+  if (latestReviewedAtMs > deferredAtDate.getTime()) {
+    return replayed;
+  }
+
+  const deferredAtIso = deferredAtDate.toISOString();
+  const deferredUntilIso = deferredUntilDate.toISOString();
+  if (replayed.dueAt.getTime() < deferredUntilDate.getTime()) {
+    return {
+      ...replayed,
+      dueAt: deferredUntilDate,
+      deferredAt: deferredAtIso,
+      deferredUntil: deferredUntilIso,
+    };
+  }
+
+  return {
+    ...replayed,
+    deferredAt: deferredAtIso,
+    deferredUntil: deferredUntilIso,
+  };
+}
+
 export async function replayAndUpsertCardState(
   tx: DbTransaction,
   userId: string,
@@ -191,7 +246,7 @@ export async function replayAndUpsertCardState(
   now: Date,
   bookId?: string,
 ): Promise<CardStateDto> {
-  const [logs, scheduler] = await Promise.all([
+  const [logs, existingCardRows, scheduler] = await Promise.all([
     tx
       .select({
         id: reviewLog.id,
@@ -206,14 +261,27 @@ export async function replayAndUpsertCardState(
         ),
       )
       .orderBy(asc(reviewLog.reviewedAt), asc(reviewLog.id)),
+    tx
+      .select({
+        fsrsState: cardState.fsrsState,
+      })
+      .from(cardState)
+      .where(
+        and(
+          eq(cardState.userId, userId),
+          eq(cardState.questionId, questionId),
+        ),
+      )
+      .limit(1),
     getFsrsScheduler(),
   ]);
 
-  const card = replayFsrsLogs(logs, scheduler, { cardId: questionId });
-  if (!card) {
+  const rawCard = replayFsrsLogs(logs, scheduler, { cardId: questionId });
+  if (!rawCard) {
     throw new Error(`No review logs found to replay for question ${questionId}`);
   }
 
+  const card = applyDeferFloor(rawCard, logs, existingCardRows[0]?.fsrsState);
   const serialized = serializeFsrsCard(card);
   const fsrsState: Record<string, unknown> = { ...serialized };
 
@@ -255,7 +323,7 @@ export async function replayMultipleQuestions(
     return replayed;
   }
 
-  const [allLogs, scheduler] = await Promise.all([
+  const [allLogs, existingCardRows, scheduler] = await Promise.all([
     tx
       .select({
         id: reviewLog.id,
@@ -271,8 +339,25 @@ export async function replayMultipleQuestions(
         ),
       )
       .orderBy(asc(reviewLog.reviewedAt), asc(reviewLog.id)),
+    tx
+      .select({
+        questionId: cardState.questionId,
+        fsrsState: cardState.fsrsState,
+      })
+      .from(cardState)
+      .where(
+        and(
+          eq(cardState.userId, userId),
+          inArray(cardState.questionId, uniqueIds),
+        ),
+      ),
     getFsrsScheduler(),
   ]);
+
+  const existingStateByQuestionId = new Map<string, Record<string, unknown>>();
+  for (const row of existingCardRows) {
+    existingStateByQuestionId.set(row.questionId, row.fsrsState);
+  }
 
   const logsByQuestionId = new Map<
     string,
@@ -305,10 +390,15 @@ export async function replayMultipleQuestions(
     if (!logs || logs.length === 0) {
       continue;
     }
-    const card = replayFsrsLogs(logs, scheduler, { cardId: questionId });
-    if (!card) {
+    const rawCard = replayFsrsLogs(logs, scheduler, { cardId: questionId });
+    if (!rawCard) {
       continue;
     }
+    const card = applyDeferFloor(
+      rawCard,
+      logs,
+      existingStateByQuestionId.get(questionId),
+    );
     replayed.set(questionId, card);
     const serialized = serializeFsrsCard(card);
     upserts.push({

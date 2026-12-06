@@ -9,7 +9,7 @@ import {
   QuestionRevisionSchema,
   QuestionSchema,
 } from '@changshi/shared';
-import { eq, sql } from 'drizzle-orm';
+import { eq, isNotNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { closeDbConnection, db } from '../src/db/index.js';
 import { book, question, questionRevision } from '../src/db/schema.js';
@@ -139,14 +139,24 @@ export function loadCuratedDataset(
     ? RevisionsFileSchema.parse(readJsonFile(revisionsPath))
     : [];
 
-  const bookIds = new Set(books.map((b) => b.id));
+  const bookIds = new Set<string>();
+  for (const b of books) {
+    if (bookIds.has(b.id)) {
+      throw new Error(`Duplicate book id "${b.id}" in ${booksPath}`);
+    }
+    bookIds.add(b.id);
+  }
+
+  const questionIds = new Set<string>();
   for (const q of questions) {
+    if (questionIds.has(q.id)) {
+      throw new Error(`Duplicate question id "${q.id}" in ${questionsPath}`);
+    }
     if (!bookIds.has(q.bookId)) {
       throw new Error(`Question ${q.id} references unknown bookId ${q.bookId}`);
     }
+    questionIds.add(q.id);
   }
-
-  const questionIds = new Set(questions.map((q) => q.id));
   const revisionById = new Map<string, QuestionRevision>();
 
   const registerRevision = (rev: QuestionRevision): void => {
@@ -213,6 +223,7 @@ export async function seedCuratedDataset(
 
     const booksToInsert: Array<typeof book.$inferInsert> = [];
     const booksToUpdate: Book[] = [];
+    const changedBookIds = new Set<string>();
 
     for (const item of dataset.books) {
       const prev = existingBookById.get(item.id);
@@ -234,6 +245,7 @@ export async function seedCuratedDataset(
           prev.sort !== item.sort;
         if (metaChanged) {
           booksToUpdate.push(item);
+          changedBookIds.add(item.id);
         }
       }
     }
@@ -266,11 +278,19 @@ export async function seedCuratedDataset(
         .where(eq(book.id, item.id));
     }
 
-    const existingQuestions = await tx.select().from(question);
+    const [existingQuestions, existingPatchedRows] = await Promise.all([
+      tx.select().from(question),
+      tx
+        .selectDistinct({ questionId: questionRevision.questionId })
+        .from(questionRevision)
+        .where(isNotNull(questionRevision.field)),
+    ]);
     const existingQuestionById = new Map(
       existingQuestions.map((q) => [q.id, q]),
     );
-    const changedBookIds = new Set<string>();
+    const patchedQuestionIds = new Set(
+      existingPatchedRows.map((row) => row.questionId),
+    );
 
     const questionsToInsert: Array<typeof question.$inferInsert> = [];
     const questionsToUpdate: Array<{
@@ -300,26 +320,36 @@ export async function seedCuratedDataset(
           changedBookIds.add(item.bookId);
         }
       } else if (!questionContentEquals(prev, item)) {
-        questionsToUpdate.push({ item, options, prev });
-        if (preExistingBookIds.has(item.bookId)) {
-          changedBookIds.add(item.bookId);
-        }
-        if (
-          prev.bookId !== item.bookId &&
-          preExistingBookIds.has(prev.bookId)
-        ) {
-          changedBookIds.add(prev.bookId);
+        const isProtectedByRevision =
+          prev.version > item.version ||
+          (item.version <= prev.version && patchedQuestionIds.has(item.id));
+        if (isProtectedByRevision) {
+          questionsUnchanged += 1;
+        } else {
+          questionsToUpdate.push({ item, options, prev });
+          if (preExistingBookIds.has(item.bookId)) {
+            changedBookIds.add(item.bookId);
+          }
+          if (
+            prev.bookId !== item.bookId &&
+            preExistingBookIds.has(prev.bookId)
+          ) {
+            changedBookIds.add(prev.bookId);
+          }
         }
       } else {
         questionsUnchanged += 1;
       }
     }
 
+    let questionsInserted = 0;
     if (questionsToInsert.length > 0) {
-      await tx
+      const insertedQuestions = await tx
         .insert(question)
         .values(questionsToInsert)
-        .onConflictDoNothing({ target: question.id });
+        .onConflictDoNothing({ target: question.id })
+        .returning({ id: question.id });
+      questionsInserted = insertedQuestions.length;
     }
 
     for (const { item, options, prev } of questionsToUpdate) {
@@ -333,7 +363,7 @@ export async function seedCuratedDataset(
           answer: item.answer,
           explanation: item.explanation,
           sourceRef: item.sourceRef,
-          version: prev.version + 1,
+          version: Math.max(prev.version + 1, item.version),
         })
         .where(eq(question.id, item.id));
     }
@@ -394,7 +424,7 @@ export async function seedCuratedDataset(
       booksInserted: booksToInsert.length,
       booksUpdated: booksToUpdate.length,
       booksVersionBumped,
-      questionsInserted: questionsToInsert.length,
+      questionsInserted,
       questionsUpdated: questionsToUpdate.length,
       questionsUnchanged,
       revisionsInserted,
