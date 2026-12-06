@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>常识校本</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" id="topbar">
+      <span class="brand">常识校本</span>
+      <button class="chip-btn" data-act="theme" id="themeBtn">深色</button>
+    </header>
+    <main id="view"></main>
+    <nav class="tabbar" id="tabbar">
+      <button data-act="tab" data-arg="books">题册</button>
+      <button data-act="tab" data-arg="practice">练习</button>
+      <button data-act="tab" data-arg="errata">勘误</button>
+      <button data-act="tab" data-arg="me">我的</button>
+    </nav>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
