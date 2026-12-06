@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -10,6 +11,36 @@
       "types": "./src/index.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./schemas": {
+      "types": "./src/schemas.ts",
+      "import": "./dist/schemas.js",
+      "default": "./dist/schemas.js"
+    },
+    "./fsrs": {
+      "types": "./src/fsrs.ts",
+      "import": "./dist/fsrs.js",
+      "default": "./dist/fsrs.js"
+    },
+    "./queue": {
+      "types": "./src/queue.ts",
+      "import": "./dist/queue.js",
+      "default": "./dist/queue.js"
+    },
+    "./stats": {
+      "types": "./src/stats.ts",
+      "import": "./dist/stats.js",
+      "default": "./dist/stats.js"
+    },
+    "./codes": {
+      "types": "./src/codes.ts",
+      "import": "./dist/codes.js",
+      "default": "./dist/codes.js"
+    },
+    "./scoring": {
+      "types": "./src/scoring.ts",
+      "import": "./dist/scoring.js",
+      "default": "./dist/scoring.js"
     }
   },
   "scripts": {

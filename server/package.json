@@ -16,8 +16,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts",
+    "db:publish-revisions": "tsx scripts/publish-revisions.ts",
     "codes:gen": "tsx scripts/generate-codes.ts"
   },
   "dependencies": {
