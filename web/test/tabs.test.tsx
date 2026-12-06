@@ -366,8 +366,8 @@ describe('PR-07 底部三页签 UI', () => {
       expect(
         screen.getByRole('link', { name: '开始今日 10 题' }),
       ).toBeTruthy();
+      expect(screen.getByText(/已顺延 26 题，今日优先复 20 题/)).toBeTruthy();
     });
-    expect(screen.getByText(/已顺延 26 题，今日优先复 20 题/)).toBeTruthy();
   });
 
   it('PracticePage renders 2x2 mode grid with separated tags, book scoping, and 4 topic pills calling openSearch', () => {
