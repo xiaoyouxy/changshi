@@ -8,15 +8,27 @@ import {
   authRoutes,
   createAuthRoutes,
 } from './routes/auth.js';
-import { healthRoutes } from './routes/health.js';
 import {
-  booksStubRoutes,
-  reviewsStubRoutes,
-  unlockStubRoutes,
-} from './routes/stubs.js';
+  type BooksRoutesDeps,
+  booksRoutes,
+  createBooksRoutes,
+  createRevisionsRoutes,
+  type RevisionsRoutesDeps,
+  revisionsRoutes,
+} from './routes/books.js';
+import { healthRoutes } from './routes/health.js';
+import { reviewsStubRoutes } from './routes/stubs.js';
+import {
+  createUnlockRoutes,
+  type UnlockRoutesDeps,
+  unlockRoutes,
+} from './routes/unlock.js';
 
 export interface CreateAppDeps {
   readonly auth?: AuthRoutesDeps;
+  readonly books?: BooksRoutesDeps;
+  readonly revisions?: RevisionsRoutesDeps;
+  readonly unlock?: UnlockRoutesDeps;
 }
 
 export function createApp(deps: CreateAppDeps = {}) {
@@ -47,13 +59,23 @@ export function createApp(deps: CreateAppDeps = {}) {
   const resolvedAuthRoutes = deps.auth
     ? createAuthRoutes(deps.auth)
     : authRoutes;
+  const resolvedBooksRoutes = deps.books
+    ? createBooksRoutes(deps.books)
+    : booksRoutes;
+  const resolvedRevisionsRoutes = deps.revisions
+    ? createRevisionsRoutes(deps.revisions)
+    : revisionsRoutes;
+  const resolvedUnlockRoutes = deps.unlock
+    ? createUnlockRoutes(deps.unlock)
+    : unlockRoutes;
 
   return app
     .route('/api', healthRoutes)
-    .route('/api/books', booksStubRoutes)
+    .route('/api/books', resolvedBooksRoutes)
+    .route('/api/revisions', resolvedRevisionsRoutes)
     .route('/api/auth', resolvedAuthRoutes)
     .route('/api/reviews', reviewsStubRoutes)
-    .route('/api/unlock', unlockStubRoutes);
+    .route('/api/unlock', resolvedUnlockRoutes);
 }
 
 export const app = createApp();

@@ -32,11 +32,7 @@ describe('@changshi/server skeleton routes', () => {
     expect(doc.paths?.['/api/health']?.get).toBeDefined();
   });
 
-  it.each([
-    { method: 'GET', path: '/api/books', module: 'books' },
-    { method: 'POST', path: '/api/reviews', module: 'reviews' },
-    { method: 'POST', path: '/api/unlock', module: 'unlock' },
-  ])(
+  it.each([{ method: 'POST', path: '/api/reviews', module: 'reviews' }])(
     '$method $path returns 501 NOT_IMPLEMENTED for $module stub',
     async ({ method, path, module }) => {
       const res = await app.request(path, { method });
