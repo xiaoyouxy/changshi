@@ -1,0 +1,47 @@
+[
+  {
+    "id": "01-trial",
+    "name": "01 高频体验池",
+    "description": "免费精选高频常识，覆盖法律、政治经济、历史人文与地理科技，含现行法条红绿修订样本。",
+    "access": "free",
+    "sort": 0,
+    "version": 1,
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "02-law",
+    "name": "02 法律常识",
+    "description": "宪法、民法典、刑法、行政法、公司法与劳动法核心高频考点，已按现行有效法条核对。",
+    "access": "paid",
+    "sort": 1,
+    "version": 1,
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "03-politics-economy",
+    "name": "03 政治经济",
+    "description": "国家机构职权、宏观经济指标、财政货币政策与国际贸易基础常识。",
+    "access": "paid",
+    "sort": 2,
+    "version": 1,
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "04-history-culture",
+    "name": "04 历史人文",
+    "description": "中国古代史、近现代史、经典典籍、书画艺术与传统礼俗高频考点。",
+    "access": "paid",
+    "sort": 3,
+    "version": 1,
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "05-geo-tech",
+    "name": "05 地理科技",
+    "description": "中国与世界自然地理、天文历法、物理化学生物及前沿航天科技常识。",
+    "access": "paid",
+    "sort": 4,
+    "version": 1,
+    "updatedAt": "2026-12-06T12:00:00Z"
+  }
+]

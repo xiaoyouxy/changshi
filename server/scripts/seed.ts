@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   type Book,
@@ -14,7 +14,10 @@ import { z } from 'zod';
 import { closeDbConnection, db } from '../src/db/index.js';
 import { book, question, questionRevision } from '../src/db/schema.js';
 
-const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+export const ROOT_DIR = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
 const DEFAULT_CURATED_DIR = resolve(ROOT_DIR, 'data/curated');
 
 const BooksFileSchema = z.array(BookSchema);
@@ -38,22 +41,101 @@ export interface SeedSummary {
   revisionsSkipped: number;
 }
 
+type DatabaseInstance = typeof db;
+
+export function stripLeadingDoubleDash(argv: readonly string[]): string[] {
+  let start = 0;
+  while (start < argv.length && argv[start] === '--') {
+    start += 1;
+  }
+  return argv.slice(start);
+}
+
+export function resolveRepoRelativePath(
+  inputPath: string,
+  rootDir: string = ROOT_DIR,
+  cwd: string = process.cwd(),
+): string {
+  if (isAbsolute(inputPath)) {
+    return inputPath;
+  }
+  const fromRoot = resolve(rootDir, inputPath);
+  if (existsSync(fromRoot)) {
+    return fromRoot;
+  }
+  const fromCwd = resolve(cwd, inputPath);
+  if (existsSync(fromCwd)) {
+    return fromCwd;
+  }
+  return fromRoot;
+}
+
+export function parseCuratedDirArg(
+  argv: readonly string[],
+  rootDir: string = ROOT_DIR,
+  cwd: string = process.cwd(),
+): string {
+  const args = stripLeadingDoubleDash(argv);
+  for (let i = 0; i < args.length; i += 1) {
+    const token = args[i];
+    if (token === '--dir') {
+      const value = args[i + 1];
+      if (!value || value.startsWith('--')) {
+        throw new Error('Missing value for --dir');
+      }
+      return resolveRepoRelativePath(value, rootDir, cwd);
+    }
+    if (token?.startsWith('--dir=')) {
+      const value = token.slice('--dir='.length);
+      if (!value) {
+        throw new Error('Missing value for --dir');
+      }
+      return resolveRepoRelativePath(value, rootDir, cwd);
+    }
+  }
+  return resolve(rootDir, 'data/curated');
+}
+
 function readJsonFile(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf-8'));
 }
 
-export function loadCuratedDataset(curatedDir: string = DEFAULT_CURATED_DIR): CuratedDataset {
-  const booksPath = resolve(curatedDir, 'books.json');
-  const questionsPath = resolve(curatedDir, 'questions.json');
-  const revisionsPath = resolve(curatedDir, 'revisions.json');
+function findDatasetFile(
+  curatedDir: string,
+  candidates: readonly string[],
+): string | undefined {
+  for (const filename of candidates) {
+    const fullPath = resolve(curatedDir, filename);
+    if (existsSync(fullPath)) {
+      return fullPath;
+    }
+  }
+  return undefined;
+}
 
-  if (!existsSync(booksPath) || !existsSync(questionsPath)) {
+export function loadCuratedDataset(
+  curatedDir: string = DEFAULT_CURATED_DIR,
+): CuratedDataset {
+  const booksPath = findDatasetFile(curatedDir, [
+    'books.json',
+    'phase1-books.json',
+  ]);
+  const questionsPath = findDatasetFile(curatedDir, [
+    'questions.json',
+    'phase1-questions.json',
+  ]);
+  const revisionsPath = findDatasetFile(curatedDir, [
+    'revisions.json',
+    'phase1-revisions.json',
+  ]);
+
+  if (!booksPath || !questionsPath) {
     throw new Error(`Curated dataset files missing in ${curatedDir}`);
   }
 
   const books = BooksFileSchema.parse(readJsonFile(booksPath));
   const questions = QuestionsFileSchema.parse(readJsonFile(questionsPath));
-  const revisions = existsSync(revisionsPath)
+  const topLevelRevisions = revisionsPath
     ? RevisionsFileSchema.parse(readJsonFile(revisionsPath))
     : [];
 
@@ -65,13 +147,39 @@ export function loadCuratedDataset(curatedDir: string = DEFAULT_CURATED_DIR): Cu
   }
 
   const questionIds = new Set(questions.map((q) => q.id));
-  for (const rev of revisions) {
+  const revisionById = new Map<string, QuestionRevision>();
+
+  const registerRevision = (rev: QuestionRevision): void => {
     if (!questionIds.has(rev.questionId)) {
-      throw new Error(`Revision ${rev.id} references unknown questionId ${rev.questionId}`);
+      throw new Error(
+        `Revision ${rev.id} references unknown questionId ${rev.questionId}`,
+      );
+    }
+    const existing = revisionById.get(rev.id);
+    if (existing && existing.questionId !== rev.questionId) {
+      throw new Error(
+        `Revision ${rev.id} has conflicting questionId (${existing.questionId} vs ${rev.questionId})`,
+      );
+    }
+    if (!existing) {
+      revisionById.set(rev.id, rev);
+    }
+  };
+
+  for (const rev of topLevelRevisions) {
+    registerRevision(rev);
+  }
+  for (const q of questions) {
+    for (const rev of q.revisions) {
+      registerRevision(rev);
     }
   }
 
-  return { books, questions, revisions };
+  return {
+    books,
+    questions,
+    revisions: Array.from(revisionById.values()),
+  };
 }
 
 function getQuestionOptions(q: Question): string[] | null {
@@ -94,19 +202,22 @@ function questionContentEquals(
   );
 }
 
-export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedSummary> {
-  return db.transaction(async (tx) => {
+export async function seedCuratedDataset(
+  dataset: CuratedDataset,
+  database: DatabaseInstance = db,
+): Promise<SeedSummary> {
+  return database.transaction(async (tx) => {
     const existingBooks = await tx.select().from(book);
     const existingBookById = new Map(existingBooks.map((b) => [b.id, b]));
     const preExistingBookIds = new Set(existingBookById.keys());
 
-    let booksInserted = 0;
-    let booksUpdated = 0;
+    const booksToInsert: Array<typeof book.$inferInsert> = [];
+    const booksToUpdate: Book[] = [];
 
     for (const item of dataset.books) {
       const prev = existingBookById.get(item.id);
       if (!prev) {
-        await tx.insert(book).values({
+        booksToInsert.push({
           id: item.id,
           name: item.name,
           description: item.description,
@@ -115,7 +226,6 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
           version: item.version,
           updatedAt: new Date(item.updatedAt),
         });
-        booksInserted += 1;
       } else {
         const metaChanged =
           prev.name !== item.name ||
@@ -123,27 +233,51 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
           prev.access !== item.access ||
           prev.sort !== item.sort;
         if (metaChanged) {
-          await tx
-            .update(book)
-            .set({
-              name: item.name,
-              description: item.description,
-              access: item.access,
-              sort: item.sort,
-              updatedAt: new Date(),
-            })
-            .where(eq(book.id, item.id));
-          booksUpdated += 1;
+          booksToUpdate.push(item);
         }
       }
     }
 
+    if (booksToInsert.length > 0) {
+      await tx
+        .insert(book)
+        .values(booksToInsert)
+        .onConflictDoUpdate({
+          target: book.id,
+          set: {
+            name: sql`excluded.name`,
+            description: sql`excluded.description`,
+            access: sql`excluded.access`,
+            sort: sql`excluded.sort`,
+          },
+        });
+    }
+
+    for (const item of booksToUpdate) {
+      await tx
+        .update(book)
+        .set({
+          name: item.name,
+          description: item.description,
+          access: item.access,
+          sort: item.sort,
+          updatedAt: new Date(),
+        })
+        .where(eq(book.id, item.id));
+    }
+
     const existingQuestions = await tx.select().from(question);
-    const existingQuestionById = new Map(existingQuestions.map((q) => [q.id, q]));
+    const existingQuestionById = new Map(
+      existingQuestions.map((q) => [q.id, q]),
+    );
     const changedBookIds = new Set<string>();
 
-    let questionsInserted = 0;
-    let questionsUpdated = 0;
+    const questionsToInsert: Array<typeof question.$inferInsert> = [];
+    const questionsToUpdate: Array<{
+      item: Question;
+      options: string[] | null;
+      prev: typeof question.$inferSelect;
+    }> = [];
     let questionsUnchanged = 0;
 
     for (const item of dataset.questions) {
@@ -151,7 +285,7 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
       const prev = existingQuestionById.get(item.id);
 
       if (!prev) {
-        await tx.insert(question).values({
+        questionsToInsert.push({
           id: item.id,
           bookId: item.bookId,
           type: item.type,
@@ -162,29 +296,18 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
           sourceRef: item.sourceRef,
           version: item.version,
         });
-        questionsInserted += 1;
         if (preExistingBookIds.has(item.bookId)) {
           changedBookIds.add(item.bookId);
         }
       } else if (!questionContentEquals(prev, item)) {
-        await tx
-          .update(question)
-          .set({
-            bookId: item.bookId,
-            type: item.type,
-            stem: item.stem,
-            options,
-            answer: item.answer,
-            explanation: item.explanation,
-            sourceRef: item.sourceRef,
-            version: prev.version + 1,
-          })
-          .where(eq(question.id, item.id));
-        questionsUpdated += 1;
+        questionsToUpdate.push({ item, options, prev });
         if (preExistingBookIds.has(item.bookId)) {
           changedBookIds.add(item.bookId);
         }
-        if (prev.bookId !== item.bookId && preExistingBookIds.has(prev.bookId)) {
+        if (
+          prev.bookId !== item.bookId &&
+          preExistingBookIds.has(prev.bookId)
+        ) {
           changedBookIds.add(prev.bookId);
         }
       } else {
@@ -192,36 +315,66 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
       }
     }
 
-    const questionBookMap = new Map(dataset.questions.map((q) => [q.id, q.bookId]));
+    if (questionsToInsert.length > 0) {
+      await tx
+        .insert(question)
+        .values(questionsToInsert)
+        .onConflictDoNothing({ target: question.id });
+    }
+
+    for (const { item, options, prev } of questionsToUpdate) {
+      await tx
+        .update(question)
+        .set({
+          bookId: item.bookId,
+          type: item.type,
+          stem: item.stem,
+          options,
+          answer: item.answer,
+          explanation: item.explanation,
+          sourceRef: item.sourceRef,
+          version: prev.version + 1,
+        })
+        .where(eq(question.id, item.id));
+    }
+
+    const questionBookMap = new Map(
+      dataset.questions.map((q) => [q.id, q.bookId]),
+    );
     let revisionsInserted = 0;
     let revisionsSkipped = 0;
 
-    for (const rev of dataset.revisions) {
-      const inserted = await tx
+    if (dataset.revisions.length > 0) {
+      const insertedRows = await tx
         .insert(questionRevision)
-        .values({
-          id: rev.id,
-          questionId: rev.questionId,
-          kind: rev.kind,
-          field: rev.field,
-          before: rev.before,
-          after: rev.after,
-          reason: rev.reason,
-          basis: rev.basis,
-          basisUrl: rev.basisUrl,
-          createdAt: new Date(rev.createdAt),
-        })
+        .values(
+          dataset.revisions.map((rev) => ({
+            id: rev.id,
+            questionId: rev.questionId,
+            kind: rev.kind,
+            field: rev.field,
+            before: rev.before,
+            after: rev.after,
+            reason: rev.reason,
+            basis: rev.basis,
+            basisUrl: rev.basisUrl,
+            createdAt: new Date(rev.createdAt),
+          })),
+        )
         .onConflictDoNothing({ target: questionRevision.id })
-        .returning({ id: questionRevision.id });
+        .returning({
+          id: questionRevision.id,
+          questionId: questionRevision.questionId,
+        });
 
-      if (inserted.length > 0) {
-        revisionsInserted += 1;
-        const bid = questionBookMap.get(rev.questionId);
+      revisionsInserted = insertedRows.length;
+      revisionsSkipped = dataset.revisions.length - insertedRows.length;
+
+      for (const row of insertedRows) {
+        const bid = questionBookMap.get(row.questionId);
         if (bid && preExistingBookIds.has(bid)) {
           changedBookIds.add(bid);
         }
-      } else {
-        revisionsSkipped += 1;
       }
     }
 
@@ -238,25 +391,16 @@ export async function seedCuratedDataset(dataset: CuratedDataset): Promise<SeedS
     }
 
     return {
-      booksInserted,
-      booksUpdated,
+      booksInserted: booksToInsert.length,
+      booksUpdated: booksToUpdate.length,
       booksVersionBumped,
-      questionsInserted,
-      questionsUpdated,
+      questionsInserted: questionsToInsert.length,
+      questionsUpdated: questionsToUpdate.length,
       questionsUnchanged,
       revisionsInserted,
       revisionsSkipped,
     };
   });
-}
-
-function parseCuratedDirArg(argv: string[]): string {
-  const idx = argv.indexOf('--dir');
-  const dirArg = idx !== -1 ? argv[idx + 1] : undefined;
-  if (dirArg) {
-    return resolve(dirArg);
-  }
-  return DEFAULT_CURATED_DIR;
 }
 
 async function main(): Promise<void> {
