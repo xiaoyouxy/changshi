@@ -1,0 +1,9 @@
+packages:
+  - 'shared'
+  - 'server'
+  - 'web'
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@tanstack/query-core@5.108.6'
+  - '@tanstack/react-query@5.108.6'

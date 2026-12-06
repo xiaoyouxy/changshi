@@ -1,0 +1,23 @@
+{
+  "name": "changshi-xiaoben",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @changshi/server --filter @changshi/web dev",
+    "dev:server": "pnpm --filter @changshi/server dev",
+    "dev:web": "pnpm --filter @changshi/web dev",
+    "build": "pnpm --filter @changshi/shared build && pnpm --filter @changshi/server --if-present build && pnpm --filter @changshi/web --if-present build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:push": "pnpm --filter @changshi/server db:push",
+    "db:seed": "pnpm --filter @changshi/server db:seed",
+    "codes:gen": "pnpm --filter @changshi/server codes:gen"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
