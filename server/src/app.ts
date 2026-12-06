@@ -17,7 +17,14 @@ import {
   revisionsRoutes,
 } from './routes/books.js';
 import { healthRoutes } from './routes/health.js';
-import { reviewsStubRoutes } from './routes/stubs.js';
+import {
+  createProgressRoutes,
+  createReviewsRoutes,
+  type ProgressRoutesDeps,
+  progressRoutes,
+  type ReviewsRoutesDeps,
+  reviewsRoutes,
+} from './routes/reviews.js';
 import {
   createUnlockRoutes,
   type UnlockRoutesDeps,
@@ -28,6 +35,8 @@ export interface CreateAppDeps {
   readonly auth?: AuthRoutesDeps;
   readonly books?: BooksRoutesDeps;
   readonly revisions?: RevisionsRoutesDeps;
+  readonly reviews?: ReviewsRoutesDeps;
+  readonly progress?: ProgressRoutesDeps;
   readonly unlock?: UnlockRoutesDeps;
 }
 
@@ -65,6 +74,12 @@ export function createApp(deps: CreateAppDeps = {}) {
   const resolvedRevisionsRoutes = deps.revisions
     ? createRevisionsRoutes(deps.revisions)
     : revisionsRoutes;
+  const resolvedReviewsRoutes = deps.reviews
+    ? createReviewsRoutes(deps.reviews)
+    : reviewsRoutes;
+  const resolvedProgressRoutes = deps.progress
+    ? createProgressRoutes(deps.progress)
+    : progressRoutes;
   const resolvedUnlockRoutes = deps.unlock
     ? createUnlockRoutes(deps.unlock)
     : unlockRoutes;
@@ -74,7 +89,8 @@ export function createApp(deps: CreateAppDeps = {}) {
     .route('/api/books', resolvedBooksRoutes)
     .route('/api/revisions', resolvedRevisionsRoutes)
     .route('/api/auth', resolvedAuthRoutes)
-    .route('/api/reviews', reviewsStubRoutes)
+    .route('/api/reviews', resolvedReviewsRoutes)
+    .route('/api/progress', resolvedProgressRoutes)
     .route('/api/unlock', resolvedUnlockRoutes);
 }
 

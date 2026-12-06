@@ -17,31 +17,32 @@ describe('@changshi/server skeleton routes', () => {
     }
   });
 
-  it('GET /api/openapi.json returns 200 with a valid OpenAPI 3.1 document', async () => {
+  it('GET /api/openapi.json returns 200 with all Phase 1 route groups and zero 501 stubs', async () => {
     const res = await app.request('/api/openapi.json');
 
     expect(res.status).toBe(200);
     const doc = (await res.json()) as {
       openapi?: string;
       info?: { title?: string; version?: string };
-      paths?: Record<string, Record<string, unknown>>;
+      paths?: Record<string, Record<string, { responses?: Record<string, unknown> }>>;
     };
 
     expect(doc.openapi).toBe('3.1.0');
     expect(doc.info?.title).toBe('Changshi Xiaoben API');
     expect(doc.paths?.['/api/health']?.get).toBeDefined();
+    expect(doc.paths?.['/api/auth/login']?.post).toBeDefined();
+    expect(doc.paths?.['/api/books']?.get).toBeDefined();
+    expect(doc.paths?.['/api/revisions/samples']?.get).toBeDefined();
+    expect(doc.paths?.['/api/unlock/config']?.get).toBeDefined();
+    expect(doc.paths?.['/api/reviews']?.post).toBeDefined();
+    expect(doc.paths?.['/api/reviews/import-guest']?.post).toBeDefined();
+    expect(doc.paths?.['/api/progress']?.get).toBeDefined();
+    expect(doc.paths?.['/api/progress/defer']?.post).toBeDefined();
+
+    for (const methods of Object.values(doc.paths ?? {})) {
+      for (const operation of Object.values(methods)) {
+        expect(operation.responses?.['501']).toBeUndefined();
+      }
+    }
   });
-
-  it.each([{ method: 'POST', path: '/api/reviews', module: 'reviews' }])(
-    '$method $path returns 501 NOT_IMPLEMENTED for $module stub',
-    async ({ method, path, module }) => {
-      const res = await app.request(path, { method });
-
-      expect(res.status).toBe(501);
-      expect(await res.json()).toEqual({
-        error: 'NOT_IMPLEMENTED',
-        module,
-      });
-    },
-  );
 });
