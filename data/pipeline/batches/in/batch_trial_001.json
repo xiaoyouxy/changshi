@@ -1,0 +1,333 @@
+{
+  "batch": 1,
+  "count": 24,
+  "bookFilter": "trial",
+  "items": [
+    {
+      "id": "trial-4575",
+      "bookId": "trial",
+      "sourceId": "4575",
+      "sourceRef": "原题本第 4575 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "根据《劳动法》规定，劳动合同可以约定试用期，试用期最长不得超过几个月？",
+      "rawAnswer": "6个月"
+    },
+    {
+      "id": "trial-1525",
+      "bookId": "trial",
+      "sourceId": "1525",
+      "sourceRef": "原题本第 1525 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "行政诉讼的原告和被告是",
+      "rawAnswer": "恒定的"
+    },
+    {
+      "id": "trial-202",
+      "bookId": "trial",
+      "sourceId": "202",
+      "sourceRef": "原题本第 202 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "美国1787年宪法规定，解释宪法的权力在",
+      "rawAnswer": "最高法院"
+    },
+    {
+      "id": "trial-2630",
+      "bookId": "trial",
+      "sourceId": "2630",
+      "sourceRef": "原题本第 2630 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "按照我国《合同法》规定，债务人将合同的义务全部或者部分转移给第三人的",
+      "rawAnswer": "需要取得债权人同意"
+    },
+    {
+      "id": "trial-3489",
+      "bookId": "trial",
+      "sourceId": "3489",
+      "sourceRef": "原题本第 3489 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "我国商标法规定，注册商标的有效期为十年，自何日起算？",
+      "rawAnswer": "自核准注册之日"
+    },
+    {
+      "id": "trial-72",
+      "bookId": "trial",
+      "sourceId": "72",
+      "sourceRef": "原题本第 72 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "按照公司法规定，股份有限公司发起人的股份在公司设立几年内不能转让？",
+      "rawAnswer": "3年"
+    },
+    {
+      "id": "trial-985",
+      "bookId": "trial",
+      "sourceId": "985",
+      "sourceRef": "原题本第 985 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "在中国宪法史上，由劳动人民制定的第一部宪法性文件是",
+      "rawAnswer": "《中华苏维埃共和国宪法大纲》"
+    },
+    {
+      "id": "trial-98",
+      "bookId": "trial",
+      "sourceId": "98",
+      "sourceRef": "原题本第 98 题",
+      "rawType": "judge",
+      "targetType": "judge",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "在劳动合同中写有“发生工伤事故责任自负”的条款，是否具有法律效力？",
+      "rawAnswer": false
+    },
+    {
+      "id": "trial-1829",
+      "bookId": "trial",
+      "sourceId": "1829",
+      "sourceRef": "原题本第 1829 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "我国刑法规定在我国领域内的犯罪是指",
+      "rawAnswer": "犯罪行为或结果有一项发生在我国领域内"
+    },
+    {
+      "id": "trial-2097",
+      "bookId": "trial",
+      "sourceId": "2097",
+      "sourceRef": "原题本第 2097 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "我国宪法规定，行使宪法解释权的机关是",
+      "rawAnswer": "全国人大常务委员会"
+    },
+    {
+      "id": "trial-1687",
+      "bookId": "trial",
+      "sourceId": "1687",
+      "sourceRef": "原题本第 1687 题",
+      "rawType": "judge",
+      "targetType": "judge",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "乞力马扎罗山冰川和安第斯山冰川都属热带高山冰川,对吗？",
+      "rawAnswer": true
+    },
+    {
+      "id": "trial-2588",
+      "bookId": "trial",
+      "sourceId": "2588",
+      "sourceRef": "原题本第 2588 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "柳宗元的《三戒》包括《临江之麋》《永某氏之鼠》和",
+      "rawAnswer": "《黔之驴》"
+    },
+    {
+      "id": "trial-2606",
+      "bookId": "trial",
+      "sourceId": "2606",
+      "sourceRef": "原题本第 2606 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "茅盾的“农村三部曲”是",
+      "rawAnswer": "《春蚕》《秋收》《残冬》"
+    },
+    {
+      "id": "trial-2118",
+      "bookId": "trial",
+      "sourceId": "2118",
+      "sourceRef": "原题本第 2118 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive",
+        "multi_raw"
+      ],
+      "stem": "目前我国公司法规定，可以发行公司债券的主体有",
+      "rawAnswer": [
+        "股份有限公司",
+        "国有独资公司",
+        "国有有限责任公司"
+      ]
+    },
+    {
+      "id": "trial-2621",
+      "bookId": "trial",
+      "sourceId": "2621",
+      "sourceRef": "原题本第 2621 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "option_ref",
+        "law_sensitive"
+      ],
+      "stem": "根据我国的著作权法，中国公民的著作权在以下什么情况下自动产生？",
+      "rawAnswer": "创作完成"
+    },
+    {
+      "id": "trial-1044",
+      "bookId": "trial",
+      "sourceId": "1044",
+      "sourceRef": "原题本第 1044 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "获得第五届茅盾文学奖的长篇小说《尘埃落定》的作者是阿来，他是哪族人？",
+      "rawAnswer": "藏族"
+    },
+    {
+      "id": "trial-1119",
+      "bookId": "trial",
+      "sourceId": "1119",
+      "sourceRef": "原题本第 1119 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "1982年宪法是我国建国以来的第几部宪法？",
+      "rawAnswer": "4"
+    },
+    {
+      "id": "trial-1622",
+      "bookId": "trial",
+      "sourceId": "1622",
+      "sourceRef": "原题本第 1622 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "世界上第一部成文宪法是",
+      "rawAnswer": "美国宪法"
+    },
+    {
+      "id": "trial-2057",
+      "bookId": "trial",
+      "sourceId": "2057",
+      "sourceRef": "原题本第 2057 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "股票市场上的多头业者，即抬高股票价格以求高价抛出而获利的股票交易者，常被称为",
+      "rawAnswer": "牛"
+    },
+    {
+      "id": "trial-2480",
+      "bookId": "trial",
+      "sourceId": "2480",
+      "sourceRef": "原题本第 2480 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "我国现行《企业所得税暂行规定》规定的企业所得税税率是",
+      "rawAnswer": "33%"
+    },
+    {
+      "id": "trial-2570",
+      "bookId": "trial",
+      "sourceId": "2570",
+      "sourceRef": "原题本第 2570 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "连接太平洋和大西洋的著名海峡是",
+      "rawAnswer": "麦哲伦海峡"
+    },
+    {
+      "id": "trial-3133",
+      "bookId": "trial",
+      "sourceId": "3133",
+      "sourceRef": "原题本第 3133 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "根据发行人不同我国债券种类可分为政府债券和",
+      "rawAnswer": "公司债券"
+    },
+    {
+      "id": "trial-314",
+      "bookId": "trial",
+      "sourceId": "314",
+      "sourceRef": "原题本第 314 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "宪法规定公民有受教育的",
+      "rawAnswer": "权利和义务"
+    },
+    {
+      "id": "trial-3227",
+      "bookId": "trial",
+      "sourceId": "3227",
+      "sourceRef": "原题本第 3227 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "《前四史》指",
+      "rawAnswer": "《史记》《汉书》《后汉书》《三国志》"
+    }
+  ]
+}

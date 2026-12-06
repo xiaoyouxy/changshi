@@ -11,13 +11,22 @@ from collections import Counter
 
 DROP = [
     re.compile(r"^公考资料.*微信"),             # 页脚水印
-    re.compile(r"^常识\s*\d+\s*问[（(]"),        # 分节标题
+    re.compile(r"^常识\s*\d+\s*问([（(]|$)"),
     re.compile(r"^\d{4}-\d{2}-\d{2} .*来源"),    # 分节日期
+    re.compile(r"^-\d+-$"),
 ]
-ITEM = re.compile(r"^(\d+)\.(.*)")
+ITEM = re.compile(r"^[,，]?(\d+)\s*\.(.*)")
 NEXT_Q = re.compile(r"^(.*)[,，]\s+(.+)$")       # 「答案, 下一问」
+NEXT_Q_TIGHT = re.compile(r"^(.*)[,，](.+)$")
+ANSWER_SEP = re.compile(r"答[:：]")
 NON_ASCII_SPACE = re.compile(r"\s+(?=[^\x00-\x7f])|(?<=[^\x00-\x7f])\s+")
 MULTI = re.compile(r"[(（]多选[)）]")
+JUDGE_TRUE = frozenset({"对", "正确", "是", "是的", "有", "能", "可以", "会", "要", "属于"})
+JUDGE_FALSE = frozenset({
+    "错", "不对", "错误", "不是", "否", "没有", "不能",
+    "不可以", "不会", "不要", "不需要", "无", "无效", "不合法", "不属于",
+})
+CONTEXTUAL_JUDGE = frozenset({"无效", "不合法"})
 
 
 def lines_of(pdf):
@@ -54,7 +63,7 @@ def pairs(n, body, issues):
         parts = body.split("->")
         out, q = [], parts[0]
         for mid in parts[1:-1]:
-            m = NEXT_Q.match(mid)
+            m = NEXT_Q.match(mid) or NEXT_Q_TIGHT.match(mid)
             if not m:
                 issues.append((str(n), f"一行多问但找不到分隔: {clean(mid)[:30]}"))
                 return []
@@ -64,17 +73,40 @@ def pairs(n, body, issues):
     if "——" in body:
         q, a = body.split("——", 1)
         return [(q, a)]
+    if ANSWER_SEP.search(body):
+        q, a = ANSWER_SEP.split(body, maxsplit=1)
+        return [(q, a)]
     issues.append((str(n), f"没有 -> 或 ——: {clean(body)[:30]}"))
     return []
+
+
+def split_multi(a):
+    parts = [x for x in (clean(y) for y in re.split(r"[,，]", a)) if x]
+    if len(parts) <= 1 and "、" in a:
+        parts = [x for x in (clean(y) for y in a.split("、")) if x]
+    return parts
+
+
+def parse_judge(q, a):
+    if q.endswith("是"):
+        return None
+    if a in CONTEXTUAL_JUDGE and not re.search(r"[？?]|是否", q):
+        return None
+    if a in JUDGE_TRUE:
+        return True
+    if a in JUDGE_FALSE:
+        return False
+    return None
 
 
 def to_question(qid, q, a):
     q, a = clean(q), clean(a)
     if MULTI.search(q):
         return {"id": qid, "type": "multi", "q": clean(MULTI.sub("", q)),
-                "answer": [x for x in (clean(y) for y in re.split(r"[,，]", a)) if x]}
-    if a in ("对", "错"):
-        return {"id": qid, "type": "judge", "q": q, "answer": a == "对"}
+                "answer": split_multi(a)}
+    judged = parse_judge(q, a)
+    if judged is not None:
+        return {"id": qid, "type": "judge", "q": q, "answer": judged}
     return {"id": qid, "type": "recall", "q": q, "answer": a}
 
 

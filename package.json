@@ -15,7 +15,14 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "db:push": "pnpm --filter @changshi/server db:push",
     "db:seed": "pnpm --filter @changshi/server db:seed",
-    "codes:gen": "pnpm --filter @changshi/server codes:gen"
+    "codes:gen": "pnpm --filter @changshi/server codes:gen",
+    "pipeline:clean": "python3 -I tools/pipeline/run_pipeline.py clean",
+    "pipeline:select": "python3 -I tools/pipeline/run_pipeline.py select",
+    "pipeline:export": "python3 -I tools/pipeline/run_pipeline.py export-batches",
+    "pipeline:import": "python3 -I tools/pipeline/run_pipeline.py import-batches",
+    "pipeline:status": "python3 -I tools/pipeline/run_pipeline.py status",
+    "pipeline:validate": "python3 -I tools/pipeline/run_pipeline.py validate",
+    "pipeline:test": "python3 -I -m unittest discover -s tools/pipeline -p 'test_*.py' -v"
   },
   "devDependencies": {
     "typescript": "^7.0.2"

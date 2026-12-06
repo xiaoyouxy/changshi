@@ -1,0 +1,56 @@
+[
+  {
+    "id": "trial",
+    "name": "高频精选体验册",
+    "description": "国省考高频常识精编，覆盖法律、政治经济、历史人文、地理国情与科技生活",
+    "access": "free",
+    "sort": 0,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  },
+  {
+    "id": "law",
+    "name": "法律常识",
+    "description": "宪法、民法典、刑法、行政法、公司法与劳动法高频考点（已按现行法条核对）",
+    "access": "paid",
+    "sort": 1,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  },
+  {
+    "id": "pol_eco",
+    "name": "政治经济",
+    "description": "国家机构、党史国情、宏观经济指标与金融贸易基础",
+    "access": "paid",
+    "sort": 2,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  },
+  {
+    "id": "history_culture",
+    "name": "历史人文",
+    "description": "中国古代史、近现代史、世界史、文学典籍、哲学与传统艺术",
+    "access": "paid",
+    "sort": 3,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  },
+  {
+    "id": "geo_env",
+    "name": "地理国情",
+    "description": "自然地理、中国疆域山川、世界地理、天文历法与气候节气",
+    "access": "paid",
+    "sort": 4,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  },
+  {
+    "id": "sci_tech",
+    "name": "科技生活",
+    "description": "物理化学生物基础、航天信息科技、医学健康与日常科学原理",
+    "access": "paid",
+    "sort": 5,
+    "version": 1,
+    "updatedAt": "2026-12-06T15:41:27.445344Z"
+  }
+]

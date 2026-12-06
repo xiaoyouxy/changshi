@@ -1,0 +1,399 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/../../../.." && pwd)"
+RUNS_ROOT="/tmp/changshi-verify-runs"
+EVIDENCE_ROOT="/tmp/changshi-verify-evidence"
+SERVER_PORT=3001
+WEB_PORT=5173
+SERVER_URL="http://127.0.0.1:${SERVER_PORT}"
+WEB_URL="http://127.0.0.1:${WEB_PORT}"
+PG_HOST="${PGHOST:-localhost}"
+PG_PORT="${PGPORT:-5432}"
+PG_USER="${PGUSER:-$(id -un)}"
+
+EXPECTED_TABLES=(
+  "activation_code"
+  "app_user"
+  "book"
+  "card_state"
+  "device_session"
+  "email_code"
+  "entitlement"
+  "points_ledger"
+  "question"
+  "question_revision"
+  "review_log"
+)
+
+die() {
+  echo "[control-changshi] ERROR: $*" >&2
+  exit 1
+}
+
+require_cmd() {
+  command -v "$1" >/dev/null 2>&1 || die "Required command not found: $1"
+}
+
+sanitize_run_id() {
+  local raw="$1"
+  local clean
+  clean="$(printf '%s' "$raw" | tr '[:upper:]-' '[:lower:]_' | tr -cd 'a-z0-9_')"
+  [[ -n "$clean" ]] || die "Invalid run_id: $raw"
+  printf '%s' "$clean"
+}
+
+load_state() {
+  local run_id
+  run_id="$(sanitize_run_id "$1")"
+  local state_file="${RUNS_ROOT}/${run_id}/state.env"
+  [[ -f "$state_file" ]] || die "Run state not found: $state_file"
+  # shellcheck disable=SC1090
+  source "$state_file"
+}
+
+port_listeners() {
+  local port="$1"
+  lsof -nP -tiTCP:"$port" -sTCP:LISTEN 2>/dev/null || true
+}
+
+check_port_owned_by_pgid() {
+  local port="$1"
+  local expected_pgid="$2"
+  local pids
+  pids="$(port_listeners "$port")"
+  [[ -n "$pids" ]] || return 1
+  local pid pgid
+  for pid in $pids; do
+    pgid="$(ps -o pgid= -p "$pid" 2>/dev/null | tr -d '[:space:]')"
+    if [[ "$pgid" == "$expected_pgid" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+spawn_detached_pgroup() {
+  local log_file="$1"
+  local workdir="$2"
+  shift 2
+  python3 - "$log_file" "$workdir" "$@" <<'PY'
+import os
+import subprocess
+import sys
+
+log_file = sys.argv[1]
+workdir = sys.argv[2]
+cmd = sys.argv[3:]
+
+with open(log_file, "wb") as out:
+    proc = subprocess.Popen(
+        cmd,
+        cwd=workdir,
+        stdin=subprocess.DEVNULL,
+        stdout=out,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+print(proc.pid)
+PY
+}
+
+stop_pgroup() {
+  local pgid="$1"
+  if [[ -z "$pgid" ]]; then
+    return 0
+  fi
+  if kill -0 -- "-${pgid}" 2>/dev/null; then
+    kill -TERM -- "-${pgid}" 2>/dev/null || true
+    local i
+    for i in $(seq 1 25); do
+      if ! kill -0 -- "-${pgid}" 2>/dev/null; then
+        return 0
+      fi
+      sleep 0.2
+    done
+    kill -KILL -- "-${pgid}" 2>/dev/null || true
+  fi
+}
+
+cmd_launch() {
+  require_cmd pnpm
+  require_cmd python3
+  require_cmd curl
+  require_cmd lsof
+  require_cmd pg_isready
+  require_cmd createdb
+  require_cmd dropdb
+  require_cmd psql
+
+  local raw_id="${1:-$(date +%Y%m%d_%H%M%S)_$$}"
+  local run_id
+  run_id="$(sanitize_run_id "$raw_id")"
+  local run_dir="${RUNS_ROOT}/${run_id}"
+  local evidence_dir="${EVIDENCE_ROOT}/${run_id}"
+  local db_name="changshi_verify_${run_id}"
+  local db_url="postgres://${PG_USER}@${PG_HOST}:${PG_PORT}/${db_name}"
+
+  [[ ! -e "$run_dir" ]] || die "Run directory already exists: $run_dir"
+
+  pg_isready -h "$PG_HOST" -p "$PG_PORT" >/dev/null 2>&1 || die "PostgreSQL is not accepting connections on ${PG_HOST}:${PG_PORT}"
+
+  local busy_server busy_web
+  busy_server="$(port_listeners "$SERVER_PORT")"
+  [[ -z "$busy_server" ]] || die "Port ${SERVER_PORT} is already in use by PID(s): ${busy_server}. Refusing to double-drive an existing instance."
+  busy_web="$(port_listeners "$WEB_PORT")"
+  [[ -z "$busy_web" ]] || die "Port ${WEB_PORT} is already in use by PID(s): ${busy_web}. Refusing to double-drive an existing instance."
+
+  mkdir -p "$run_dir" "$evidence_dir"
+
+  local git_sha
+  git_sha="$(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")"
+
+  cat >"${run_dir}/state.env" <<EOF
+RUN_ID='${run_id}'
+REPO_ROOT='${REPO_ROOT}'
+GIT_SHA='${git_sha}'
+DB_NAME='${db_name}'
+DATABASE_URL='${db_url}'
+SERVER_URL='${SERVER_URL}'
+WEB_URL='${WEB_URL}'
+RUN_DIR='${run_dir}'
+EVIDENCE_DIR='${evidence_dir}'
+SERVER_PID=''
+WEB_PID=''
+EOF
+
+  fail_launch() {
+    local msg="$1"
+    echo "[control-changshi] Launch failed: $msg" >&2
+    if [[ -f "${run_dir}/server.log" ]]; then
+      echo "--- server.log ---" >&2
+      tail -n 30 "${run_dir}/server.log" >&2 || true
+    fi
+    if [[ -f "${run_dir}/web.log" ]]; then
+      echo "--- web.log ---" >&2
+      tail -n 30 "${run_dir}/web.log" >&2 || true
+    fi
+    cmd_cleanup "$run_id" >&2 || true
+    exit 1
+  }
+
+  createdb -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" "$db_name" \
+    || fail_launch "createdb failed for ${db_name}"
+
+  (
+    cd "$REPO_ROOT"
+    DATABASE_URL="$db_url" pnpm --filter @changshi/server exec drizzle-kit push --force >"${run_dir}/db-push.log" 2>&1
+    DATABASE_URL="$db_url" pnpm db:seed >"${run_dir}/db-seed.log" 2>&1
+  ) || fail_launch "schema push or seed failed (see ${run_dir}/db-push.log and db-seed.log)"
+
+  local server_pid web_pid
+  server_pid="$(
+    PORT="$SERVER_PORT" DATABASE_URL="$db_url" NODE_ENV=development \
+      spawn_detached_pgroup "${run_dir}/server.log" "$REPO_ROOT" \
+      pnpm --filter @changshi/server exec tsx src/index.ts
+  )"
+  web_pid="$(
+    spawn_detached_pgroup "${run_dir}/web.log" "$REPO_ROOT" \
+      pnpm --filter @changshi/web exec vite --host 127.0.0.1 --port "$WEB_PORT" --strictPort
+  )"
+
+  cat >"${run_dir}/state.env" <<EOF
+RUN_ID='${run_id}'
+REPO_ROOT='${REPO_ROOT}'
+GIT_SHA='${git_sha}'
+DB_NAME='${db_name}'
+DATABASE_URL='${db_url}'
+SERVER_URL='${SERVER_URL}'
+WEB_URL='${WEB_URL}'
+RUN_DIR='${run_dir}'
+EVIDENCE_DIR='${evidence_dir}'
+SERVER_PID='${server_pid}'
+WEB_PID='${web_pid}'
+EOF
+
+  local ready=0 i
+  for i in $(seq 1 40); do
+    if ! kill -0 -- "-${server_pid}" 2>/dev/null; then
+      fail_launch "server process exited prematurely"
+    fi
+    if ! kill -0 -- "-${web_pid}" 2>/dev/null; then
+      fail_launch "web process exited prematurely"
+    fi
+
+    if grep -q "changshi-server listening on http://localhost:${SERVER_PORT}" "${run_dir}/server.log" 2>/dev/null \
+      && curl -sf "${SERVER_URL}/api/health" | grep -q '"status":"ok"' \
+      && curl -sf "${WEB_URL}/api/health" | grep -q '"status":"ok"' \
+      && curl -sf "${WEB_URL}/" | grep -q '<title>常识校本</title>'; then
+      ready=1
+      break
+    fi
+    sleep 0.5
+  done
+
+  [[ "$ready" -eq 1 ]] || fail_launch "timed out waiting for server and web readiness"
+
+  echo "RUN_ID=${run_id}"
+  echo "GIT_SHA=${git_sha}"
+  echo "WEB_URL=${WEB_URL}"
+  echo "SERVER_URL=${SERVER_URL}"
+  echo "DB_NAME=${db_name}"
+  echo "EVIDENCE_DIR=${evidence_dir}"
+}
+
+cmd_doctor() {
+  [[ $# -ge 1 ]] || die "Usage: control-changshi doctor <run_id>"
+  load_state "$1"
+
+  local ok=1
+  local current_sha
+  current_sha="$(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")"
+
+  if kill -0 -- "-${SERVER_PID}" 2>/dev/null && check_port_owned_by_pgid "$SERVER_PORT" "$SERVER_PID"; then
+    echo "OK   server process group ${SERVER_PID} owns port ${SERVER_PORT}"
+  else
+    echo "FAIL server process group ${SERVER_PID} does not own port ${SERVER_PORT}" >&2
+    ok=0
+  fi
+
+  if kill -0 -- "-${WEB_PID}" 2>/dev/null && check_port_owned_by_pgid "$WEB_PORT" "$WEB_PID"; then
+    echo "OK   web process group ${WEB_PID} owns port ${WEB_PORT}"
+  else
+    echo "FAIL web process group ${WEB_PID} does not own port ${WEB_PORT}" >&2
+    ok=0
+  fi
+
+  if [[ "$current_sha" == "$GIT_SHA" ]]; then
+    echo "OK   checkout revision matches (${GIT_SHA})"
+  else
+    echo "FAIL checkout revision drifted: launched=${GIT_SHA}, current=${current_sha}" >&2
+    ok=0
+  fi
+
+  local health_body proxied_health openapi_body html_body
+  health_body="$(curl -sf "${SERVER_URL}/api/health" || true)"
+  if printf '%s' "$health_body" | grep -q '"status":"ok"' && printf '%s' "$health_body" | grep -q '"service":"changshi-server"'; then
+    echo "OK   direct ${SERVER_URL}/api/health"
+  else
+    echo "FAIL direct ${SERVER_URL}/api/health returned: ${health_body}" >&2
+    ok=0
+  fi
+
+  proxied_health="$(curl -sf "${WEB_URL}/api/health" || true)"
+  if printf '%s' "$proxied_health" | grep -q '"status":"ok"'; then
+    echo "OK   proxied ${WEB_URL}/api/health"
+  else
+    echo "FAIL proxied ${WEB_URL}/api/health returned: ${proxied_health}" >&2
+    ok=0
+  fi
+
+  openapi_body="$(curl -sf "${SERVER_URL}/api/openapi.json" || true)"
+  if printf '%s' "$openapi_body" | grep -q '"openapi":"3.1.0"'; then
+    echo "OK   ${SERVER_URL}/api/openapi.json (OpenAPI 3.1.0)"
+  else
+    echo "FAIL ${SERVER_URL}/api/openapi.json invalid" >&2
+    ok=0
+  fi
+
+  html_body="$(curl -sf "${WEB_URL}/" || true)"
+  if printf '%s' "$html_body" | grep -q '<title>常识校本</title>'; then
+    echo "OK   ${WEB_URL}/ serves 常识校本 HTML"
+  else
+    echo "FAIL ${WEB_URL}/ missing expected title" >&2
+    ok=0
+  fi
+
+  local actual_tables missing=0 tbl
+  actual_tables="$(psql "$DATABASE_URL" -Atc "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;" 2>/dev/null || true)"
+  for tbl in "${EXPECTED_TABLES[@]}"; do
+    if ! printf '%s\n' "$actual_tables" | grep -qx "$tbl"; then
+      echo "FAIL missing table in ${DB_NAME}: ${tbl}" >&2
+      missing=1
+      ok=0
+    fi
+  done
+  if [[ "$missing" -eq 0 ]]; then
+    echo "OK   database ${DB_NAME} has all ${#EXPECTED_TABLES[@]} expected tables"
+  fi
+
+  echo "INFO evidence directory: ${EVIDENCE_DIR}"
+  [[ "$ok" -eq 1 ]] || exit 1
+}
+
+cmd_api() {
+  [[ $# -ge 3 ]] || die "Usage: control-changshi api <run_id> <METHOD> <PATH> [curl_args...]"
+  load_state "$1"
+  local method="$2"
+  local path="$3"
+  shift 3
+  curl -sS -i -X "$method" "${WEB_URL}${path}" "$@"
+}
+
+cmd_save() {
+  [[ $# -ge 4 ]] || die "Usage: control-changshi save <run_id> <feature> <src_path> <dest_name>"
+  load_state "$1"
+  local feature="$2"
+  local src="$3"
+  local dest_name="$4"
+  if [[ ! -f "$src" && -f "/${src}" ]]; then
+    src="/${src}"
+  fi
+  [[ -f "$src" ]] || die "Source evidence file not found: $src"
+  local dest_dir="${EVIDENCE_DIR}/${feature}"
+  mkdir -p "$dest_dir"
+  cp "$src" "${dest_dir}/${dest_name}"
+  echo "SAVED ${dest_dir}/${dest_name}"
+}
+
+cmd_cleanup() {
+  [[ $# -ge 1 ]] || die "Usage: control-changshi cleanup <run_id>"
+  local run_id
+  run_id="$(sanitize_run_id "$1")"
+  local state_file="${RUNS_ROOT}/${run_id}/state.env"
+  if [[ ! -f "$state_file" ]]; then
+    echo "[control-changshi] No active run state for ${run_id} (already cleaned?)"
+    return 0
+  fi
+  # shellcheck disable=SC1090
+  source "$state_file"
+
+  stop_pgroup "${WEB_PID:-}"
+  stop_pgroup "${SERVER_PID:-}"
+
+  if [[ -n "${DB_NAME:-}" ]]; then
+    dropdb -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" --if-exists --force "$DB_NAME" >/dev/null 2>&1 || true
+  fi
+
+  rm -rf "${RUN_DIR}"
+
+  local evidence_count=0
+  if [[ -d "${EVIDENCE_DIR}" ]]; then
+    evidence_count="$(find "${EVIDENCE_DIR}" -type f | wc -l | tr -d '[:space:]')"
+  fi
+  echo "CLEANED run_id=${RUN_ID} db=${DB_NAME}"
+  echo "PRESERVED evidence_dir=${EVIDENCE_DIR} files=${evidence_count}"
+}
+
+usage() {
+  cat <<'EOF'
+Usage: control-changshi <command> [args]
+
+Commands:
+  launch [run_id]                     Create disposable Postgres DB, push schema, seed, start server+web
+  doctor <run_id>                     Read-only health, port ownership, revision, and schema verification
+  api <run_id> <METHOD> <PATH> [...]  Send an HTTP request through the verified web proxy
+  save <run_id> <feat> <src> <name>   Copy a Playwright MCP temp snapshot/screenshot into evidence dir
+  cleanup <run_id>                    Stop owned process groups, drop disposable DB, keep evidence dir
+EOF
+}
+
+case "${1:-}" in
+  launch) shift; cmd_launch "$@" ;;
+  doctor) shift; cmd_doctor "$@" ;;
+  api) shift; cmd_api "$@" ;;
+  save) shift; cmd_save "$@" ;;
+  cleanup) shift; cmd_cleanup "$@" ;;
+  *) usage; exit 1 ;;
+esac

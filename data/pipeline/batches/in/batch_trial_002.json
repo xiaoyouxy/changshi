@@ -1,0 +1,327 @@
+{
+  "batch": 2,
+  "count": 24,
+  "bookFilter": "trial",
+  "items": [
+    {
+      "id": "trial-4537",
+      "bookId": "trial",
+      "sourceId": "4537",
+      "sourceRef": "原题本第 4537 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "我国刑法规定，公民完全负刑事责任的年龄是",
+      "rawAnswer": "16岁"
+    },
+    {
+      "id": "trial-742",
+      "bookId": "trial",
+      "sourceId": "742",
+      "sourceRef": "原题本第 742 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "李某用铁锤砸烂法院的国徽被判处有期徒刑两年，如他自愿包赔法院损失，则对其的判处",
+      "rawAnswer": "维持原判"
+    },
+    {
+      "id": "trial-1304",
+      "bookId": "trial",
+      "sourceId": "1304",
+      "sourceRef": "原题本第 1304 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "《第九交响曲》(即《合唱交响曲》)的作者是",
+      "rawAnswer": "贝多芬"
+    },
+    {
+      "id": "trial-2303",
+      "bookId": "trial",
+      "sourceId": "2303",
+      "sourceRef": "原题本第 2303 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "《第五交响曲》(即《命运交响曲》)的作者是",
+      "rawAnswer": "贝多芬"
+    },
+    {
+      "id": "trial-2646",
+      "bookId": "trial",
+      "sourceId": "2646",
+      "sourceRef": "原题本第 2646 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "《史记》的作者司马迁是哪个朝代的人？",
+      "rawAnswer": "西汉"
+    },
+    {
+      "id": "trial-3685",
+      "bookId": "trial",
+      "sourceId": "3685",
+      "sourceRef": "原题本第 3685 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "春秋战国时期，法家的代表人是",
+      "rawAnswer": "韩非子"
+    },
+    {
+      "id": "trial-164",
+      "bookId": "trial",
+      "sourceId": "164",
+      "sourceRef": "原题本第 164 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "根据宪法规定，土地使用权可以依据法律的规定",
+      "rawAnswer": "转让"
+    },
+    {
+      "id": "trial-3043",
+      "bookId": "trial",
+      "sourceId": "3043",
+      "sourceRef": "原题本第 3043 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "诉讼时效期限是指从权利被侵害之日起超过多少年，人民法院即不予保护的时限？",
+      "rawAnswer": "二十年"
+    },
+    {
+      "id": "trial-505",
+      "bookId": "trial",
+      "sourceId": "505",
+      "sourceRef": "原题本第 505 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "有限责任公司的有限责任是指",
+      "rawAnswer": "公司的股东仅以出资额为限对公司的债务负责"
+    },
+    {
+      "id": "trial-720",
+      "bookId": "trial",
+      "sourceId": "720",
+      "sourceRef": "原题本第 720 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "民间故事《梁祝》突出反映了我国现行《婚姻法》的哪项基本制度？",
+      "rawAnswer": "婚姻自由"
+    },
+    {
+      "id": "trial-787",
+      "bookId": "trial",
+      "sourceId": "787",
+      "sourceRef": "原题本第 787 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "行政诉讼中，负举证责任的主要是",
+      "rawAnswer": "行政机关"
+    },
+    {
+      "id": "trial-832",
+      "bookId": "trial",
+      "sourceId": "832",
+      "sourceRef": "原题本第 832 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "在股票交易中，什么价格是分析股票市场行情的最基本数据？",
+      "rawAnswer": "收盘价格"
+    },
+    {
+      "id": "trial-892-2",
+      "bookId": "trial",
+      "sourceId": "892-2",
+      "sourceRef": "原题本第 892-2 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "893世界上第一部《有限责任公司法》是由哪个国家制定的？",
+      "rawAnswer": "德国"
+    },
+    {
+      "id": "trial-2587",
+      "bookId": "trial",
+      "sourceId": "2587",
+      "sourceRef": "原题本第 2587 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "“四书五经”中的“四书”是哪四部书？",
+      "rawAnswer": [
+        "中庸",
+        "孟子",
+        "论语",
+        "大学"
+      ]
+    },
+    {
+      "id": "trial-3273",
+      "bookId": "trial",
+      "sourceId": "3273",
+      "sourceRef": "原题本第 3273 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "全球最主要的火山地震带有",
+      "rawAnswer": [
+        "地中海喜玛拉雅火山地震带",
+        "环太平洋火山地震带"
+      ]
+    },
+    {
+      "id": "trial-237",
+      "bookId": "trial",
+      "sourceId": "237",
+      "sourceRef": "原题本第 237 题",
+      "rawType": "judge",
+      "targetType": "judge",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "根据《企业破产法》，参加债权人会议的全体成员都享有表决权吗？",
+      "rawAnswer": false
+    },
+    {
+      "id": "trial-4187",
+      "bookId": "trial",
+      "sourceId": "4187",
+      "sourceRef": "原题本第 4187 题",
+      "rawType": "judge",
+      "targetType": "judge",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "地图属于著作权法保护的对象吗？",
+      "rawAnswer": true
+    },
+    {
+      "id": "trial-1045",
+      "bookId": "trial",
+      "sourceId": "1045",
+      "sourceRef": "原题本第 1045 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "孔乙己是科举制度的牺牲品，科举制度始创于何时？",
+      "rawAnswer": "隋朝"
+    },
+    {
+      "id": "trial-1751",
+      "bookId": "trial",
+      "sourceId": "1751",
+      "sourceRef": "原题本第 1751 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "胸腺的作用是增强淋巴细胞的杀伤力，使淋巴细胞更为有效地杀灭细菌。胸腺只存在于人一生中的哪个阶段？",
+      "rawAnswer": "婴儿――青年"
+    },
+    {
+      "id": "trial-187",
+      "bookId": "trial",
+      "sourceId": "187",
+      "sourceRef": "原题本第 187 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "科举中，会出现一人兼解元、会元、状元的“连中三元”，其分别是在什么考试中取得的？",
+      "rawAnswer": "乡试、会试、殿试"
+    },
+    {
+      "id": "trial-2050",
+      "bookId": "trial",
+      "sourceId": "2050",
+      "sourceRef": "原题本第 2050 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "明代以后廷试的前三名依次是",
+      "rawAnswer": "状元、榜眼、探花"
+    },
+    {
+      "id": "trial-2135",
+      "bookId": "trial",
+      "sourceId": "2135",
+      "sourceRef": "原题本第 2135 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "地震发生后在地面上造成的破坏程度，叫地震烈度。地震烈度分为多少度？",
+      "rawAnswer": "12度"
+    },
+    {
+      "id": "trial-2202",
+      "bookId": "trial",
+      "sourceId": "2202",
+      "sourceRef": "原题本第 2202 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "存在于一切细胞的细胞质和细胞核中的核酸是",
+      "rawAnswer": "RNA"
+    },
+    {
+      "id": "trial-2653",
+      "bookId": "trial",
+      "sourceId": "2653",
+      "sourceRef": "原题本第 2653 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "明清两代科举考试的最高级别“殿试”的第一名叫状元,第二名叫",
+      "rawAnswer": "榜眼"
+    }
+  ]
+}

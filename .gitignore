@@ -10,3 +10,7 @@ coverage/
 playwright-report/
 test-results/
 server/data/
+data/raw/
+__pycache__/
+*.pyc
+.openidea/
