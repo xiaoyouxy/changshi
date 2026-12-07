@@ -76,11 +76,18 @@
 
 .topbar-pill--account {
   max-width: 118px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
   background: var(--accent-soft);
   border-color: transparent;
   color: var(--accent);
+}
+
+.topbar-pill__label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topbar-pill__icon {

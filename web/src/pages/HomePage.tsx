@@ -126,7 +126,7 @@ export function HomePage() {
               className="topbar-pill topbar-pill--account"
               title={auth.user.maskedEmail}
             >
-              {auth.user.maskedEmail}
+              <span className="topbar-pill__label">{auth.user.maskedEmail}</span>
             </Link>
           ) : (
             <button
