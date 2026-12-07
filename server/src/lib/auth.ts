@@ -102,29 +102,41 @@ export function isSessionExpired(
   return now.getTime() - lastSeenAt.getTime() > ttlDays * 86_400_000;
 }
 
+export function shouldUseSecureCookie(
+  config: Pick<Env, 'NODE_ENV' | 'APP_ORIGIN'> = env,
+): boolean {
+  return (
+    config.NODE_ENV === 'production' &&
+    config.APP_ORIGIN.toLowerCase().startsWith('https://')
+  );
+}
+
 export function setSessionCookie(
   c: Context,
   token: string,
-  config: Pick<Env, 'NODE_ENV' | 'SESSION_COOKIE_NAME' | 'SESSION_TTL_DAYS'> = env,
+  config: Pick<
+    Env,
+    'NODE_ENV' | 'APP_ORIGIN' | 'SESSION_COOKIE_NAME' | 'SESSION_TTL_DAYS'
+  > = env,
 ): void {
   setCookie(c, config.SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'Lax',
     path: '/',
-    secure: config.NODE_ENV === 'production',
+    secure: shouldUseSecureCookie(config),
     maxAge: config.SESSION_TTL_DAYS * 86_400,
   });
 }
 
 export function clearSessionCookie(
   c: Context,
-  config: Pick<Env, 'NODE_ENV' | 'SESSION_COOKIE_NAME'> = env,
+  config: Pick<Env, 'NODE_ENV' | 'APP_ORIGIN' | 'SESSION_COOKIE_NAME'> = env,
 ): void {
   deleteCookie(c, config.SESSION_COOKIE_NAME, {
     httpOnly: true,
     sameSite: 'Lax',
     path: '/',
-    secure: config.NODE_ENV === 'production',
+    secure: shouldUseSecureCookie(config),
   });
 }
 

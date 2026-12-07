@@ -47,6 +47,8 @@ jobs:
           REPO_LOWER=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
           SHORT_SHA=$(git rev-parse --short=12 HEAD)
           IMAGE="ghcr.io/${REPO_LOWER}-server"
+          POSTGRES_MIRROR="ghcr.io/${REPO_LOWER}-postgres:18-alpine"
+          CADDY_MIRROR="ghcr.io/${REPO_LOWER}-caddy:2-alpine"
           SHA_TAG="sha-${SHORT_SHA}"
 
           RELEASE_TAG=""
@@ -59,6 +61,8 @@ jobs:
           PRIMARY_TAG="${RELEASE_TAG:-$SHA_TAG}"
           {
             echo "image=${IMAGE}"
+            echo "postgres_image=${POSTGRES_MIRROR}"
+            echo "caddy_image=${CADDY_MIRROR}"
             echo "primary_tag=${PRIMARY_TAG}"
             echo "tags<<EOF"
             echo "${IMAGE}:${SHA_TAG}"
@@ -104,6 +108,26 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Mirror base images to GHCR if missing
+        env:
+          POSTGRES_MIRROR: ${{ steps.meta.outputs.postgres_image }}
+          CADDY_MIRROR: ${{ steps.meta.outputs.caddy_image }}
+        run: |
+          set -euo pipefail
+          mirror_if_missing() {
+            local src="$1"
+            local dst="$2"
+            if docker manifest inspect "$dst" >/dev/null 2>&1; then
+              echo "Mirror already exists: ${dst}"
+              return 0
+            fi
+            docker pull --platform linux/amd64 "$src"
+            docker tag "$src" "$dst"
+            docker push "$dst"
+          }
+          mirror_if_missing "postgres:18-alpine" "$POSTGRES_MIRROR"
+          mirror_if_missing "caddy:2-alpine" "$CADDY_MIRROR"
+
       - name: Deploy web assets and restart containers over SSH
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -115,6 +139,8 @@ jobs:
           GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
           SERVER_IMAGE: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.primary_tag }}
+          POSTGRES_IMAGE: ${{ steps.meta.outputs.postgres_image }}
+          CADDY_IMAGE: ${{ steps.meta.outputs.caddy_image }}
         run: |
           set -euo pipefail
 
@@ -165,8 +191,8 @@ jobs:
             echo "ERROR: ${TARGET_DIR}/.env not found. Create it from .env.example before deploying." >&2
             exit 1
           fi
-          printf 'SERVER_IMAGE=%s\n' '${SERVER_IMAGE}' > .deploy.env
-          docker compose -f docker-compose.prod.yml --env-file .env --env-file .deploy.env pull migrate server
+          printf 'SERVER_IMAGE=%s\nPOSTGRES_IMAGE=%s\nCADDY_IMAGE=%s\n' '${SERVER_IMAGE}' '${POSTGRES_IMAGE}' '${CADDY_IMAGE}' > .deploy.env
+          docker compose -f docker-compose.prod.yml --env-file .env --env-file .deploy.env pull
           docker compose -f docker-compose.prod.yml --env-file .env --env-file .deploy.env up -d --remove-orphans
           docker compose -f docker-compose.prod.yml --env-file .env --env-file .deploy.env exec -T caddy \
             caddy reload --config /etc/caddy/Caddyfile || true
