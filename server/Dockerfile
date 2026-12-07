@@ -14,7 +14,7 @@ RUN pnpm install --frozen-lockfile --filter @changshi/shared... --filter @changs
 COPY shared ./shared
 COPY server ./server
 
-RUN pnpm --filter @changshi/shared build && pnpm --filter @changshi/server build
+RUN pnpm --filter @changshi/shared build && pnpm --filter @changshi/server build && pnpm --filter @changshi/server build:ops
 
 FROM base AS runtime
 
@@ -29,7 +29,10 @@ RUN pnpm install --frozen-lockfile --prod --filter @changshi/shared... --filter 
 
 COPY --from=build /app/shared/dist ./shared/dist
 COPY --from=build /app/server/dist ./server/dist
+COPY --from=build /app/server/dist-ops ./server/dist-ops
 COPY --from=build /app/server/drizzle ./server/drizzle
+COPY data/curated ./data/curated
+COPY data/fixtures ./data/fixtures
 
 EXPOSE 3001
 

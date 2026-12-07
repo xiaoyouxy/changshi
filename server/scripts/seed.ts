@@ -14,10 +14,20 @@ import { z } from 'zod';
 import { closeDbConnection, db } from '../src/db/index.js';
 import { book, question, questionRevision } from '../src/db/schema.js';
 
-export const ROOT_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../..',
-);
+export function resolveRepoRoot(fromMetaUrl: string): string {
+  const startDir = dirname(fileURLToPath(fromMetaUrl));
+  const twoUp = resolve(startDir, '../..');
+  if (existsSync(resolve(twoUp, 'pnpm-workspace.yaml'))) {
+    return twoUp;
+  }
+  const threeUp = resolve(startDir, '../../..');
+  if (existsSync(resolve(threeUp, 'pnpm-workspace.yaml'))) {
+    return threeUp;
+  }
+  return twoUp;
+}
+
+export const ROOT_DIR = resolveRepoRoot(import.meta.url);
 const DEFAULT_CURATED_DIR = resolve(ROOT_DIR, 'data/curated');
 
 const BooksFileSchema = z.array(BookSchema);

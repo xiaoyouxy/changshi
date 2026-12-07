@@ -9,11 +9,9 @@ import {
   generateUniqueActivationCodes,
   hashActivationCode,
 } from '../src/lib/activation-codes.js';
+import { resolveRepoRoot } from './seed.js';
 
-export const ROOT_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../..',
-);
+export const ROOT_DIR = resolveRepoRoot(import.meta.url);
 
 export interface GenerateCodesArgs {
   readonly count: number;

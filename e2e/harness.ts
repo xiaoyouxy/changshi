@@ -189,6 +189,17 @@ function parseCodesFromLog(
   return codes;
 }
 
+function buildDatabaseUrl(dbName: string): string {
+  const host = process.env.PGHOST?.trim() || 'localhost';
+  const port = process.env.PGPORT?.trim() || '5432';
+  const user = process.env.PGUSER?.trim();
+  const password = process.env.PGPASSWORD;
+  const auth = user
+    ? `${encodeURIComponent(user)}${password ? `:${encodeURIComponent(password)}` : ''}@`
+    : '';
+  return `postgres://${auth}${host}:${port}/${dbName}`;
+}
+
 export async function startE2eHarness(): Promise<E2eHarness> {
   if (
     !existsSync(SERVER_DIST_ENTRY) ||
@@ -200,7 +211,7 @@ export async function startE2eHarness(): Promise<E2eHarness> {
 
   const tempDir = mkdtempSync(join(tmpdir(), 'changshi-e2e-'));
   const dbName = `changshi_e2e_${Date.now()}_${process.pid}`;
-  const databaseUrl = `postgres://localhost:5432/${dbName}`;
+  const databaseUrl = buildDatabaseUrl(dbName);
   const serverLogPath = join(tempDir, 'server.log');
   const apiPort = DEFAULT_API_PORT;
   const webPort = DEFAULT_WEB_PORT;

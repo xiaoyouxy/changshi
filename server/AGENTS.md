@@ -20,4 +20,4 @@ Hono + `@hono/zod-openapi` + Drizzle ORM + PostgreSQL 18 后端服务。所有�
 
 - `server/src/env.ts` 在 `NODE_ENV=production` 下强制拒绝默认或占位符密钥（`SESSION_SECRET` 至少 32 字符，`ACTIVATION_CODE_PEPPER` 至少 16 字符），且 `EMAIL_PROVIDER=resend` 时强制要求 `RESEND_API_KEY`。开发与测试默认 `EMAIL_PROVIDER=console`，验证码以 JSON 日志输出。
 - `server/scripts/seed.ts` 默认从 `data/curated/` 幂等入库，支持 `--dir` 指向 `data/fixtures/`；`publish-revisions.ts` 支持 `--file` 增量发布修订并递增对应题册版本；`generate-codes.ts` 批量生成激活码。
-- `server/tsconfig.build.json` 仅编译 `server/src/` 到 `server/dist/`，`server/scripts/` 与 `server/test/` 不参与生产构建。改动后运行 `pnpm --filter @changshi/server typecheck && pnpm --filter @changshi/server test`。
+- `server/tsconfig.build.json` 仅编译 `server/src/` 到 `server/dist/`；生产镜像通过 `pnpm --filter @changshi/server build:ops`（`server/tsconfig.ops.json`）额外编译 `server/scripts/` 到 `server/dist-ops/`，供容器内直接运行 `seed`、`publish-revisions` 与 `generate-codes`。改动后运行 `pnpm --filter @changshi/server typecheck && pnpm --filter @changshi/server test`。
