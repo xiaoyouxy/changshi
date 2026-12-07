@@ -17,7 +17,7 @@ services:
       - -c
       - work_mem=4MB
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-changshi} -d ${POSTGRES_DB:-changshi}"]
       interval: 10s
