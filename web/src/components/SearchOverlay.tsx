@@ -23,6 +23,18 @@ export interface SearchOverlayProps {
   readonly onSelectQuestion?: (item: SearchResultItem) => void;
 }
 
+function getLatestNonVerifiedRevision(
+  revisions: SearchResultItem['question']['revisions'],
+) {
+  for (let i = revisions.length - 1; i >= 0; i -= 1) {
+    const rev = revisions[i];
+    if (rev && rev.kind !== 'verified') {
+      return rev;
+    }
+  }
+  return null;
+}
+
 export function SearchOverlay({
   open,
   initialQuery = '',
@@ -221,10 +233,9 @@ export function SearchOverlay({
               ) : (
                 <ul className="search-results-list">
                   {results.map((item) => {
-                    const latestRevision =
-                      item.question.revisions.find(
-                        (rev) => rev.kind !== 'verified',
-                      ) ?? null;
+                    const latestRevision = getLatestNonVerifiedRevision(
+                      item.question.revisions,
+                    );
                     return (
                       <li key={item.question.id} className="search-result-card">
                         <button
