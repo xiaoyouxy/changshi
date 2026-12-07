@@ -414,7 +414,6 @@ export function UnlockPage() {
               autoComplete="off"
               autoCapitalize="characters"
               spellCheck={false}
-              maxLength={19}
               className="unlock-code-input"
               placeholder="XXXX-XXXX-XXXX-XXXX"
               value={codeValue}

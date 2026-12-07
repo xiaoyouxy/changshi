@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -412,6 +413,64 @@ describe('SkimPage', () => {
       }),
     ).toBeTruthy();
   });
+
+  it('records at most one Again review on rapid double-click and repeat clicks', async () => {
+    const trialBook = makeBook({ questionCount: 1, revisedCount: 0 });
+    const q1 = makeQuestion({
+      id: 'q-double-click',
+      stem: '快速双击测试题',
+      revisions: [],
+    });
+
+    await saveCachedBooks([trialBook]);
+    await replaceBookQuestionsCache({
+      book: trialBook,
+      questions: [q1],
+      truncated: false,
+      totalCount: 1,
+      trialLimit: null,
+    });
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('/api/auth/me')) {
+        return jsonResponse({ user: null });
+      }
+      if (url.includes('/api/books/01-trial/questions')) {
+        return new Response(null, { status: 304 });
+      }
+      if (url.includes('/api/books')) {
+        return jsonResponse({ books: [trialBook] });
+      }
+      return jsonResponse({ error: 'NOT_FOUND', message: 'not found' }, 404);
+    });
+
+    renderSubRoute('/skim');
+
+    expect(await screen.findByText('快速双击测试题')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '点击看答案' }));
+
+    const markBtn = screen.getByRole('button', { name: '标为不会，加入复习' });
+    act(() => {
+      markBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      markBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: '已加入复习队列' }),
+      ).toBeTruthy();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '已加入复习队列' }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const stored = (await listGuestReviews()).filter(
+      (review) => review.questionId === 'q-double-click',
+    );
+    expect(stored).toHaveLength(1);
+    expect(stored[0]?.rating).toBe(1);
+  });
 });
 
 describe('UnlockPage', () => {
@@ -604,5 +663,45 @@ describe('UnlockPage', () => {
       const law = cached.find((book) => book.id === '02-law');
       expect(law?.unlocked).toBe(true);
     });
+  });
+
+  it('preserves all 16 chars when pasting a code with leading or extra spaces', async () => {
+    const mockUser: AuthUser = {
+      id: '22222222-2222-4222-8222-222222222222',
+      email: 'tester@example.com',
+      maskedEmail: 'te***@example.com',
+      entitled: false,
+      createdAt: '2026-12-06T12:00:00.000Z',
+    };
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('/api/auth/me')) {
+        return jsonResponse({ user: mockUser });
+      }
+      if (url.includes('/api/unlock/config')) {
+        return jsonResponse(sampleConfig);
+      }
+      if (url.includes('/api/books')) {
+        return jsonResponse({ books: [paidBookLocked] });
+      }
+      return jsonResponse({ error: 'NOT_FOUND', message: 'not found' }, 404);
+    });
+
+    renderSubRoute('/unlock');
+
+    const input = (await screen.findByPlaceholderText(
+      'XXXX-XXXX-XXXX-XXXX',
+    )) as HTMLInputElement;
+
+    expect(input.getAttribute('maxlength')).toBeNull();
+
+    const pasted = ' NY5V-GJCH-3JFD-T5GE';
+    const browserDelivered =
+      input.maxLength >= 0 ? pasted.slice(0, input.maxLength) : pasted;
+    fireEvent.change(input, { target: { value: browserDelivered } });
+
+    expect(input.value).toBe('NY5V-GJCH-3JFD-T5GE');
+    expect(input.getAttribute('aria-invalid')).toBe('false');
   });
 });

@@ -243,6 +243,7 @@ export function SkimPage() {
 
   const focusedCardElRef = useRef<HTMLLIElement | null>(null);
   const scrolledFocusIdRef = useRef<string | null>(null);
+  const markedOrPendingIdsRef = useRef<Set<string>>(new Set());
 
   const handleToggleFontSize = useCallback(() => {
     void toggleFontSize();
@@ -407,6 +408,10 @@ export function SkimPage() {
 
   const handleMarkUnknown = useCallback(
     async (questionId: string) => {
+      if (markedOrPendingIdsRef.current.has(questionId)) {
+        return;
+      }
+      markedOrPendingIdsRef.current.add(questionId);
       setMarkingId(questionId);
       setMarkErrors((prev) => {
         if (!prev[questionId]) {
@@ -427,6 +432,7 @@ export function SkimPage() {
           return next;
         });
       } catch (error) {
+        markedOrPendingIdsRef.current.delete(questionId);
         const message =
           error instanceof Error && error.message
             ? error.message
