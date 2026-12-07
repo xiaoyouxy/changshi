@@ -17,38 +17,60 @@ services:
       - -c
       - work_mem=4MB
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-changshi} -d ${POSTGRES_DB:-changshi}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  server:
+  migrate:
     build:
       context: .
       dockerfile: server/Dockerfile
-    restart: unless-stopped
+    image: changshi-server:local
+    restart: "no"
     depends_on:
       postgres:
         condition: service_healthy
     environment:
       NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-changshi}:${POSTGRES_PASSWORD:-changshi_dev_password}@postgres:5432/${POSTGRES_DB:-changshi}
+    command: ["node", "server/dist/migrate.js"]
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: changshi-server:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
       PORT: 3001
       APP_ORIGIN: ${APP_ORIGIN:-https://example.com}
       DATABASE_URL: postgres://${POSTGRES_USER:-changshi}:${POSTGRES_PASSWORD:-changshi_dev_password}@postgres:5432/${POSTGRES_DB:-changshi}
-      SESSION_SECRET: ${SESSION_SECRET}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
       SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-cs_session}
       SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
-      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-resend}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:?Set EMAIL_PROVIDER to resend or console}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM: ${EMAIL_FROM:-noreply@example.com}
-      ACTIVATION_CODE_PEPPER: ${ACTIVATION_CODE_PEPPER}
+      ACTIVATION_CODE_PEPPER: ${ACTIVATION_CODE_PEPPER:?ACTIVATION_CODE_PEPPER is required}
       UNLOCK_PRICE_CNY: ${UNLOCK_PRICE_CNY:-29}
       UNLOCK_STORE_NAME: ${UNLOCK_STORE_NAME:-常识校本官方店}
       UNLOCK_STORE_KEYWORD: ${UNLOCK_STORE_KEYWORD:-常识校本29元永久激活码}
     expose:
       - "3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   caddy:
     image: caddy:2-alpine

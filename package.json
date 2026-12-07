@@ -11,6 +11,7 @@
     "dev:server": "pnpm --filter @changshi/server dev",
     "dev:web": "pnpm --filter @changshi/web dev",
     "build": "pnpm --filter @changshi/shared build && pnpm --filter @changshi/server --if-present build && pnpm --filter @changshi/web --if-present build",
+    "check:budget": "node scripts/check-bundle-budget.mjs",
     "test": "pnpm --filter @changshi/shared build && pnpm -r --if-present test",
     "test:e2e": "playwright test",
     "typecheck": "pnpm -r --if-present typecheck",

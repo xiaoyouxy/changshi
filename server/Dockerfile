@@ -29,6 +29,7 @@ RUN pnpm install --frozen-lockfile --prod --filter @changshi/shared... --filter 
 
 COPY --from=build /app/shared/dist ./shared/dist
 COPY --from=build /app/server/dist ./server/dist
+COPY --from=build /app/server/drizzle ./server/drizzle
 
 EXPOSE 3001
 
