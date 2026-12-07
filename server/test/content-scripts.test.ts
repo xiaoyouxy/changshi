@@ -312,6 +312,42 @@ describe('idempotent database seed and revision publishing', () => {
     }
   });
 
+  it('keeps recall questions with numeric string answers idempotent across repeated seeds', async () => {
+    const dataset = loadCuratedDataset(resolve(ROOT_DIR, 'data/fixtures'));
+    const isolatedBook = {
+      ...dataset.books[0]!,
+      id: '99-numeric-recall-test',
+      sort: 99,
+    };
+    const numericRecallDataset = {
+      books: [isolatedBook],
+      questions: [
+        {
+          id: 'p1-numeric-recall-test-001',
+          bookId: isolatedBook.id,
+          type: 'recall' as const,
+          stem: '《水浒传》梁山好汉共有多少位？',
+          explanation: '标准答案：108。',
+          sourceRef: '测试题',
+          version: 1,
+          revisions: [],
+          answer: '108',
+        },
+      ],
+      revisions: [],
+    };
+
+    const first = await seedCuratedDataset(numericRecallDataset, testDb);
+    expect(first.questionsInserted).toBe(1);
+    expect(first.booksVersionBumped).toEqual([]);
+
+    const second = await seedCuratedDataset(numericRecallDataset, testDb);
+    expect(second.questionsInserted).toBe(0);
+    expect(second.questionsUpdated).toBe(0);
+    expect(second.questionsUnchanged).toBe(1);
+    expect(second.booksVersionBumped).toEqual([]);
+  });
+
   it('publishes a revision once, updates target field and versions, and stays idempotent on replay', async () => {
     const targetQuestionId = 'p1-trial-004';
     const [beforeQuestion] = await testDb

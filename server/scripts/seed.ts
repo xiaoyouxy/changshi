@@ -206,6 +206,19 @@ function getQuestionOptions(q: Question): string[] | null {
   return q.type === 'recall' ? null : [...q.options];
 }
 
+function normalizeStoredAnswer(
+  type: Question['type'],
+  answer: unknown,
+): unknown {
+  if (type === 'recall') {
+    return String(answer);
+  }
+  if (type === 'judge') {
+    return Boolean(answer);
+  }
+  return answer;
+}
+
 function questionContentEquals(
   existing: typeof question.$inferSelect,
   incoming: Question,
@@ -218,7 +231,8 @@ function questionContentEquals(
     existing.explanation === incoming.explanation &&
     existing.sourceRef === incoming.sourceRef &&
     JSON.stringify(existing.options) === JSON.stringify(incomingOptions) &&
-    JSON.stringify(existing.answer) === JSON.stringify(incoming.answer)
+    JSON.stringify(normalizeStoredAnswer(existing.type, existing.answer)) ===
+      JSON.stringify(incoming.answer)
   );
 }
 
