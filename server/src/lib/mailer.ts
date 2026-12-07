@@ -1,3 +1,5 @@
+import { lookup as dnsLookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import type { EmailCodePurpose } from '@changshi/shared/schemas';
 import nodemailer from 'nodemailer';
 import { type Env, env } from '../env.js';
@@ -93,12 +95,27 @@ export async function sendVerificationEmail(
   if (config.EMAIL_PROVIDER === 'smtp') {
     const port = config.SMTP_PORT ?? 465;
     const secure = config.SMTP_SECURE ?? port === 465;
-    const transport: SmtpTransportLike =
-      options.smtpTransport ??
-      nodemailer.createTransport({
-        host: config.SMTP_HOST,
+    let transport: SmtpTransportLike;
+    if (options.smtpTransport) {
+      transport = options.smtpTransport;
+    } else {
+      const configuredHost = config.SMTP_HOST ?? '';
+      let connectHost = configuredHost;
+      if (configuredHost.length > 0 && isIP(configuredHost) === 0) {
+        try {
+          const resolved = await dnsLookup(configuredHost, { family: 4 });
+          connectHost = resolved.address;
+        } catch {
+          connectHost = configuredHost;
+        }
+      }
+      transport = nodemailer.createTransport({
+        host: connectHost,
         port,
         secure,
+        ...(connectHost !== configuredHost
+          ? { tls: { servername: configuredHost } }
+          : {}),
         auth: {
           user: config.SMTP_USER,
           pass: config.SMTP_PASS,
@@ -107,6 +124,7 @@ export async function sendVerificationEmail(
         greetingTimeout: 10_000,
         socketTimeout: 15_000,
       });
+    }
 
     try {
       await transport.sendMail({

@@ -479,7 +479,11 @@ export function createAuthRoutes(deps: AuthRoutesDeps = {}) {
             fetchImpl: deps.mailOptions?.fetchImpl,
           },
         );
-      } catch {
+      } catch (err) {
+        console.error(
+          '[auth:send-code] email delivery failed:',
+          err instanceof Error ? err.message : err,
+        );
         reservation.rollback();
         if (insertedId) {
           await database.delete(emailCode).where(eq(emailCode.id, insertedId));
