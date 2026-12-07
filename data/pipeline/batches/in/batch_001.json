@@ -1,0 +1,369 @@
+{
+  "batch": 1,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "law-3753",
+      "bookId": "law",
+      "sourceId": "3753",
+      "sourceRef": "原题本第 3753 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "我国法律法规规定，哪些自然人不能成为个人独资企业的投资人？",
+      "rawAnswer": [
+        "法官",
+        "警察",
+        "检察官",
+        "公务员"
+      ]
+    },
+    {
+      "id": "law-2279",
+      "bookId": "law",
+      "sourceId": "2279",
+      "sourceRef": "原题本第 2279 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "专利权人不能享受下列哪种权利？",
+      "rawAnswer": "免费权"
+    },
+    {
+      "id": "law-296",
+      "bookId": "law",
+      "sourceId": "296",
+      "sourceRef": "原题本第 296 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive",
+        "long_answer"
+      ],
+      "stem": "设立股份有限公司，应有几个以上发起人？",
+      "rawAnswer": "2人以上200人以下，其中须有半数以上的发起人在中国境内有住所"
+    },
+    {
+      "id": "law-1612",
+      "bookId": "law",
+      "sourceId": "1612",
+      "sourceRef": "原题本第 1612 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下没有对废电池环境管理立法的国家是",
+      "rawAnswer": "中国"
+    },
+    {
+      "id": "law-2064",
+      "bookId": "law",
+      "sourceId": "2064",
+      "sourceRef": "原题本第 2064 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一项不属于税务登记？",
+      "rawAnswer": "营业登记"
+    },
+    {
+      "id": "law-2526",
+      "bookId": "law",
+      "sourceId": "2526",
+      "sourceRef": "原题本第 2526 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪项不属于企业延长工作时间的条件？",
+      "rawAnswer": "必须支付延长时的酬金"
+    },
+    {
+      "id": "law-3124",
+      "bookId": "law",
+      "sourceId": "3124",
+      "sourceRef": "原题本第 3124 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列情况中，应纳土地使用税的有",
+      "rawAnswer": "校办工厂用地"
+    },
+    {
+      "id": "law-3491",
+      "bookId": "law",
+      "sourceId": "3491",
+      "sourceRef": "原题本第 3491 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在我国，下列哪种遗嘱形式不需要证人到场见证即为有效？",
+      "rawAnswer": "自书"
+    },
+    {
+      "id": "law-2317",
+      "bookId": "law",
+      "sourceId": "2317",
+      "sourceRef": "原题本第 2317 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列各项对用材林、薪炭林、经济林表述不确的是",
+      "rawAnswer": "经济林可以合法的转为非林地"
+    },
+    {
+      "id": "law-489",
+      "bookId": "law",
+      "sourceId": "489",
+      "sourceRef": "原题本第 489 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些著作权的保护期不受限制？",
+      "rawAnswer": [
+        "署名权",
+        "修改权",
+        "保护作品完整权"
+      ]
+    },
+    {
+      "id": "law-2450",
+      "bookId": "law",
+      "sourceId": "2450",
+      "sourceRef": "原题本第 2450 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": true,
+      "flags": [
+        "law_sensitive"
+      ],
+      "stem": "仲裁为",
+      "rawAnswer": "一裁终局"
+    },
+    {
+      "id": "pol_eco-3694",
+      "bookId": "pol_eco",
+      "sourceId": "3694",
+      "sourceRef": "原题本第 3694 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国十大元帅中不包括谁？",
+      "rawAnswer": "毛泽东"
+    },
+    {
+      "id": "pol_eco-2479",
+      "bookId": "pol_eco",
+      "sourceId": "2479",
+      "sourceRef": "原题本第 2479 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪项不属于现钞？",
+      "rawAnswer": "现金支票"
+    },
+    {
+      "id": "pol_eco-3125",
+      "bookId": "pol_eco",
+      "sourceId": "3125",
+      "sourceRef": "原题本第 3125 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "企业销售下列哪种货物的行为不适用13%的低税率？",
+      "rawAnswer": "销售烟酒"
+    },
+    {
+      "id": "pol_eco-1848",
+      "bookId": "pol_eco",
+      "sourceId": "1848",
+      "sourceRef": "原题本第 1848 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一位不是十大元帅之一？",
+      "rawAnswer": "陈赓"
+    },
+    {
+      "id": "pol_eco-2228",
+      "bookId": "pol_eco",
+      "sourceId": "2228",
+      "sourceRef": "原题本第 2228 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列那种文字出现在人民币上？",
+      "rawAnswer": "蒙文"
+    },
+    {
+      "id": "pol_eco-1011",
+      "bookId": "pol_eco",
+      "sourceId": "1011",
+      "sourceRef": "原题本第 1011 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一种不属于价格欺诈行为？",
+      "rawAnswer": "免税价"
+    },
+    {
+      "id": "pol_eco-223",
+      "bookId": "pol_eco",
+      "sourceId": "223",
+      "sourceRef": "原题本第 223 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列选项不属于国家领土的是",
+      "rawAnswer": "外层空间"
+    },
+    {
+      "id": "pol_eco-2452",
+      "bookId": "pol_eco",
+      "sourceId": "2452",
+      "sourceRef": "原题本第 2452 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "铁路和火车哪一个较早出现？",
+      "rawAnswer": "铁路"
+    },
+    {
+      "id": "pol_eco-3030",
+      "bookId": "pol_eco",
+      "sourceId": "3030",
+      "sourceRef": "原题本第 3030 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列选项中哪项不是商业秘密必要的三项条件？",
+      "rawAnswer": "价值性"
+    },
+    {
+      "id": "pol_eco-3211",
+      "bookId": "pol_eco",
+      "sourceId": "3211",
+      "sourceRef": "原题本第 3211 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个公司生产的纯平显示管是物理纯平？",
+      "rawAnswer": "LG管"
+    },
+    {
+      "id": "pol_eco-3660",
+      "bookId": "pol_eco",
+      "sourceId": "3660",
+      "sourceRef": "原题本第 3660 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "火炬计划是一项发展中国高新技术产业的指导性计划，下面哪个不属于火炬计划的项目？",
+      "rawAnswer": "海洋技术"
+    },
+    {
+      "id": "pol_eco-4209",
+      "bookId": "pol_eco",
+      "sourceId": "4209",
+      "sourceRef": "原题本第 4209 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国作为最早使用纸币的国家，下面两种纸币中出现较早的是",
+      "rawAnswer": "交子"
+    },
+    {
+      "id": "pol_eco-4398",
+      "bookId": "pol_eco",
+      "sourceId": "4398",
+      "sourceRef": "原题本第 4398 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种学校的学生在假期探望父母可购买铁路学生减价优待票？",
+      "rawAnswer": "普通中学"
+    },
+    {
+      "id": "pol_eco-1879",
+      "bookId": "pol_eco",
+      "sourceId": "1879",
+      "sourceRef": "原题本第 1879 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面关于货币与金银的论述正确的是",
+      "rawAnswer": "“金银天然不是货币，但货币天然是金银”"
+    }
+  ]
+}

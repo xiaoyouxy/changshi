@@ -1,0 +1,410 @@
+[
+  {
+    "id": "history_culture-186",
+    "sourceId": "186",
+    "type": "single",
+    "stem": "作家韩寒中学肄业后出版的代表作《三重门》，其文学体裁属于（ ）。",
+    "options": [
+      "小说",
+      "散文",
+      "诗歌",
+      "戏剧"
+    ],
+    "answer": 0,
+    "explanation": "《三重门》是韩寒于2000年出版的首部长篇小说，以中学生林雨翔的校园生活为主线，反映青少年成长困惑，在文学体裁上属于小说。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2023",
+    "sourceId": "2023",
+    "type": "single",
+    "stem": "我国在何时将农历正月初一正式定名为“春节”？",
+    "options": [
+      "清朝末年",
+      "辛亥革命后",
+      "五四运动后",
+      "新中国成立后"
+    ],
+    "answer": 1,
+    "explanation": "辛亥革命后民国政府改用公历，1914年正式批准将公历1月1日定为“新年”（元旦），将农历正月初一定名为“春节”，沿用至今。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2213",
+    "sourceId": "2213",
+    "type": "single",
+    "stem": "经典情节“范进中举”出自我国古代哪部长篇小说？",
+    "options": [
+      "《官场现形记》",
+      "《聊斋志异》",
+      "《儒林外史》",
+      "《镜花缘》"
+    ],
+    "answer": 2,
+    "explanation": "“范进中举”出自清代吴敬梓所著讽刺小说《儒林外史》第三回，刻画了老童生范进中举后喜极而疯的丑态，深刻讽刺了科举制度对士人的毒害。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2216",
+    "sourceId": "2216",
+    "type": "single",
+    "stem": "中国古代成建制的海军（舟师）最早诞生于哪一历史时期？",
+    "options": [
+      "西周初期",
+      "秦汉时期",
+      "唐宋时期",
+      "春秋末期"
+    ],
+    "answer": 3,
+    "explanation": "春秋末期，吴、越、齐等沿海诸侯国已组建起成建制的舟师（水军）并展开海上作战，如吴国舟师自海道伐齐，标志着中国古代海军的诞生。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2236",
+    "sourceId": "2236",
+    "type": "single",
+    "stem": "我国古代哪位政治家为自己立了一块供后人评说的“无字碑”？",
+    "options": [
+      "武则天",
+      "秦始皇",
+      "汉武帝",
+      "唐太宗"
+    ],
+    "answer": 0,
+    "explanation": "唐高宗与武则天合葬的陕西乾陵前立有一块高大的无字碑，系武则天所立，后世普遍认为其寓意“己之功过留待后人评说”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2246",
+    "sourceId": "2246",
+    "type": "single",
+    "stem": "世界著名童话《白雪公主》出自哪位作家的作品集？",
+    "options": [
+      "安徒生",
+      "格林兄弟",
+      "夏尔·佩罗",
+      "王尔德"
+    ],
+    "answer": 1,
+    "explanation": "《白雪公主》是德国雅各布·格林和威廉·格林兄弟搜集整理的经典童话，收录于《格林童话》（《儿童与家庭童话集》），并非安徒生作品。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2265",
+    "sourceId": "2265",
+    "type": "single",
+    "stem": "我国现存最早的较完整文言志怪小说集是（ ）。",
+    "options": [
+      "《聊斋志异》",
+      "《世说新语》",
+      "《搜神记》",
+      "《阅微草堂笔记》"
+    ],
+    "answer": 2,
+    "explanation": "东晋史学家干宝编撰的《搜神记》收录大量神仙鬼怪故事，是我国现存最早且最具代表性的文言志怪小说集，对后世志怪小说影响深远。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2345",
+    "sourceId": "2345",
+    "type": "single",
+    "stem": "在中国古代木构建筑的演变中，自元朝以后，年代愈近建筑斗拱的特征愈趋向于（ ）。",
+    "options": [
+      "粗而疏",
+      "大而简",
+      "高而宽",
+      "细而密"
+    ],
+    "answer": 3,
+    "explanation": "唐宋时期木构建筑斗拱硕大雄健、承重作用突出；自元朝以后，斗拱逐渐向装饰化演变，尺寸缩小且排列更紧凑，年代愈近愈呈“细而密”的特征。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2369",
+    "sourceId": "2369",
+    "type": "single",
+    "stem": "“程门立雪”典故讲述宋朝学者杨时在名士程颐家门前冒雪等待的故事，杨时此行前往程颐家的目的是（ ）。",
+    "options": [
+      "拜访求教",
+      "躲避战乱",
+      "申冤告状",
+      "筹措军饷"
+    ],
+    "answer": 0,
+    "explanation": "据《宋史·杨时传》，北宋学者杨时与游酢赴洛阳拜访求教于理学家程颐，逢程颐瞑坐养神便侍立门外至雪深一尺，后用以比喻尊师重道、虔诚求学。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "“程门立雪”这个典故讲的宋朝的杨时，为了见名士程颐而在他家门前冒雪等待的故事，那么杨时",
+      "after": "“程门立雪”典故讲述宋朝学者杨时在名士程颐家门前冒雪等待的故事，杨时此行前往程颐家的目的是（ ）。",
+      "reason": "原题干末尾截断不完整且存在语病，补全设问并润色为完整单选表述",
+      "basis": "《宋史·道学传·杨时传》",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-2499",
+    "sourceId": "2499",
+    "type": "single",
+    "stem": "京剧传统剧目《群英会》中，“周瑜”这一角色所属的行当是（ ）。",
+    "options": [
+      "老生",
+      "小生",
+      "花脸",
+      "文丑"
+    ],
+    "answer": 1,
+    "explanation": "京剧《群英会》中周瑜属小生中的雉尾生，头戴紫金冠插雉尾，兼具儒雅与英武气度；同剧中诸葛亮为老生、曹操为花脸（净）、蒋干为文丑。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2504",
+    "sourceId": "2504",
+    "type": "single",
+    "stem": "汉武帝的谥号为“武”，按古代《谥法解》的释义，“武”字的含义是（ ）。",
+    "options": [
+      "经纬天地",
+      "宽柔和平",
+      "威强睿德",
+      "温良好乐"
+    ],
+    "answer": 2,
+    "explanation": "据《逸周书·谥法解》，“威强睿德曰武”，意指威严强盛、明智有德；“经纬天地曰文”，“温良好乐曰良”，均为古代帝王将相常见谥法。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2507",
+    "sourceId": "2507",
+    "type": "single",
+    "stem": "经典连环漫画《铁臂阿童木》的作者是哪位日本漫画家？",
+    "options": [
+      "藤子·F·不二雄",
+      "宫崎骏",
+      "鸟山明",
+      "手冢治虫"
+    ],
+    "answer": 3,
+    "explanation": "《铁臂阿童木》由日本著名漫画家手冢治虫创作于1952年，塑造了机器人少年阿童木的经典形象，被视为日本现代漫画与电视动画发展的里程碑。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2528",
+    "sourceId": "2528",
+    "type": "single",
+    "stem": "中国现代著名无字连环漫画《三毛流浪记》的作者是（ ）。",
+    "options": [
+      "张乐平",
+      "丰子恺",
+      "华君武",
+      "丁聪"
+    ],
+    "answer": 0,
+    "explanation": "《三毛流浪记》由中国漫画家张乐平创作于1947年，通过孤儿三毛在旧上海的悲惨遭遇深刻揭露社会黑暗，张乐平也因此被誉为“三毛之父”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2557",
+    "sourceId": "2557",
+    "type": "single",
+    "stem": "清代文学家吴敬梓是下列哪部古典名著的作者？",
+    "options": [
+      "《聊斋志异》",
+      "《儒林外史》",
+      "《封神演义》",
+      "《醒世恒言》"
+    ],
+    "answer": 1,
+    "explanation": "吴敬梓是清代杰出的讽刺小说家，其代表作《儒林外史》以冷峻幽默的笔触勾勒科举制度下士人群像；《聊斋志异》为蒲松龄所作，《醒世恒言》为冯梦龙编纂。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2761",
+    "sourceId": "2761",
+    "type": "single",
+    "stem": "我国现存第一部脉学专著《脉经》的作者是（ ）。",
+    "options": [
+      "张仲景",
+      "皇甫谧",
+      "王叔和",
+      "孙思邈"
+    ],
+    "answer": 2,
+    "explanation": "《脉经》由西晋医学家王叔和撰著，系统总结魏晋以前的脉学成就并确立24种脉象，是我国现存最早的脉学专著；皇甫谧著《针灸甲乙经》，孙思邈著《千金方》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-277",
+    "sourceId": "277",
+    "type": "single",
+    "stem": "美国作家海明威的长篇小说《丧钟为谁而鸣》是以哪次战争为历史背景创作的？",
+    "options": [
+      "第一次世界大战",
+      "第二次世界大战",
+      "美国南北战争",
+      "西班牙内战"
+    ],
+    "answer": 3,
+    "explanation": "海明威1940年发表的长篇小说《丧钟为谁而鸣》（又译《战地钟声》）以1936至1939年西班牙内战为背景，讲述国际纵队志愿战士协助游击队炸桥的故事。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2784",
+    "sourceId": "2784",
+    "type": "single",
+    "stem": "被称为“世界第八奇观”的我国著名历史遗迹是（ ）。",
+    "options": [
+      "秦始皇兵马俑坑",
+      "敦煌莫高窟",
+      "四川三星堆遗址",
+      "河南殷墟遗址"
+    ],
+    "answer": 0,
+    "explanation": "陕西西安临潼秦始皇陵兵马俑坑规模宏大、雕塑精湛，1978年法国前总理希拉克参观后赞誉其为“世界第八大奇迹”（世界第八奇观），1987年列入世界文化遗产。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2946",
+    "sourceId": "2946",
+    "type": "single",
+    "stem": "下列关于欧洲“中世纪美术”的评价中，不正确的是（ ）。",
+    "options": [
+      "以基督教神学为核心，多服务于宗教宣传",
+      "继承古希腊、罗马传统，思想艺术成就极高",
+      "在造型上注重精神象征，相对轻视客观写实",
+      "建筑艺术成就突出，形成了罗马式与哥特式风格"
+    ],
+    "answer": 1,
+    "explanation": "欧洲中世纪美术深受基督教神学支配，重精神象征而轻世俗写实，建筑上形成了罗马式与哥特式风格；复兴并弘扬古希腊、罗马人文写实传统的是文艺复兴美术。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2962",
+    "sourceId": "2962",
+    "type": "single",
+    "stem": "民间传说《白蛇传》中，“白娘子盗仙草”所盗取的仙草是（ ）。",
+    "options": [
+      "人参",
+      "何首乌",
+      "灵芝",
+      "冬虫夏草"
+    ],
+    "answer": 2,
+    "explanation": "在《白蛇传》故事中，许仙端午节见白素贞显露原形受惊而亡，白素贞赴昆仑山向南极仙翁盗取仙草灵芝，最终救活许仙。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3049",
+    "sourceId": "3049",
+    "type": "single",
+    "stem": "元代著名爱情杂剧《西厢记》的作者是（ ）。",
+    "options": [
+      "关汉卿",
+      "白朴",
+      "汤显祖",
+      "王实甫"
+    ],
+    "answer": 3,
+    "explanation": "《西厢记》全名《崔莺莺待月西厢记》，由元代戏曲家王实甫创作，热情歌颂张生与崔莺莺冲破封建礼教束缚的爱情，喊出“愿天下有情人终成眷属”的名句。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3061",
+    "sourceId": "3061",
+    "type": "single",
+    "stem": "民间传说中，中秋节吃月饼的习俗最初兴起是为了（ ）。",
+    "options": [
+      "推翻元朝统治",
+      "纪念屈原投江",
+      "祈求风调雨顺",
+      "庆祝科举高中"
+    ],
+    "answer": 0,
+    "explanation": "民间广为流传，元末朱元璋领导反元起义时，借中秋互赠月饼夹藏纸条秘密传递“八月十五夜起义”的讯号，推翻元朝后吃月饼的习俗便广泛流传开来。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-309",
+    "sourceId": "309",
+    "type": "single",
+    "stem": "苏联著名长篇小说《钢铁是怎样炼成的》的作者是（ ）。",
+    "options": [
+      "高尔基",
+      "奥斯特洛夫斯基",
+      "肖洛霍夫",
+      "法捷耶夫"
+    ],
+    "answer": 1,
+    "explanation": "《钢铁是怎样炼成的》是苏联作家尼古拉·奥斯特洛夫斯基的自传体长篇小说，通过主人公保尔·柯察金的成长历程，讴歌了坚韧不拔的革命意志与奉献精神。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3103",
+    "sourceId": "3103",
+    "type": "single",
+    "stem": "小提琴协奏曲《梁祝》的作者何占豪、陈钢创作这部作品时，就读于哪所高校？",
+    "options": [
+      "中央音乐学院",
+      "中国音乐学院",
+      "上海音乐学院",
+      "星海音乐学院"
+    ],
+    "answer": 2,
+    "explanation": "1959年，就读于上海音乐学院的何占豪与陈钢以越剧曲调为主要素材，合作创作了小提琴协奏曲《梁山伯与祝英台》，同年在上海首演并成为中国交响乐经典。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3130",
+    "sourceId": "3130",
+    "type": "single",
+    "stem": "我国现存最早的兵书《孙子兵法》的作者是（ ）。",
+    "options": [
+      "孙膑",
+      "吴起",
+      "尉缭",
+      "孙武"
+    ],
+    "answer": 3,
+    "explanation": "《孙子兵法》由春秋末期著名军事家孙武所著，全书十三篇，是中国现存最早、影响最深远的兵书；战国齐国军事家孙膑所著为《孙膑兵法》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3140",
+    "sourceId": "3140",
+    "type": "single",
+    "stem": "我国古代将戏曲演员称为“梨园子弟”，这一称谓的由来是（ ）。",
+    "options": [
+      "唐朝教练歌舞在梨园",
+      "宋代戏台多建于梨树林",
+      "元代戏班常以梨花作徽记",
+      "明代戏曲宗师号称梨园"
+    ],
+    "answer": 0,
+    "explanation": "唐玄宗李隆基曾在长安宫廷禁苑“梨园”选拔乐工和宫女亲自教授歌舞法曲，自称“皇帝梨园弟子”，后世遂以“梨园”代称戏曲界，称戏曲演员为“梨园子弟”。",
+    "lawVerified": false,
+    "revision": null
+  }
+]

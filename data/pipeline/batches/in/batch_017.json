@@ -1,0 +1,406 @@
+{
+  "batch": 17,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-3503",
+      "bookId": "life_pedia",
+      "sourceId": "3503",
+      "sourceRef": "原题本第 3503 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪条是世界上平均海拔最高的公路？",
+      "rawAnswer": "新藏公路"
+    },
+    {
+      "id": "life_pedia-3514",
+      "bookId": "life_pedia",
+      "sourceId": "3514",
+      "sourceRef": "原题本第 3514 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "MPA是下面哪个选项的英文缩写",
+      "rawAnswer": "公共管理硕士"
+    },
+    {
+      "id": "life_pedia-3523",
+      "bookId": "life_pedia",
+      "sourceId": "3523",
+      "sourceRef": "原题本第 3523 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "国产名酒具有特殊香味，著名的茅台酒属于下列哪种香型？",
+      "rawAnswer": "酱香型"
+    },
+    {
+      "id": "life_pedia-3542",
+      "bookId": "life_pedia",
+      "sourceId": "3542",
+      "sourceRef": "原题本第 3542 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "有的鸟长大后会找食物喂母亲，被称为“反哺”。下列哪种鸟会“反哺”?",
+      "rawAnswer": "乌鸦"
+    },
+    {
+      "id": "life_pedia-3570",
+      "bookId": "life_pedia",
+      "sourceId": "3570",
+      "sourceRef": "原题本第 3570 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "disputed_note"
+      ],
+      "stem": "我国上百万人口城市最多的是",
+      "rawAnswer": "江苏省,有争议"
+    },
+    {
+      "id": "life_pedia-3576",
+      "bookId": "life_pedia",
+      "sourceId": "3576",
+      "sourceRef": "原题本第 3576 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国四大藏书阁中地点在北京的是哪一个？",
+      "rawAnswer": "文渊阁"
+    },
+    {
+      "id": "life_pedia-3577",
+      "bookId": "life_pedia",
+      "sourceId": "3577",
+      "sourceRef": "原题本第 3577 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国四大书院中位于湖南衡阳的是哪一个？",
+      "rawAnswer": "石鼓书院"
+    },
+    {
+      "id": "life_pedia-3579",
+      "bookId": "life_pedia",
+      "sourceId": "3579",
+      "sourceRef": "原题本第 3579 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "属于“四大西式快餐”的一项是哪一项？",
+      "rawAnswer": "麦当劳"
+    },
+    {
+      "id": "life_pedia-3580",
+      "bookId": "life_pedia",
+      "sourceId": "3580",
+      "sourceRef": "原题本第 3580 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "不属于“四大中式早餐”的是哪二项？",
+      "rawAnswer": [
+        "面条",
+        "米线"
+      ]
+    },
+    {
+      "id": "life_pedia-3581",
+      "bookId": "life_pedia",
+      "sourceId": "3581",
+      "sourceRef": "原题本第 3581 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "不属于“四大名绣”的是哪一项？",
+      "rawAnswer": "杭绣(杭州)"
+    },
+    {
+      "id": "life_pedia-3582",
+      "bookId": "life_pedia",
+      "sourceId": "3582",
+      "sourceRef": "原题本第 3582 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "不属于世界“四大长寿区”的是哪一项？",
+      "rawAnswer": "日本北海道"
+    },
+    {
+      "id": "life_pedia-360",
+      "bookId": "life_pedia",
+      "sourceId": "360",
+      "sourceRef": "原题本第 360 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "世界上共有四个国中之国，以下哪一个不是？",
+      "rawAnswer": "汤加"
+    },
+    {
+      "id": "life_pedia-3663",
+      "bookId": "life_pedia",
+      "sourceId": "3663",
+      "sourceRef": "原题本第 3663 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "亚洲四小龙是指",
+      "rawAnswer": [
+        "韩国",
+        "台湾",
+        "香港",
+        "新加坡"
+      ]
+    },
+    {
+      "id": "life_pedia-3672",
+      "bookId": "life_pedia",
+      "sourceId": "3672",
+      "sourceRef": "原题本第 3672 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "disputed_note"
+      ],
+      "stem": "我国的几何中心是",
+      "rawAnswer": "兰州,估算结果，而非绝对结论"
+    },
+    {
+      "id": "life_pedia-3676",
+      "bookId": "life_pedia",
+      "sourceId": "3676",
+      "sourceRef": "原题本第 3676 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "从集线器的构造和功能上可以分为哪几种？",
+      "rawAnswer": [
+        "无源集线器",
+        "有源集线器",
+        "智能集线器"
+      ]
+    },
+    {
+      "id": "life_pedia-3689",
+      "bookId": "life_pedia",
+      "sourceId": "3689",
+      "sourceRef": "原题本第 3689 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "初唐四杰是",
+      "rawAnswer": [
+        "王勃",
+        "卢照邻",
+        "骆宾王",
+        "杨炯"
+      ]
+    },
+    {
+      "id": "life_pedia-3692",
+      "bookId": "life_pedia",
+      "sourceId": "3692",
+      "sourceRef": "原题本第 3692 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "狼牙山五壮士的五个人是谁？",
+      "rawAnswer": [
+        "马宝玉",
+        "葛振林",
+        "宋学义",
+        "胡德林",
+        "胡福才"
+      ]
+    },
+    {
+      "id": "life_pedia-3693",
+      "bookId": "life_pedia",
+      "sourceId": "3693",
+      "sourceRef": "原题本第 3693 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "苏州园林的四大名园是什么？",
+      "rawAnswer": [
+        "拙政园",
+        "留园",
+        "狮子林",
+        "沧浪亭"
+      ]
+    },
+    {
+      "id": "life_pedia-3696",
+      "bookId": "life_pedia",
+      "sourceId": "3696",
+      "sourceRef": "原题本第 3696 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "溜索不包括哪种形式？",
+      "rawAnswer": "单溜"
+    },
+    {
+      "id": "life_pedia-3713",
+      "bookId": "life_pedia",
+      "sourceId": "3713",
+      "sourceRef": "原题本第 3713 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下动物中哪个能做头手倒立？",
+      "rawAnswer": "大象"
+    },
+    {
+      "id": "life_pedia-3722b",
+      "bookId": "life_pedia",
+      "sourceId": "3722b",
+      "sourceRef": "原题本第 3722b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下不是长度单位的有",
+      "rawAnswer": [
+        "千克",
+        "兆赫"
+      ]
+    },
+    {
+      "id": "life_pedia-3723",
+      "bookId": "life_pedia",
+      "sourceId": "3723",
+      "sourceRef": "原题本第 3723 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种动物有四个膝盖？",
+      "rawAnswer": "大象"
+    },
+    {
+      "id": "life_pedia-3723b",
+      "bookId": "life_pedia",
+      "sourceId": "3723b",
+      "sourceRef": "原题本第 3723b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列水果成熟时为红色的有",
+      "rawAnswer": [
+        "樱桃",
+        "草莓"
+      ]
+    },
+    {
+      "id": "life_pedia-3724",
+      "bookId": "life_pedia",
+      "sourceId": "3724",
+      "sourceRef": "原题本第 3724 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "我们常说的“五彩缤纷”指的是哪五彩？",
+      "rawAnswer": [
+        "青",
+        "赤",
+        "白",
+        "黑",
+        "黄"
+      ]
+    },
+    {
+      "id": "life_pedia-3724b",
+      "bookId": "life_pedia",
+      "sourceId": "3724b",
+      "sourceRef": "原题本第 3724b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列词语中属于音译的外来词是",
+      "rawAnswer": [
+        "吉普",
+        "沙发",
+        "摩登",
+        "咖啡"
+      ]
+    }
+  ]
+}

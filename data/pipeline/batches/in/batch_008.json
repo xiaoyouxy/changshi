@@ -1,0 +1,377 @@
+{
+  "batch": 8,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "sci_tech-2665",
+      "bookId": "sci_tech",
+      "sourceId": "2665",
+      "sourceRef": "原题本第 2665 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面几种吃法对鸡蛋营养的吸收和消化率最高的是",
+      "rawAnswer": "煮"
+    },
+    {
+      "id": "sci_tech-2702",
+      "bookId": "sci_tech",
+      "sourceId": "2702",
+      "sourceRef": "原题本第 2702 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种室内盆栽植物是常年开花的？",
+      "rawAnswer": "非洲紫罗兰"
+    },
+    {
+      "id": "sci_tech-2892",
+      "bookId": "sci_tech",
+      "sourceId": "2892",
+      "sourceRef": "原题本第 2892 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "海豚是小型鲸类，人们习惯上将身长多少米作为鲸、豚的分界线？该米以上的称为鲸，该米以下的称为豚。",
+      "rawAnswer": "5米"
+    },
+    {
+      "id": "sci_tech-306",
+      "bookId": "sci_tech",
+      "sourceId": "306",
+      "sourceRef": "原题本第 306 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列属于哺乳动物的是？",
+      "rawAnswer": "蝙蝠"
+    },
+    {
+      "id": "sci_tech-762",
+      "bookId": "sci_tech",
+      "sourceId": "762",
+      "sourceRef": "原题本第 762 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列属于种子植物的有",
+      "rawAnswer": "柳树"
+    },
+    {
+      "id": "sci_tech-2884",
+      "bookId": "sci_tech",
+      "sourceId": "2884",
+      "sourceRef": "原题本第 2884 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些动物可以为花朵传粉？",
+      "rawAnswer": [
+        "蝴蝶",
+        "蜜蜂",
+        "蜜袋鼯"
+      ]
+    },
+    {
+      "id": "sci_tech-3726b",
+      "bookId": "sci_tech",
+      "sourceId": "3726b",
+      "sourceRef": "原题本第 3726b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "请选出下列鸟类中不会飞翔的鸟",
+      "rawAnswer": [
+        "鸵鸟",
+        "企鹅"
+      ]
+    },
+    {
+      "id": "sci_tech-106",
+      "bookId": "sci_tech",
+      "sourceId": "106",
+      "sourceRef": "原题本第 106 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种人最适宜坚持慢跑？",
+      "rawAnswer": "心脏病"
+    },
+    {
+      "id": "sci_tech-1091",
+      "bookId": "sci_tech",
+      "sourceId": "1091",
+      "sourceRef": "原题本第 1091 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一种是能降血压的蔬菜？",
+      "rawAnswer": "芹菜"
+    },
+    {
+      "id": "sci_tech-1558",
+      "bookId": "sci_tech",
+      "sourceId": "1558",
+      "sourceRef": "原题本第 1558 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国第一座自行设计、自行建造的核电站是哪一个？",
+      "rawAnswer": "秦山核电站"
+    },
+    {
+      "id": "sci_tech-1731",
+      "bookId": "sci_tech",
+      "sourceId": "1731",
+      "sourceRef": "原题本第 1731 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面干果中脂肪含量最高的是",
+      "rawAnswer": "核桃仁"
+    },
+    {
+      "id": "sci_tech-1852",
+      "bookId": "sci_tech",
+      "sourceId": "1852",
+      "sourceRef": "原题本第 1852 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "请问在相等分量下，下面哪种食物胆固醇含量最低？",
+      "rawAnswer": "兔肉"
+    },
+    {
+      "id": "sci_tech-3220",
+      "bookId": "sci_tech",
+      "sourceId": "3220",
+      "sourceRef": "原题本第 3220 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列疾病的病原体中，具有真核细胞结构的是",
+      "rawAnswer": "痢疾"
+    },
+    {
+      "id": "sci_tech-3352",
+      "bookId": "sci_tech",
+      "sourceId": "3352",
+      "sourceRef": "原题本第 3352 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个是描述性语言？",
+      "rawAnswer": "SQL"
+    },
+    {
+      "id": "sci_tech-3361",
+      "bookId": "sci_tech",
+      "sourceId": "3361",
+      "sourceRef": "原题本第 3361 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列不是光盘刻录软件的是？",
+      "rawAnswer": "WinISO"
+    },
+    {
+      "id": "sci_tech-3364",
+      "bookId": "sci_tech",
+      "sourceId": "3364",
+      "sourceRef": "原题本第 3364 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列不需要驱动程序的电脑配件是",
+      "rawAnswer": "多媒体音箱"
+    },
+    {
+      "id": "sci_tech-3594",
+      "bookId": "sci_tech",
+      "sourceId": "3594",
+      "sourceRef": "原题本第 3594 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列软件中不是杀毒软件的是( )",
+      "rawAnswer": "WinZip"
+    },
+    {
+      "id": "sci_tech-3812",
+      "bookId": "sci_tech",
+      "sourceId": "3812",
+      "sourceRef": "原题本第 3812 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "请问在相等分量下，下面哪种食物胆固醇含量最高？",
+      "rawAnswer": "鹌鹑蛋"
+    },
+    {
+      "id": "sci_tech-621",
+      "bookId": "sci_tech",
+      "sourceId": "621",
+      "sourceRef": "原题本第 621 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "所谓“绿色电脑”的标准是符合“能源之星”，下列选项哪个不在其范围之内？",
+      "rawAnswer": "对人体有益无害"
+    },
+    {
+      "id": "sci_tech-696",
+      "bookId": "sci_tech",
+      "sourceId": "696",
+      "sourceRef": "原题本第 696 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种动物的血压最高？",
+      "rawAnswer": "长颈鹿"
+    },
+    {
+      "id": "sci_tech-698",
+      "bookId": "sci_tech",
+      "sourceId": "698",
+      "sourceRef": "原题本第 698 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "如果把一个可入肺颗粒物与一个篮球相比，下面与这个比例最为相近的是",
+      "rawAnswer": "一个篮球与地球相比"
+    },
+    {
+      "id": "sci_tech-82",
+      "bookId": "sci_tech",
+      "sourceId": "82",
+      "sourceRef": "原题本第 82 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在下列哪一年Internet网延伸入中国？",
+      "rawAnswer": "94年"
+    },
+    {
+      "id": "sci_tech-898",
+      "bookId": "sci_tech",
+      "sourceId": "898",
+      "sourceRef": "原题本第 898 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "不属于雷达应用范围的是",
+      "rawAnswer": "搜寻失踪人员"
+    },
+    {
+      "id": "sci_tech-3243",
+      "bookId": "sci_tech",
+      "sourceId": "3243",
+      "sourceRef": "原题本第 3243 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下关于铁的描述，不正确的是",
+      "rawAnswer": [
+        "铁的式量是56",
+        "铁的原子序数是26",
+        "铁是地球上最多的金属"
+      ]
+    },
+    {
+      "id": "sci_tech-3721b",
+      "bookId": "sci_tech",
+      "sourceId": "3721b",
+      "sourceRef": "原题本第 3721b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "乘坐飞机不能托运下列哪些物品？",
+      "rawAnswer": [
+        "易燃易爆物品",
+        "有毒物品",
+        "放射性物品",
+        "磁性物质"
+      ]
+    }
+  ]
+}

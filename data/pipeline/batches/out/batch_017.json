@@ -1,0 +1,414 @@
+[
+  {
+    "id": "history_culture-3200",
+    "sourceId": "3200",
+    "type": "single",
+    "stem": "元代著名古典悲剧《汉宫秋》的作者是（ ）。",
+    "options": [
+      "马致远",
+      "关汉卿",
+      "白朴",
+      "纪君祥"
+    ],
+    "answer": 0,
+    "explanation": "《汉宫秋》由元曲四大家之一的马致远创作，取材于王昭君出塞故事，与关汉卿《窦娥冤》、白朴《梧桐雨》、纪君祥《赵氏孤儿》并称元杂剧四大悲剧。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-333",
+    "sourceId": "333",
+    "type": "single",
+    "stem": "著名人口学著作《新人口论》的作者是哪国人？",
+    "options": [
+      "英国人",
+      "中国人",
+      "美国人",
+      "法国人"
+    ],
+    "answer": 1,
+    "explanation": "《新人口论》是中国著名经济学家、人口学家、北京大学原校长马寅初于1957年发表的著作，系统提出控制人口数量、提高人口质量的主张；英国人马尔萨斯著有《人口原理》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3332",
+    "sourceId": "3332",
+    "type": "single",
+    "stem": "金庸小说《鸳鸯刀》中的鸳鸯双刀，一刀上刻着“无敌”，另一刀上刻着（ ）。",
+    "options": [
+      "侠客",
+      "天下",
+      "仁者",
+      "君子"
+    ],
+    "answer": 2,
+    "explanation": "在金庸中篇武侠小说《鸳鸯刀》中，双刀一长一短，分别刻有“仁者”与“无敌”二字，合为“仁者无敌”，寓意武林至高秘密不在称霸而在施行仁道。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3333",
+    "sourceId": "3333",
+    "type": "single",
+    "stem": "金庸小说《神雕侠侣》中，杨过施展黯然销魂掌“杞人忧天”一招首次出现在第几回？",
+    "options": [
+      "第二十回",
+      "第二十八回",
+      "第三十九回",
+      "第三十四回"
+    ],
+    "answer": 3,
+    "explanation": "在《神雕侠侣》第三十四回《排难解纷》中，杨过在百花谷与老顽童周伯通切磋武艺，首次完整展示自创的黯然销魂掌，其中包括“杞人忧天”等招式。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3427",
+    "sourceId": "3427",
+    "type": "single",
+    "stem": "民间传说中，武则天在寒冬诏令百花齐放，唯独哪一种花不从圣旨而被下令焚烧并贬至洛阳？",
+    "options": [
+      "牡丹花",
+      "芍药花",
+      "海棠花",
+      "芙蓉花"
+    ],
+    "answer": 0,
+    "explanation": "民间传说及清代《镜花缘》中记载，武则天隆冬游园下诏百花齐放，唯牡丹不屈圣旨迟迟不开，武则天怒而令火烧牡丹并贬至洛阳，后世遂有“焦骨牡丹”之说。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3466",
+    "sourceId": "3466",
+    "type": "single",
+    "stem": "古希腊最具代表性、被誉为“喜剧之父”的喜剧作家是（ ）。",
+    "options": [
+      "埃斯库罗斯",
+      "阿里斯托芬",
+      "索福克勒斯",
+      "欧里庇得斯"
+    ],
+    "answer": 1,
+    "explanation": "阿里斯托芬是古希腊旧喜剧的代表作家，代表作有《阿卡奈人》《鸟》《云》等，被誉为“喜剧之父”；埃斯库罗斯、索福克勒斯、欧里庇得斯为古希腊三大悲剧作家。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3550",
+    "sourceId": "3550",
+    "type": "single",
+    "stem": "“伦理”一词在古希腊文中的词源涵义较接近于（ ）。",
+    "options": [
+      "法律",
+      "真理",
+      "习俗",
+      "信仰"
+    ],
+    "answer": 2,
+    "explanation": "西方“伦理”一词源自古希腊语ethos，原意指风俗、习惯与日常行为方式，后引申为调节人与人之间关系的道德规范与行为准则。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3591b",
+    "sourceId": "3591b",
+    "type": "single",
+    "stem": "世界名著长篇小说《牛虻》的作者是（ ）。",
+    "options": [
+      "狄更斯",
+      "夏洛蒂·勃朗特",
+      "哈代",
+      "伏尼契"
+    ],
+    "answer": 3,
+    "explanation": "《牛虻》是爱尔兰女作家艾捷尔·丽莲·伏尼契创作的长篇小说，以19世纪意大利民族解放运动为背景，塑造了坚毅无畏的革命者亚瑟（牛虻）的经典形象。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "《牛牤》的作者是",
+      "after": "世界名著长篇小说《牛虻》的作者是（ ）。",
+      "reason": "原题干书名存在错别字，将“牛牤”勘误为“牛虻”",
+      "basis": "爱尔兰作家伏尼契长篇小说《牛虻》（The Gadfly）通用中译名",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-3594b",
+    "sourceId": "3594b",
+    "type": "single",
+    "stem": "盛唐著名边塞诗《白雪歌送武判官归京》的作者是（ ）。",
+    "options": [
+      "岑参",
+      "高适",
+      "王昌龄",
+      "王之涣"
+    ],
+    "answer": 0,
+    "explanation": "《白雪歌送武判官归京》是盛唐边塞诗人岑参的名篇，诗中“忽如一夜春风来，千树万树梨花开”以春花喻冬雪，想象奇特，千古传诵。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3632",
+    "sourceId": "3632",
+    "type": "single",
+    "stem": "古典小说《水浒传》中，绰号为“及时雨”的人物是（ ）。",
+    "options": [
+      "晁盖",
+      "宋江",
+      "吴用",
+      "卢俊义"
+    ],
+    "answer": 1,
+    "explanation": "在《水浒传》中，宋江因仗义疏财、急人所难，被江湖人称“及时雨”，又号“呼保义”；晁盖号托塔天王，吴用号智多星，卢俊义号玉麒麟。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3635",
+    "sourceId": "3635",
+    "type": "single",
+    "stem": "我国第一部纪传体断代史《汉书》的主要作者是（ ）。",
+    "options": [
+      "司马迁",
+      "范晔",
+      "班固",
+      "陈寿"
+    ],
+    "answer": 2,
+    "explanation": "《汉书》由东汉史学家班固主要编撰，记载西汉一朝历史，是我国第一部纪传体断代史；司马迁著《史记》，范晔著《后汉书》，陈寿著《三国志》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3684",
+    "sourceId": "3684",
+    "type": "single",
+    "stem": "风靡全球的魔幻系列小说《哈利·波特》的作者是（ ）。",
+    "options": [
+      "J.R.R.托尔金",
+      "罗尔德·达尔",
+      "阿加莎·克里斯蒂",
+      "J.K.罗琳"
+    ],
+    "answer": 3,
+    "explanation": "《哈利·波特》系列魔幻小说由英国女作家J.K.罗琳创作，自1997年首部出版以来风靡全球；托尔金著有《魔戒》，罗尔德·达尔著有《查理和巧克力工厂》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3837",
+    "sourceId": "3837",
+    "type": "single",
+    "stem": "开创中国当代“改革文学”先河的小说《乔厂长上任记》的作者是（ ）。",
+    "options": [
+      "蒋子龙",
+      "路遥",
+      "王蒙",
+      "张洁"
+    ],
+    "answer": 0,
+    "explanation": "《乔厂长上任记》是作家蒋子龙于1979年发表的中篇小说，成功塑造了锐意改革的国企厂长乔光朴形象，被公认为新时期“改革文学”的开山之作。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3924",
+    "sourceId": "3924",
+    "type": "single",
+    "stem": "南朝宋刘义庆组织编撰的《世说新语》在文学体裁上属于（ ）。",
+    "options": [
+      "纪传体通史",
+      "笔记小说集",
+      "诗歌总集",
+      "文学评论集"
+    ],
+    "answer": 1,
+    "explanation": "《世说新语》由南朝宋临川王刘义庆组织门客编撰，主要记录汉末至东晋士大夫的言谈轶事，是我国魏晋南北朝时期志人笔记小说集的代表作。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-411",
+    "sourceId": "411",
+    "type": "single",
+    "stem": "我国古典小说史上第一部长篇讽刺小说是（ ）。",
+    "options": [
+      "《官场现形记》",
+      "《二十年目睹之怪现状》",
+      "《儒林外史》",
+      "《孽海花》"
+    ],
+    "answer": 2,
+    "explanation": "清代吴敬梓所著《儒林外史》以写实笔法针砭科举弊政与世态炎凉，是我国小说史上第一部长篇讽刺小说；其余三部均为晚清谴责小说代表作。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4150",
+    "sourceId": "4150",
+    "type": "single",
+    "stem": "经典儿童歌曲《卖报歌》的曲作者是（ ）。",
+    "options": [
+      "冼星海",
+      "贺绿汀",
+      "刘天华",
+      "聂耳"
+    ],
+    "answer": 3,
+    "explanation": "《卖报歌》创作于1933年，由剧作家安娥作词、人民音乐家聂耳作曲，以生动明快的旋律真实反映了旧社会街头报童的艰辛生活与乐观精神。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4243",
+    "sourceId": "4243",
+    "type": "single",
+    "stem": "歌曲《弹起我心爱的土琵琶》反映的是抗战时期哪一支游击队英勇抗日的故事？",
+    "options": [
+      "铁道游击队",
+      "东江纵队",
+      "琼崖纵队",
+      "雁翎队"
+    ],
+    "answer": 0,
+    "explanation": "《弹起我心爱的土琵琶》是1956年电影《铁道游击队》的插曲，由吕其明作曲，热情讴歌了抗战时期活跃在鲁南津浦线及微山湖一带的铁道游击队。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4363",
+    "sourceId": "4363",
+    "type": "single",
+    "stem": "成语“独占鳌头”源于古代状元站立在“鳌头”上迎榜的礼制，这里的“鳌头”指的是（ ）。",
+    "options": [
+      "悬挂在贡院大门上的木匾",
+      "刻在皇宫石阶石板上的鳌雕",
+      "放置在朝堂正中的青铜鼎",
+      "绣在状元朝服下摆的纹饰"
+    ],
+    "answer": 1,
+    "explanation": "古代皇宫大殿前石阶正中铺有雕着巨鳌图案的御路石板，科举殿试传胪放榜时，状元立于石板所刻鳌头处迎榜，故称“独占鳌头”，后喻夺得第一名。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4597",
+    "sourceId": "4597",
+    "type": "single",
+    "stem": "人们形容唐代楷书大家颜真卿和柳公权书法风格时，常用的四字概括是（ ）。",
+    "options": [
+      "颠张醉素",
+      "欧体赵骨",
+      "颜筋柳骨",
+      "二王遗风"
+    ],
+    "answer": 2,
+    "explanation": "颜真卿楷书丰厚雄浑、筋力丰满，柳公权楷书瘦硬挺拔、骨力遒劲，后人以“颜筋柳骨”并称二人书风；“颠张醉素”则形容草书名家张旭与怀素。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-470",
+    "sourceId": "470",
+    "type": "single",
+    "stem": "世界著名青铜雕塑作品《思想者》是谁的代表作？",
+    "options": [
+      "米开朗基罗",
+      "贝尔尼尼",
+      "米隆",
+      "罗丹"
+    ],
+    "answer": 3,
+    "explanation": "《思想者》由法国近代雕塑大师奥古斯特·罗丹创作，原为大型浮雕《地狱之门》的组成部分，后作为独立雕塑铸造，展现了深沉的人类思考力量。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "geo_env-3725b",
+    "sourceId": "3725b",
+    "type": "single",
+    "stem": "下列河流中，不属于我国青海省三江源自然保护区“三江”范畴的是（ ）。",
+    "options": [
+      "怒江",
+      "长江",
+      "黄河",
+      "澜沧江"
+    ],
+    "answer": 0,
+    "explanation": "三江源位于青海省南部，是长江、黄河、澜沧江三大江河的发源地，被誉为“中华水塔”；怒江发源于西藏唐古拉山南麓，属云南“三江并流”而非“三江源”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "geo_env-3781",
+    "sourceId": "3781",
+    "type": "single",
+    "stem": "下列二十四节气中，不属于反映自然界生物物候现象的是（ ）。",
+    "options": [
+      "惊蛰",
+      "冬至",
+      "小满",
+      "芒种"
+    ],
+    "answer": 1,
+    "explanation": "惊蛰（蛰虫苏醒）、小满（夏熟作物籽粒渐满）、芒种（有芒作物成熟）均直接反映自然界生物与农作物物候变化；冬至表示太阳直射南回归线，属天文季节节气。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "geo_env-759",
+    "sourceId": "759",
+    "type": "judge",
+    "stem": "汇入地中海的最长河流是尼罗河。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": true,
+    "explanation": "尼罗河全长约6650千米，自南向北流经非洲东北部多国，最终在埃及北部形成尼罗河三角洲并注入地中海，是汇入地中海的最长河流。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "geo_env-3374",
+    "sourceId": "3374",
+    "type": "single",
+    "stem": "在太阳系下列行星中，不可能看见流星雨的是（ ）。",
+    "options": [
+      "金星",
+      "火星",
+      "水星",
+      "地球"
+    ],
+    "answer": 2,
+    "explanation": "流星雨是流星体高速闯入大气层后与空气剧烈摩擦燃烧发光形成的现象。水星几乎没有大气层，流星体会直接撞击表面，因此不可能形成流星雨。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "下列那个行星不可能看见流星雨",
+      "after": "在太阳系下列行星中，不可能看见流星雨的是（ ）。",
+      "reason": "原题干存在错别字，将“那个”修正为“哪个”，并补全设问表述",
+      "basis": "现代汉语规范用字及太阳系行星大气常识",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "geo_env-2469",
+    "sourceId": "2469",
+    "type": "judge",
+    "stem": "汇入大西洋的最长河流是亚马逊河。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": true,
+    "explanation": "亚马逊河（规范地名译作亚马孙河）全长约6400千米，发源于安第斯山脉并自西向东注入大西洋，是汇入大西洋的最长河流，也是世界水量最大的河流。",
+    "lawVerified": false,
+    "revision": null
+  }
+]

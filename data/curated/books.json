@@ -6,7 +6,7 @@
     "access": "free",
     "sort": 0,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   },
   {
     "id": "law",
@@ -15,7 +15,7 @@
     "access": "paid",
     "sort": 1,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   },
   {
     "id": "pol_eco",
@@ -24,7 +24,7 @@
     "access": "paid",
     "sort": 2,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   },
   {
     "id": "history_culture",
@@ -33,7 +33,7 @@
     "access": "paid",
     "sort": 3,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   },
   {
     "id": "geo_env",
@@ -42,7 +42,7 @@
     "access": "paid",
     "sort": 4,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   },
   {
     "id": "sci_tech",
@@ -51,6 +51,15 @@
     "access": "paid",
     "sort": 5,
     "version": 1,
-    "updatedAt": "2026-12-06T15:41:27.445344Z"
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
+  },
+  {
+    "id": "life_pedia",
+    "name": "生活文体",
+    "description": "体育奥运、饮食起居、礼仪民俗、动植物趣闻与综合生活百科",
+    "access": "paid",
+    "sort": 6,
+    "version": 1,
+    "updatedAt": "2026-12-07T03:40:42.677264Z"
   }
 ]

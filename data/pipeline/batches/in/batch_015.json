@@ -1,0 +1,394 @@
+{
+  "batch": 15,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-2625",
+      "bookId": "life_pedia",
+      "sourceId": "2625",
+      "sourceRef": "原题本第 2625 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "判断以下哪句话是正确的？",
+      "rawAnswer": "海水是无色的"
+    },
+    {
+      "id": "life_pedia-2651",
+      "bookId": "life_pedia",
+      "sourceId": "2651",
+      "sourceRef": "原题本第 2651 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面两种酱油更适于炒菜的是",
+      "rawAnswer": "老抽"
+    },
+    {
+      "id": "life_pedia-2684",
+      "bookId": "life_pedia",
+      "sourceId": "2684",
+      "sourceRef": "原题本第 2684 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我们日常吃的紫菜属于下列哪种藻类？",
+      "rawAnswer": "红藻"
+    },
+    {
+      "id": "life_pedia-2686",
+      "bookId": "life_pedia",
+      "sourceId": "2686",
+      "sourceRef": "原题本第 2686 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "城市公有房屋出售时，下列哪种人具有优先购买权？",
+      "rawAnswer": "单位内部人员"
+    },
+    {
+      "id": "life_pedia-2726",
+      "bookId": "life_pedia",
+      "sourceId": "2726",
+      "sourceRef": "原题本第 2726 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "请将下列属于数学范畴的基础学科划出来",
+      "rawAnswer": [
+        "代数学",
+        "统计学"
+      ]
+    },
+    {
+      "id": "life_pedia-2742",
+      "bookId": "life_pedia",
+      "sourceId": "2742",
+      "sourceRef": "原题本第 2742 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "云南的“普洱茶”缘于什麽？",
+      "rawAnswer": "地名"
+    },
+    {
+      "id": "life_pedia-2797",
+      "bookId": "life_pedia",
+      "sourceId": "2797",
+      "sourceRef": "原题本第 2797 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列属于我国特产的是",
+      "rawAnswer": "柿子"
+    },
+    {
+      "id": "life_pedia-2798",
+      "bookId": "life_pedia",
+      "sourceId": "2798",
+      "sourceRef": "原题本第 2798 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "著名的补品――燕窝是哪一种燕子的巢？",
+      "rawAnswer": "金丝雨燕"
+    },
+    {
+      "id": "life_pedia-2805",
+      "bookId": "life_pedia",
+      "sourceId": "2805",
+      "sourceRef": "原题本第 2805 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "云南的普洱茶属于下面哪种茶？",
+      "rawAnswer": "黑茶"
+    },
+    {
+      "id": "life_pedia-2819",
+      "bookId": "life_pedia",
+      "sourceId": "2819",
+      "sourceRef": "原题本第 2819 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一个城市被称为世界上最干净的城市？",
+      "rawAnswer": "雷克亚未克"
+    },
+    {
+      "id": "life_pedia-2820",
+      "bookId": "life_pedia",
+      "sourceId": "2820",
+      "sourceRef": "原题本第 2820 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种不属于补血食品？",
+      "rawAnswer": "海蜇"
+    },
+    {
+      "id": "life_pedia-2824",
+      "bookId": "life_pedia",
+      "sourceId": "2824",
+      "sourceRef": "原题本第 2824 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列不能用来服药的有？",
+      "rawAnswer": "牛奶"
+    },
+    {
+      "id": "life_pedia-2829",
+      "bookId": "life_pedia",
+      "sourceId": "2829",
+      "sourceRef": "原题本第 2829 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪几类酒是我国的传统酒类？",
+      "rawAnswer": [
+        "黄酒",
+        "清酒",
+        "白酒"
+      ]
+    },
+    {
+      "id": "life_pedia-2833",
+      "bookId": "life_pedia",
+      "sourceId": "2833",
+      "sourceRef": "原题本第 2833 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列农产品最早由我国栽培的是",
+      "rawAnswer": "大白菜"
+    },
+    {
+      "id": "life_pedia-2842",
+      "bookId": "life_pedia",
+      "sourceId": "2842",
+      "sourceRef": "原题本第 2842 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "最早的生命诞生于下面哪个地方？",
+      "rawAnswer": "原始海洋"
+    },
+    {
+      "id": "life_pedia-2859",
+      "bookId": "life_pedia",
+      "sourceId": "2859",
+      "sourceRef": "原题本第 2859 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面的哪些鸟能模仿人说话？",
+      "rawAnswer": [
+        "鹦鹉",
+        "八哥",
+        "鹩哥"
+      ]
+    },
+    {
+      "id": "life_pedia-2864",
+      "bookId": "life_pedia",
+      "sourceId": "2864",
+      "sourceRef": "原题本第 2864 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "奥大利亚是世界上著名的有袋动物王国，下列哪些动物属于有袋动物？",
+      "rawAnswer": [
+        "负鼠",
+        "袋鼹鼠",
+        "考拉"
+      ]
+    },
+    {
+      "id": "life_pedia-2865",
+      "bookId": "life_pedia",
+      "sourceId": "2865",
+      "sourceRef": "原题本第 2865 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "袋树的尾巴都有哪些用处？",
+      "rawAnswer": [
+        "掌握方向",
+        "支撑身体",
+        "杀敌武器"
+      ]
+    },
+    {
+      "id": "life_pedia-2866",
+      "bookId": "life_pedia",
+      "sourceId": "2866",
+      "sourceRef": "原题本第 2866 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "大袋鼠为什么总是与同伴进行拳击运动？",
+      "rawAnswer": [
+        "在游戏",
+        "雄袋鼠在追求雌袋鼠"
+      ]
+    },
+    {
+      "id": "life_pedia-2871",
+      "bookId": "life_pedia",
+      "sourceId": "2871",
+      "sourceRef": "原题本第 2871 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些动物是长刺的？",
+      "rawAnswer": [
+        "刺猬",
+        "豪猪"
+      ]
+    },
+    {
+      "id": "life_pedia-2872",
+      "bookId": "life_pedia",
+      "sourceId": "2872",
+      "sourceRef": "原题本第 2872 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "树袋熊还有哪些名字？",
+      "rawAnswer": [
+        "无尾熊",
+        "保姆熊",
+        "考拉",
+        "玩具熊"
+      ]
+    },
+    {
+      "id": "life_pedia-2890",
+      "bookId": "life_pedia",
+      "sourceId": "2890",
+      "sourceRef": "原题本第 2890 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "雄海狮与雌海狮在身体大小上，下面哪种说法正确？",
+      "rawAnswer": "雄海狮比雌海狮大一倍"
+    },
+    {
+      "id": "life_pedia-2938",
+      "bookId": "life_pedia",
+      "sourceId": "2938",
+      "sourceRef": "原题本第 2938 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下不适合形容“洛克克风格”的描述是",
+      "rawAnswer": "作品贴近生活"
+    },
+    {
+      "id": "life_pedia-2941",
+      "bookId": "life_pedia",
+      "sourceId": "2941",
+      "sourceRef": "原题本第 2941 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下各组画家的风格不同类的是",
+      "rawAnswer": "德拉克洛瓦、蒙克"
+    },
+    {
+      "id": "life_pedia-2942",
+      "bookId": "life_pedia",
+      "sourceId": "2942",
+      "sourceRef": "原题本第 2942 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下不能归入18~19世纪艺术风潮的流派是",
+      "rawAnswer": "荷兰小画派"
+    }
+  ]
+}

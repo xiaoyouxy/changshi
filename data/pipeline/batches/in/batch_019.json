@@ -1,0 +1,356 @@
+{
+  "batch": 19,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-4121",
+      "bookId": "life_pedia",
+      "sourceId": "4121",
+      "sourceRef": "原题本第 4121 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一项是萤火虫发光的目的之一？",
+      "rawAnswer": "求偶"
+    },
+    {
+      "id": "life_pedia-4135",
+      "bookId": "life_pedia",
+      "sourceId": "4135",
+      "sourceRef": "原题本第 4135 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“素质教育”是与下列哪个概念相对而言的？",
+      "rawAnswer": "应试教育"
+    },
+    {
+      "id": "life_pedia-416",
+      "bookId": "life_pedia",
+      "sourceId": "416",
+      "sourceRef": "原题本第 416 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "男子竞技体操项目不包括",
+      "rawAnswer": "高低杠"
+    },
+    {
+      "id": "life_pedia-4206",
+      "bookId": "life_pedia",
+      "sourceId": "4206",
+      "sourceRef": "原题本第 4206 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "disputed_note",
+        "long_answer"
+      ],
+      "stem": "鳝鱼的幼鱼是",
+      "rawAnswer": "刚孵化的鳝鱼苗均为雌性随着生长，最终成为雄性，此后不再逆转"
+    },
+    {
+      "id": "life_pedia-4265",
+      "bookId": "life_pedia",
+      "sourceId": "4265",
+      "sourceRef": "原题本第 4265 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪天是我国的植树节？",
+      "rawAnswer": "3月12日"
+    },
+    {
+      "id": "life_pedia-4272",
+      "bookId": "life_pedia",
+      "sourceId": "4272",
+      "sourceRef": "原题本第 4272 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“锱铢必较”一词中的“锱”和“铢”作为重量单位，哪一个大？",
+      "rawAnswer": "锱大"
+    },
+    {
+      "id": "life_pedia-4306",
+      "bookId": "life_pedia",
+      "sourceId": "4306",
+      "sourceRef": "原题本第 4306 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一种水果不是长在树上的？",
+      "rawAnswer": "菠萝"
+    },
+    {
+      "id": "life_pedia-4341",
+      "bookId": "life_pedia",
+      "sourceId": "4341",
+      "sourceRef": "原题本第 4341 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "短跑中的蹲式起跑是受下列哪种动物启发的？",
+      "rawAnswer": "袋鼠"
+    },
+    {
+      "id": "life_pedia-4346",
+      "bookId": "life_pedia",
+      "sourceId": "4346",
+      "sourceRef": "原题本第 4346 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我们常说的“鸿雁传书”源自于以下哪个历史故事？",
+      "rawAnswer": "苏武牧羊"
+    },
+    {
+      "id": "life_pedia-4364",
+      "bookId": "life_pedia",
+      "sourceId": "4364",
+      "sourceRef": "原题本第 4364 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "钟表的指针向右转，与以下哪项有关？",
+      "rawAnswer": "阳光下影子的移动方向"
+    },
+    {
+      "id": "life_pedia-4367",
+      "bookId": "life_pedia",
+      "sourceId": "4367",
+      "sourceRef": "原题本第 4367 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "西方国家曾盛行过“三高”饮食，下列哪一高不属于当时的“三高”?",
+      "rawAnswer": "高淀粉"
+    },
+    {
+      "id": "life_pedia-4372",
+      "bookId": "life_pedia",
+      "sourceId": "4372",
+      "sourceRef": "原题本第 4372 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "被誉为“天下雄关”的是下面哪一“关”?",
+      "rawAnswer": "嘉峪关"
+    },
+    {
+      "id": "life_pedia-4396",
+      "bookId": "life_pedia",
+      "sourceId": "4396",
+      "sourceRef": "原题本第 4396 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“风马牛不相及”典帮中涉及的是哪两个国家？",
+      "rawAnswer": "齐、楚"
+    },
+    {
+      "id": "life_pedia-4410",
+      "bookId": "life_pedia",
+      "sourceId": "4410",
+      "sourceRef": "原题本第 4410 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "大雁飞翔时的队形变化与下列哪项有关？",
+      "rawAnswer": "风向的变化"
+    },
+    {
+      "id": "life_pedia-443",
+      "bookId": "life_pedia",
+      "sourceId": "443",
+      "sourceRef": "原题本第 443 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一个不是伦敦名胜？",
+      "rawAnswer": "卢浮宫"
+    },
+    {
+      "id": "life_pedia-4454",
+      "bookId": "life_pedia",
+      "sourceId": "4454",
+      "sourceRef": "原题本第 4454 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个时段手机的辐射值最大？",
+      "rawAnswer": "信号刚接通时"
+    },
+    {
+      "id": "life_pedia-446",
+      "bookId": "life_pedia",
+      "sourceId": "446",
+      "sourceRef": "原题本第 446 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一个国家不曾在南北美洲都拥有殖民地？",
+      "rawAnswer": "葡萄牙"
+    },
+    {
+      "id": "life_pedia-4557",
+      "bookId": "life_pedia",
+      "sourceId": "4557",
+      "sourceRef": "原题本第 4557 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "保龄球的起源与下列哪项有关？",
+      "rawAnswer": "打鬼"
+    },
+    {
+      "id": "life_pedia-4571",
+      "bookId": "life_pedia",
+      "sourceId": "4571",
+      "sourceRef": "原题本第 4571 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "电控“红——绿”交通灯最早出现在",
+      "rawAnswer": "盐湖城"
+    },
+    {
+      "id": "life_pedia-4574",
+      "bookId": "life_pedia",
+      "sourceId": "4574",
+      "sourceRef": "原题本第 4574 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列有袋类动物中哪一种的育儿袋是朝后开的？",
+      "rawAnswer": "袋熊"
+    },
+    {
+      "id": "life_pedia-490",
+      "bookId": "life_pedia",
+      "sourceId": "490",
+      "sourceRef": "原题本第 490 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "公安交通管理部门对机动车驾驶员实施交通违章记分管理办法适用于下列哪一项？",
+      "rawAnswer": "全国的机动车驾驶员"
+    },
+    {
+      "id": "life_pedia-496",
+      "bookId": "life_pedia",
+      "sourceId": "496",
+      "sourceRef": "原题本第 496 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列国家中只有哪个的森林覆盖率没有超过60% ?",
+      "rawAnswer": "中国"
+    },
+    {
+      "id": "life_pedia-506",
+      "bookId": "life_pedia",
+      "sourceId": "506",
+      "sourceRef": "原题本第 506 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一个不是我国的领海？",
+      "rawAnswer": "北海"
+    },
+    {
+      "id": "life_pedia-538",
+      "bookId": "life_pedia",
+      "sourceId": "538",
+      "sourceRef": "原题本第 538 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“锅庄”是下面哪一个少数民族的舞蹈？",
+      "rawAnswer": "羌族"
+    },
+    {
+      "id": "life_pedia-541",
+      "bookId": "life_pedia",
+      "sourceId": "541",
+      "sourceRef": "原题本第 541 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个不属于使馆馆长的级别？",
+      "rawAnswer": "临时代办"
+    }
+  ]
+}

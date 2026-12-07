@@ -1,0 +1,446 @@
+{
+  "batch": 11,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "sci_tech-935",
+      "bookId": "sci_tech",
+      "sourceId": "935",
+      "sourceRef": "原题本第 935 题",
+      "rawType": "judge",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "轮船的底部(吃水线以下)一般要涂成黄色吗？",
+      "rawAnswer": false
+    },
+    {
+      "id": "sci_tech-3728",
+      "bookId": "sci_tech",
+      "sourceId": "3728",
+      "sourceRef": "原题本第 3728 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "农作物肥料的三要素是",
+      "rawAnswer": [
+        "氮",
+        "磷",
+        "钾"
+      ]
+    },
+    {
+      "id": "sci_tech-3731",
+      "bookId": "sci_tech",
+      "sourceId": "3731",
+      "sourceRef": "原题本第 3731 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列食品中含有动物蛋白的是",
+      "rawAnswer": [
+        "蛋类",
+        "乳品",
+        "鱼虾",
+        "肉类"
+      ]
+    },
+    {
+      "id": "sci_tech-3742",
+      "bookId": "sci_tech",
+      "sourceId": "3742",
+      "sourceRef": "原题本第 3742 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪四项是中医的“四诊”?",
+      "rawAnswer": [
+        "问",
+        "望",
+        "切",
+        "闻"
+      ]
+    },
+    {
+      "id": "sci_tech-3762",
+      "bookId": "sci_tech",
+      "sourceId": "3762",
+      "sourceRef": "原题本第 3762 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些是INTERNET上网的必备设备？",
+      "rawAnswer": [
+        "调制解调器",
+        "计算机",
+        "电话线"
+      ]
+    },
+    {
+      "id": "sci_tech-1310",
+      "bookId": "sci_tech",
+      "sourceId": "1310",
+      "sourceRef": "原题本第 1310 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "人的面部三角区由哪几个部位的连线组成？",
+      "rawAnswer": [
+        "鼻根",
+        "左右口角"
+      ]
+    },
+    {
+      "id": "sci_tech-1556",
+      "bookId": "sci_tech",
+      "sourceId": "1556",
+      "sourceRef": "原题本第 1556 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "用来比喻夫妻恩爱的动、植物是",
+      "rawAnswer": [
+        "连理枝",
+        "并蒂莲",
+        "比翼鸟",
+        "鸳鸯鸟"
+      ]
+    },
+    {
+      "id": "sci_tech-2874",
+      "bookId": "sci_tech",
+      "sourceId": "2874",
+      "sourceRef": "原题本第 2874 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "世界上仅存的两类大型走禽是什么？",
+      "rawAnswer": [
+        "鸵鸟",
+        "鸸鹋"
+      ]
+    },
+    {
+      "id": "sci_tech-2882",
+      "bookId": "sci_tech",
+      "sourceId": "2882",
+      "sourceRef": "原题本第 2882 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "企鹅的翅膀是用来做什么的？",
+      "rawAnswer": [
+        "划水",
+        "滑雪"
+      ]
+    },
+    {
+      "id": "sci_tech-2894",
+      "bookId": "sci_tech",
+      "sourceId": "2894",
+      "sourceRef": "原题本第 2894 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "虎鲸凶狠残暴，嗜杀成性，吞食鱼群和海豚、海豹等，它又叫做什么鲸？",
+      "rawAnswer": [
+        "强盗鲸",
+        "逆戟鲸"
+      ]
+    },
+    {
+      "id": "sci_tech-3115",
+      "bookId": "sci_tech",
+      "sourceId": "3115",
+      "sourceRef": "原题本第 3115 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "根据法律，个人合伙基于下列哪项而成立？",
+      "rawAnswer": "书面合伙协议和法定登记程序"
+    },
+    {
+      "id": "sci_tech-3733",
+      "bookId": "sci_tech",
+      "sourceId": "3733",
+      "sourceRef": "原题本第 3733 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "为什么救生衣都是橙黄色？",
+      "rawAnswer": [
+        "颜色鲜明",
+        "便于辨认",
+        "可以吓走鲨鱼"
+      ]
+    },
+    {
+      "id": "sci_tech-4043",
+      "bookId": "sci_tech",
+      "sourceId": "4043",
+      "sourceRef": "原题本第 4043 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪项是旧时对医生的称呼？",
+      "rawAnswer": "大夫、郎中、杏林中人、悬壶"
+    },
+    {
+      "id": "sci_tech-706",
+      "bookId": "sci_tech",
+      "sourceId": "706",
+      "sourceRef": "原题本第 706 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "为什么冬春季要给树涂上石灰浆？",
+      "rawAnswer": [
+        "保护树木免受害虫侵扰",
+        "给树保温"
+      ]
+    },
+    {
+      "id": "sci_tech-3791",
+      "bookId": "sci_tech",
+      "sourceId": "3791",
+      "sourceRef": "原题本第 3791 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下有两个表示条件反射的成语，它们是",
+      "rawAnswer": [
+        "望梅止渴",
+        "不寒而栗"
+      ]
+    },
+    {
+      "id": "sci_tech-2272",
+      "bookId": "sci_tech",
+      "sourceId": "2272",
+      "sourceRef": "原题本第 2272 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "假如厨房油锅起火，可用以下哪种方法灭火？",
+      "rawAnswer": [
+        "倒沙子",
+        "灭火器",
+        "盖锅盖"
+      ]
+    },
+    {
+      "id": "sci_tech-2852",
+      "bookId": "sci_tech",
+      "sourceId": "2852",
+      "sourceRef": "原题本第 2852 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪些是食草恐龙？",
+      "rawAnswer": [
+        "甲龙",
+        "梁龙",
+        "腕龙",
+        "鸭嘴龙"
+      ]
+    },
+    {
+      "id": "sci_tech-2853",
+      "bookId": "sci_tech",
+      "sourceId": "2853",
+      "sourceRef": "原题本第 2853 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面有哪些是食肉恐龙？",
+      "rawAnswer": [
+        "霸王龙",
+        "跃龙",
+        "亚伯达龙",
+        "鳄龙"
+      ]
+    },
+    {
+      "id": "sci_tech-2855",
+      "bookId": "sci_tech",
+      "sourceId": "2855",
+      "sourceRef": "原题本第 2855 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪些是海洋中的恐龙？",
+      "rawAnswer": [
+        "鱼龙",
+        "蛇颈龙",
+        "海鳄龙"
+      ]
+    },
+    {
+      "id": "sci_tech-2870",
+      "bookId": "sci_tech",
+      "sourceId": "2870",
+      "sourceRef": "原题本第 2870 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面的动物中有哪些是会生蛋的哺乳动物？",
+      "rawAnswer": [
+        "鸭嘴兽",
+        "短吻针鼹",
+        "长吻针鼹"
+      ]
+    },
+    {
+      "id": "sci_tech-2873",
+      "bookId": "sci_tech",
+      "sourceId": "2873",
+      "sourceRef": "原题本第 2873 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "大袋鼠都吃哪些食物？",
+      "rawAnswer": [
+        "树叶",
+        "青草"
+      ]
+    },
+    {
+      "id": "sci_tech-3237",
+      "bookId": "sci_tech",
+      "sourceId": "3237",
+      "sourceRef": "原题本第 3237 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些是昆虫的分类标准",
+      "rawAnswer": [
+        "两对翅膀",
+        "身体分为头、胸、腹三节",
+        "6条腿",
+        "具有复眼结构"
+      ]
+    },
+    {
+      "id": "sci_tech-3741",
+      "bookId": "sci_tech",
+      "sourceId": "3741",
+      "sourceRef": "原题本第 3741 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些活动与“过年”有关？",
+      "rawAnswer": [
+        "贴春联",
+        "拜长辈",
+        "吃年糕",
+        "逛花市",
+        "赏冰灯"
+      ]
+    },
+    {
+      "id": "sci_tech-1212",
+      "bookId": "sci_tech",
+      "sourceId": "1212",
+      "sourceRef": "原题本第 1212 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "竹子是",
+      "rawAnswer": "草"
+    },
+    {
+      "id": "sci_tech-1393",
+      "bookId": "sci_tech",
+      "sourceId": "1393",
+      "sourceRef": "原题本第 1393 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "KDE是",
+      "rawAnswer": "Linux的用户界面"
+    }
+  ]
+}

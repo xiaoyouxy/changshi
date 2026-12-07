@@ -1,0 +1,422 @@
+[
+  {
+    "id": "history_culture-2831",
+    "sourceId": "2831",
+    "type": "single",
+    "stem": "李清照《如梦令》中的“绿肥红瘦”描写的是什么季节的景象？",
+    "options": [
+      "晚春",
+      "初春",
+      "仲夏",
+      "深秋"
+    ],
+    "answer": 0,
+    "explanation": "“绿肥红瘦”出自宋代词人李清照《如梦令·昨夜雨疏风骤》，意指历经一夜风雨后绿叶益发繁茂而花朵日渐凋零，细腻刻画了晚春（暮春）时节花落叶茂的典型景象。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2977",
+    "sourceId": "2977",
+    "type": "single",
+    "stem": "成语“五十步笑百步”出自哪部儒家经典？",
+    "options": [
+      "《论语》",
+      "《孟子》",
+      "《大学》",
+      "《中庸》"
+    ],
+    "answer": 1,
+    "explanation": "“五十步笑百步”出自《孟子·梁惠王上》，孟子以战败逃跑五十步者讥笑逃跑百步者的比喻劝谏梁惠王，指出两者只是程度有别、本质相同，后用来讽刺自己有同类缺点却嘲笑别人。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3161",
+    "sourceId": "3161",
+    "type": "single",
+    "stem": "德国文学家歌德创作诗剧《浮士德》前后历时约多长时间？",
+    "options": [
+      "10年",
+      "20年",
+      "60年",
+      "35年"
+    ],
+    "answer": 2,
+    "explanation": "《浮士德》是德国文学家歌德的代表作，他自青年时期开始构思创作，直到临终前才完成全书第二部，前后历时约60年，凝聚了作者毕生的哲学思考与艺术成就。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3180",
+    "sourceId": "3180",
+    "type": "single",
+    "stem": "北宋时期主持著名变法、推行青苗法与募役法等新政的政治家是谁？",
+    "options": [
+      "司马光",
+      "苏轼",
+      "欧阳修",
+      "王安石"
+    ],
+    "answer": 3,
+    "explanation": "北宋神宗熙宁年间，宰相王安石主持变法，推行青苗法、募役法、方田均税法、保甲法等新政，旨在富国强兵，史称“王安石变法”（熙宁变法）。司马光则为保守派代表，反对新法。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "宋朝有哪位變法？",
+      "after": "北宋时期主持著名变法、推行青苗法与募役法等新政的政治家是谁？",
+      "reason": "修正繁体字“變”为简体“变”，并补充限定信息使题干表述规范、答案唯一",
+      "basis": "《宋史·王安石传》及规范汉字用法",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-3188",
+    "sourceId": "3188",
+    "type": "single",
+    "stem": "曹雪芹创作《红楼梦》约用了多长时间？",
+    "options": [
+      "10年",
+      "3年",
+      "20年",
+      "30年"
+    ],
+    "answer": 0,
+    "explanation": "《红楼梦》第一回记载“曹雪芹于悼红轩中披阅十载，增删五次”，表明曹雪芹耗费约10年心血反复修改创作这部巨著，留下前八十回传世，成为中国古典小说巅峰之作。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3928",
+    "sourceId": "3928",
+    "type": "single",
+    "stem": "“圆舞曲之王”约翰·施特劳斯与“圆舞曲之父”老约翰·施特劳斯是什么关系？",
+    "options": [
+      "兄弟",
+      "父子",
+      "叔侄",
+      "祖孙"
+    ],
+    "answer": 1,
+    "explanation": "奥地利作曲家老约翰·施特劳斯因奠定维也纳圆舞曲体裁被誉为“圆舞曲之父”，其长子小约翰·施特劳斯创作了《蓝色多瑙河》等名曲，被誉为“圆舞曲之王”，二人为父子关系。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4485",
+    "sourceId": "4485",
+    "type": "single",
+    "stem": "“期颐”是我国古代对多大岁数的称谓？",
+    "options": [
+      "70岁",
+      "80岁",
+      "100岁",
+      "90岁"
+    ],
+    "answer": 2,
+    "explanation": "《礼记·曲礼上》记载“百年曰期，颐”，后世以“期颐”作为百岁老人的雅称。古代常见年龄称谓还有：七十岁称“古稀”，八九十岁称“耄耋”，九十岁又称“鲐背”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-810",
+    "sourceId": "810",
+    "type": "single",
+    "stem": "世界著名悲剧《奥赛罗》是哪位剧作家的作品？",
+    "options": [
+      "莫里哀",
+      "易卜生",
+      "索福克勒斯",
+      "莎士比亚"
+    ],
+    "answer": 3,
+    "explanation": "《奥赛罗》是英国文艺复兴时期剧作家威廉·莎士比亚的代表作之一，与《哈姆雷特》《李尔王》《麦克白》并称为“莎士比亚四大悲剧”，深刻揭示了嫉妒与轻信酿成的悲剧。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2255",
+    "sourceId": "2255",
+    "type": "single",
+    "stem": "下列人物的历史功绩与郑成功最相似的是哪一位？",
+    "options": [
+      "戚继光",
+      "郑和",
+      "岳飞",
+      "鉴真"
+    ],
+    "answer": 0,
+    "explanation": "郑成功从荷兰殖民者手中收复台湾，戚继光在明朝率戚家军抗击倭寇、保卫东南海疆，二人均因反抗外来侵略而成为民族英雄。郑和、鉴真主促对外交流，岳飞抗金系古代国内政权之争。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-260",
+    "sourceId": "260",
+    "type": "single",
+    "stem": "中世纪西欧庄园农奴没有以下哪种权利或义务？",
+    "options": [
+      "为领主无偿耕种自营地",
+      "定期服兵役",
+      "向领主缴纳地租和杂税",
+      "经允许耕种份地以维持生计"
+    ],
+    "answer": 1,
+    "explanation": "中世纪西欧封建庄园中，农奴依附于土地，可耕种份地维持生计，但须为领主提供无偿劳役并缴纳地租、婚姻税等杂税。定期服兵役是骑士等封建封臣的专属义务，农奴一般不承担。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3583",
+    "sourceId": "3583",
+    "type": "single",
+    "stem": "春秋战国时期的“四大死士”（四大刺客）不包括下列哪一位？",
+    "options": [
+      "专诸",
+      "聂政",
+      "盗跖",
+      "荆轲"
+    ],
+    "answer": 2,
+    "explanation": "春秋战国时期著名刺客（死士）代表常指专诸、豫让（或要离）、聂政、荆轲，其事迹多见于《史记·刺客列传》。盗跖（原题误作“盗拓”）是春秋末年著名反抗者，不在其列。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "answer",
+      "before": "盗拓",
+      "after": "盗跖",
+      "reason": "修正人名错别字，先秦典籍所载人物应为“盗跖”而非“盗拓”",
+      "basis": "《庄子·盗跖》及《史记·伯夷列传》",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-4323",
+    "sourceId": "4323",
+    "type": "single",
+    "stem": "“人不可貌相，海不可斗量”与下列哪位古代思想家有关？",
+    "options": [
+      "老子",
+      "孟子",
+      "墨子",
+      "孔子"
+    ],
+    "answer": 3,
+    "explanation": "“人不可貌相，海不可斗量”源于孔子与弟子澹台灭明（字子羽）的典故。子羽相貌丑陋却德行出众，孔子由此感叹“以貌取人，失之子羽”，告诫世人不可仅凭外貌判断人的才德。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3562",
+    "sourceId": "3562",
+    "type": "judge",
+    "stem": "屈原的《九歌》是由九篇诗组成的。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": false,
+    "explanation": "屈原的《九歌》并非九篇，实际共有十一篇，包括《东皇太一》《湘君》《湘夫人》《山鬼》《国殇》《礼魂》等。其中《礼魂》为送神曲，题名“九歌”沿用古代乐章名或泛指多数。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3639",
+    "sourceId": "3639",
+    "type": "judge",
+    "stem": "通行本一百二十回《红楼梦》全部是由曹雪芹一人写成的。",
+    "options": [
+      "对",
+      "错"
+    ],
+    "answer": false,
+    "explanation": "通行本一百二十回《红楼梦》并非曹雪芹一人完成。曹雪芹写完前八十回后逝世，后四十回一般认为由清代文人高鹗续写（程伟元、高鹗整理刊行），二者在艺术风貌上有所差异。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1037",
+    "sourceId": "1037",
+    "type": "single",
+    "stem": "名句“人生自古谁无死，留取丹心照汗青”的作者是哪位历史人物？",
+    "options": [
+      "文天祥",
+      "岳飞",
+      "陆游",
+      "辛弃疾"
+    ],
+    "answer": 0,
+    "explanation": "“人生自古谁无死，留取丹心照汗青”出自南宋爱国诗人、政治家文天祥的七言律诗《过零丁洋》。此诗作于其被元军俘虏后途经零丁洋之际，表现了视死如归的民族气节。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1114",
+    "sourceId": "1114",
+    "type": "single",
+    "stem": "2000年被列入《世界遗产名录》的龙门石窟位于我国哪座城市？",
+    "options": [
+      "大同",
+      "洛阳",
+      "敦煌",
+      "天水"
+    ],
+    "answer": 1,
+    "explanation": "龙门石窟位于河南省洛阳市南郊伊河两岸，始凿于北魏孝文帝迁都洛阳之际，与敦煌莫高窟、大同云冈石窟、天水麦积山石窟并称中国四大石窟，于2000年列入《世界遗产名录》。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "最近，世界遗产委员会第24届会议决定把龙门石窟列入《世界遗产名录》，龙门石窟在",
+      "after": "2000年被列入《世界遗产名录》的龙门石窟位于我国哪座城市？",
+      "reason": "删去已过时的时间状语“最近”，改为准确的申遗年份2000年",
+      "basis": "联合国教科文组织第24届世界遗产委员会会议决议（2000年）",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-1193",
+    "sourceId": "1193",
+    "type": "single",
+    "stem": "《天方夜谭》书名用“谭”字而不用“谈”字，主要原因是什么？",
+    "options": [
+      "“谭”与“谈”古代读音完全不同",
+      "译者姓谭故借姓氏命名",
+      "源于古代行文避讳的传统",
+      "阿拉伯语原名音译要求"
+    ],
+    "answer": 2,
+    "explanation": "古代“谭”与“谈”本为通假字，因古人行文有避讳（如避尊亲名讳）的习俗，遇“谈”字常改写作“谭”，久之形成文言雅称。清末译者沿用此传统，将阿拉伯故事集定名为《天方夜谭》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1221",
+    "sourceId": "1221",
+    "type": "single",
+    "stem": "成语“三人行，必有我师”“敏而好学，不耻下问”出自哪部典籍？",
+    "options": [
+      "《孟子》",
+      "《礼记》",
+      "《荀子》",
+      "《论语》"
+    ],
+    "answer": 3,
+    "explanation": "“三人行，必有我师焉”出自《论语·述而》，“敏而好学，不耻下问”出自《论语·公冶长》，均记录了孔子谦虚好学、虚心求教的治学态度，是儒家经典中的传世名言。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1354",
+    "sourceId": "1354",
+    "type": "single",
+    "stem": "被苏轼赞为“诗中有画，画中有诗”的唐代诗人是哪一位？",
+    "options": [
+      "王维",
+      "孟浩然",
+      "李白",
+      "陶渊明"
+    ],
+    "answer": 0,
+    "explanation": "北宋苏轼在《书摩诘蓝田烟雨图》中称赞唐代山水田园诗人王维（字摩诘）“味摩诘之诗，诗中有画；观摩诘之画，画中有诗”。王维兼具诗人与画家之长，被后世誉为“诗佛”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1492",
+    "sourceId": "1492",
+    "type": "single",
+    "stem": "我国古代人们用来饮酒的常见青铜酒器是哪一种？",
+    "options": [
+      "鼎",
+      "爵",
+      "簋",
+      "甗"
+    ],
+    "answer": 1,
+    "explanation": "爵是商周时期最具代表性的青铜饮酒器，多作圆腹三足、前有倾酒之流、后有尾、旁有鋬，常用于宴饮与祭祀礼仪。鼎、甗为青铜炊器，簋为盛放谷物的青铜食器。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1539",
+    "sourceId": "1539",
+    "type": "single",
+    "stem": "中国诗歌史上雄视今古的“双子星座”指的是哪两位诗人？",
+    "options": [
+      "李商隐和杜牧",
+      "王维和孟浩然",
+      "李白和杜甫",
+      "高适和岑参"
+    ],
+    "answer": 2,
+    "explanation": "盛唐诗人李白与杜甫分别代表了中国古典诗歌浪漫主义与现实主义的最高峰，世称“诗仙”与“诗圣”，合称“李杜”，被文学史家赞誉为中国诗歌史上雄视今古的“双子星座”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1575",
+    "sourceId": "1575",
+    "type": "single",
+    "stem": "当代著名短篇小说《灵与肉》的作者是谁？",
+    "options": [
+      "路遥",
+      "陈忠实",
+      "贾平凹",
+      "张贤亮"
+    ],
+    "answer": 3,
+    "explanation": "《灵与肉》是当代作家张贤亮于1980年发表的代表作，讲述知识分子许灵均在西北牧场的命运沉浮与家国情怀，获全国优秀短篇小说奖，后由谢晋改编为经典电影《牧马人》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1729",
+    "sourceId": "1729",
+    "type": "single",
+    "stem": "我国传统古曲《十面埋伏》属于哪一种民族器乐独奏曲？",
+    "options": [
+      "琵琶曲",
+      "古筝曲",
+      "二胡曲",
+      "古琴曲"
+    ],
+    "answer": 0,
+    "explanation": "《十面埋伏》是我国传统琵琶大套武曲的代表作，以公元前202年楚汉相争的垓下之战为题材，运用扫、拂、轮指等琵琶技法生动再现了列营、埋伏、厮杀、追击等宏大战争场面。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1842",
+    "sourceId": "1842",
+    "type": "single",
+    "stem": "1962年出版的科普名著《寂静的春天》首次引发了现代环境保护运动，该书作者是哪国人？",
+    "options": [
+      "英国人",
+      "美国人",
+      "法国人",
+      "德国人"
+    ],
+    "answer": 1,
+    "explanation": "《寂静的春天》由美国海洋生物学家蕾切尔·卡森于1962年出版，深刻揭示了滥用滴滴涕（DDT）等化学农药对生态环境的危害，推动了现代环境保护运动的兴起。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-185",
+    "sourceId": "185",
+    "type": "single",
+    "stem": "被称为“三苏”的北宋文学家父子三人中，父亲是哪一位？",
+    "options": [
+      "苏轼",
+      "苏辙",
+      "苏洵",
+      "苏舜钦"
+    ],
+    "answer": 2,
+    "explanation": "北宋文学史上“三苏”指眉山苏洵及其二子苏轼、苏辙，父子三人皆位列“唐宋八大家”。其中苏洵为父，号老泉，擅长散文政论，代表作有《六国论》等。",
+    "lawVerified": false,
+    "revision": null
+  }
+]

@@ -1,0 +1,363 @@
+{
+  "batch": 13,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-1476",
+      "bookId": "life_pedia",
+      "sourceId": "1476",
+      "sourceRef": "原题本第 1476 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个城市横跨欧、亚两洲？",
+      "rawAnswer": "伊斯坦布尔"
+    },
+    {
+      "id": "life_pedia-1478",
+      "bookId": "life_pedia",
+      "sourceId": "1478",
+      "sourceRef": "原题本第 1478 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种食品不适于小儿冬季补益？",
+      "rawAnswer": "何首乌"
+    },
+    {
+      "id": "life_pedia-1523",
+      "bookId": "life_pedia",
+      "sourceId": "1523",
+      "sourceRef": "原题本第 1523 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“三北”防护林体系不包括的省区有",
+      "rawAnswer": "河南"
+    },
+    {
+      "id": "life_pedia-1542",
+      "bookId": "life_pedia",
+      "sourceId": "1542",
+      "sourceRef": "原题本第 1542 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种动物是软体动物？",
+      "rawAnswer": "蜗牛"
+    },
+    {
+      "id": "life_pedia-1559",
+      "bookId": "life_pedia",
+      "sourceId": "1559",
+      "sourceRef": "原题本第 1559 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人种的分布中，纯属人口迁移造成的是",
+      "rawAnswer": "美洲黑色人种"
+    },
+    {
+      "id": "life_pedia-156",
+      "bookId": "life_pedia",
+      "sourceId": "156",
+      "sourceRef": "原题本第 156 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "预防颈椎病，下列哪种方法是错误的？",
+      "rawAnswer": "睡软床"
+    },
+    {
+      "id": "life_pedia-1591",
+      "bookId": "life_pedia",
+      "sourceId": "1591",
+      "sourceRef": "原题本第 1591 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种真正是“鱼”?",
+      "rawAnswer": "乌鱼"
+    },
+    {
+      "id": "life_pedia-1615",
+      "bookId": "life_pedia",
+      "sourceId": "1615",
+      "sourceRef": "原题本第 1615 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "纺织用的纱线粗细是用“支”来表示的，请问下面两种纱哪个细？",
+      "rawAnswer": "32支"
+    },
+    {
+      "id": "life_pedia-1625",
+      "bookId": "life_pedia",
+      "sourceId": "1625",
+      "sourceRef": "原题本第 1625 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "兴凯湖是哪两个国家共有？",
+      "rawAnswer": "中俄"
+    },
+    {
+      "id": "life_pedia-1647",
+      "bookId": "life_pedia",
+      "sourceId": "1647",
+      "sourceRef": "原题本第 1647 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "广西简称为“桂”与下列哪一项有关？",
+      "rawAnswer": "特产"
+    },
+    {
+      "id": "life_pedia-1696",
+      "bookId": "life_pedia",
+      "sourceId": "1696",
+      "sourceRef": "原题本第 1696 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "周长相等的等边三角形、正方形、圆形，哪一个的面积最大？",
+      "rawAnswer": "圆形"
+    },
+    {
+      "id": "life_pedia-1701",
+      "bookId": "life_pedia",
+      "sourceId": "1701",
+      "sourceRef": "原题本第 1701 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "油桶着火时我们不能以下列哪种东西扑救？",
+      "rawAnswer": "用水"
+    },
+    {
+      "id": "life_pedia-171",
+      "bookId": "life_pedia",
+      "sourceId": "171",
+      "sourceRef": "原题本第 171 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面的通讯社哪个属于美国？",
+      "rawAnswer": "美联社"
+    },
+    {
+      "id": "life_pedia-1736",
+      "bookId": "life_pedia",
+      "sourceId": "1736",
+      "sourceRef": "原题本第 1736 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一个故事属于“弄假成真”?",
+      "rawAnswer": "孙权嫁妹"
+    },
+    {
+      "id": "life_pedia-1746",
+      "bookId": "life_pedia",
+      "sourceId": "1746",
+      "sourceRef": "原题本第 1746 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "原始人类在造独木舟时除了用石器砍，还用了哪些办法？",
+      "rawAnswer": "火烧"
+    },
+    {
+      "id": "life_pedia-1749",
+      "bookId": "life_pedia",
+      "sourceId": "1749",
+      "sourceRef": "原题本第 1749 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些景点被称为“桂林四绝”?",
+      "rawAnswer": [
+        "簪山",
+        "带水",
+        "幽洞",
+        "奇石"
+      ]
+    },
+    {
+      "id": "life_pedia-1761",
+      "bookId": "life_pedia",
+      "sourceId": "1761",
+      "sourceRef": "原题本第 1761 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列器官具备造血功能的是",
+      "rawAnswer": "红骨髓"
+    },
+    {
+      "id": "life_pedia-1770",
+      "bookId": "life_pedia",
+      "sourceId": "1770",
+      "sourceRef": "原题本第 1770 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面两个罗马数字中，比较大的是",
+      "rawAnswer": "Ⅵ"
+    },
+    {
+      "id": "life_pedia-1782",
+      "bookId": "life_pedia",
+      "sourceId": "1782",
+      "sourceRef": "原题本第 1782 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列各大洲中，土地资源开发潜力最大的是",
+      "rawAnswer": "南美洲"
+    },
+    {
+      "id": "life_pedia-1815",
+      "bookId": "life_pedia",
+      "sourceId": "1815",
+      "sourceRef": "原题本第 1815 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面四种珍珠哪一种最珍贵？",
+      "rawAnswer": "天然海水珠"
+    },
+    {
+      "id": "life_pedia-1837",
+      "bookId": "life_pedia",
+      "sourceId": "1837",
+      "sourceRef": "原题本第 1837 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种物质是矿物？",
+      "rawAnswer": "玛瑙"
+    },
+    {
+      "id": "life_pedia-1850",
+      "bookId": "life_pedia",
+      "sourceId": "1850",
+      "sourceRef": "原题本第 1850 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列是智商测算公式IQ=MA/CA×100，其中MA代表",
+      "rawAnswer": "儿童的智力年龄"
+    },
+    {
+      "id": "life_pedia-190",
+      "bookId": "life_pedia",
+      "sourceId": "190",
+      "sourceRef": "原题本第 190 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国最著名的热水湖是哪一个？",
+      "rawAnswer": "西藏羊八井"
+    },
+    {
+      "id": "life_pedia-2038",
+      "bookId": "life_pedia",
+      "sourceId": "2038",
+      "sourceRef": "原题本第 2038 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "弹性最好又挺括的织品是哪一种？",
+      "rawAnswer": "涤纶织品"
+    },
+    {
+      "id": "life_pedia-2045",
+      "bookId": "life_pedia",
+      "sourceId": "2045",
+      "sourceRef": "原题本第 2045 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "用下列锅炒菜，对人体健康更有益的是",
+      "rawAnswer": "铁锅"
+    }
+  ]
+}

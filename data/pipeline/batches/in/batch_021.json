@@ -1,0 +1,22 @@
+{
+  "batch": 21,
+  "count": 1,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-11",
+      "bookId": "life_pedia",
+      "sourceId": "11",
+      "sourceRef": "原题本第 11 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "era_obsolete"
+      ],
+      "stem": "下面哪一种熨烫衣服的方法是不正确的？",
+      "rawAnswer": "尽可能长时间地熨"
+    }
+  ]
+}

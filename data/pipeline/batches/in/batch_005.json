@@ -1,0 +1,418 @@
+{
+  "batch": 5,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "history_culture-797",
+      "bookId": "history_culture",
+      "sourceId": "797",
+      "sourceRef": "原题本第 797 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "千岛湖的蜜山是以下哪个俗语故事的发生地？",
+      "rawAnswer": "三个和尚没水吃"
+    },
+    {
+      "id": "history_culture-929",
+      "bookId": "history_culture",
+      "sourceId": "929",
+      "sourceRef": "原题本第 929 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "成语“布鼓雷门”与下列哪个成语意思最相近",
+      "rawAnswer": "蚍蜉撼树"
+    },
+    {
+      "id": "history_culture-911",
+      "bookId": "history_culture",
+      "sourceId": "911",
+      "sourceRef": "原题本第 911 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "姓氏中，哪些曾是古代的官名？",
+      "rawAnswer": [
+        "司马",
+        "上官",
+        "夏侯",
+        "司徒",
+        "司空"
+      ]
+    },
+    {
+      "id": "history_culture-2068",
+      "bookId": "history_culture",
+      "sourceId": "2068",
+      "sourceRef": "原题本第 2068 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪四项是陕北民歌",
+      "rawAnswer": [
+        "信天游",
+        "秧歌调",
+        "酒曲",
+        "民歌小调"
+      ]
+    },
+    {
+      "id": "history_culture-3282",
+      "bookId": "history_culture",
+      "sourceId": "3282",
+      "sourceRef": "原题本第 3282 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面那些不是红楼梦中的人物",
+      "rawAnswer": [
+        "西门庆",
+        "刘三姐"
+      ]
+    },
+    {
+      "id": "history_culture-2843",
+      "bookId": "history_culture",
+      "sourceId": "2843",
+      "sourceRef": "原题本第 2843 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面所列生物发展进程的顺序那一个是正确的？",
+      "rawAnswer": "太古代、元古代、古生代、中生代、新生代"
+    },
+    {
+      "id": "history_culture-3143",
+      "bookId": "history_culture",
+      "sourceId": "3143",
+      "sourceRef": "原题本第 3143 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "现代奥运会分几类？",
+      "rawAnswer": [
+        "夏季奥运会",
+        "冬季奥运会",
+        "伤残奥运会",
+        "大学生奥运会"
+      ]
+    },
+    {
+      "id": "history_culture-3756",
+      "bookId": "history_culture",
+      "sourceId": "3756",
+      "sourceRef": "原题本第 3756 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "世界历史上的四大文明古国是",
+      "rawAnswer": [
+        "古代中国",
+        "古代埃及",
+        "古代巴比伦",
+        "古代印度"
+      ]
+    },
+    {
+      "id": "history_culture-3728b",
+      "bookId": "history_culture",
+      "sourceId": "3728b",
+      "sourceRef": "原题本第 3728b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "现代奥运史上，下列哪些城市举办过奥运会？",
+      "rawAnswer": [
+        "巴塞罗那",
+        "洛杉矶",
+        "汉城",
+        "渥太华"
+      ]
+    },
+    {
+      "id": "history_culture-3730b",
+      "bookId": "history_culture",
+      "sourceId": "3730b",
+      "sourceRef": "原题本第 3730b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列乐器中哪些是钢管乐器？",
+      "rawAnswer": [
+        "长号",
+        "军号",
+        "小号",
+        "短号"
+      ]
+    },
+    {
+      "id": "history_culture-3744",
+      "bookId": "history_culture",
+      "sourceId": "3744",
+      "sourceRef": "原题本第 3744 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列乐器中属于管乐器的有",
+      "rawAnswer": [
+        "双簧管",
+        "萨克斯",
+        "小号",
+        "短笛"
+      ]
+    },
+    {
+      "id": "history_culture-3752",
+      "bookId": "history_culture",
+      "sourceId": "3752",
+      "sourceRef": "原题本第 3752 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "“两个黄鹂鸣翠柳，一行白鹭上青天”这一诗句中包含了以下哪几种颜色",
+      "rawAnswer": [
+        "黄",
+        "绿",
+        "白",
+        "青"
+      ]
+    },
+    {
+      "id": "history_culture-3782",
+      "bookId": "history_culture",
+      "sourceId": "3782",
+      "sourceRef": "原题本第 3782 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪四种属于我国古代计时单位？",
+      "rawAnswer": [
+        "时",
+        "刻",
+        "更",
+        "鼓"
+      ]
+    },
+    {
+      "id": "history_culture-389",
+      "bookId": "history_culture",
+      "sourceId": "389",
+      "sourceRef": "原题本第 389 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "disputed_note"
+      ],
+      "stem": "下列成语中，有错别字的是",
+      "rawAnswer": "破斧沉舟,正确的成语应为“破釜沉舟”"
+    },
+    {
+      "id": "history_culture-2743",
+      "bookId": "history_culture",
+      "sourceId": "2743",
+      "sourceRef": "原题本第 2743 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "谢军是",
+      "rawAnswer": "国际象棋大师"
+    },
+    {
+      "id": "history_culture-3129",
+      "bookId": "history_culture",
+      "sourceId": "3129",
+      "sourceRef": "原题本第 3129 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "二胡属于",
+      "rawAnswer": "胡琴"
+    },
+    {
+      "id": "history_culture-1385",
+      "bookId": "history_culture",
+      "sourceId": "1385",
+      "sourceRef": "原题本第 1385 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人员谁是篮球运动由老式技术风格自现代技术风格过渡时期的球星？",
+      "rawAnswer": "多尔夫·谢伊斯"
+    },
+    {
+      "id": "history_culture-1682",
+      "bookId": "history_culture",
+      "sourceId": "1682",
+      "sourceRef": "原题本第 1682 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "请选出有关教育题材的电影。",
+      "rawAnswer": [
+        "《玻璃樽》",
+        "《上一当》",
+        "《一个都不能少》",
+        "《海鹰》",
+        "《苗苗》",
+        "《凤凰琴》"
+      ]
+    },
+    {
+      "id": "history_culture-22",
+      "bookId": "history_culture",
+      "sourceId": "22",
+      "sourceRef": "原题本第 22 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "《义勇军进行曲》聂耳同谁所作的抗日歌曲？",
+      "rawAnswer": "田漢、聂耳"
+    },
+    {
+      "id": "history_culture-2341",
+      "bookId": "history_culture",
+      "sourceId": "2341",
+      "sourceRef": "原题本第 2341 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一个是电视剧《笑傲江湖》中梅庄守门人丁坚的绰号？",
+      "rawAnswer": "一字电剑"
+    },
+    {
+      "id": "history_culture-320",
+      "bookId": "history_culture",
+      "sourceId": "320",
+      "sourceRef": "原题本第 320 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列电影中，哪一部是由达利和布努艾尔共同导演的",
+      "rawAnswer": "安达鲁的狗"
+    },
+    {
+      "id": "history_culture-3834",
+      "bookId": "history_culture",
+      "sourceId": "3834",
+      "sourceRef": "原题本第 3834 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列影片中，不是由电影大师希区柯克执导的是",
+      "rawAnswer": "《卡萨布兰卡》"
+    },
+    {
+      "id": "history_culture-557",
+      "bookId": "history_culture",
+      "sourceId": "557",
+      "sourceRef": "原题本第 557 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下电影歌曲中由外国人作曲的是",
+      "rawAnswer": "《城南旧事》插曲《送别》"
+    },
+    {
+      "id": "history_culture-816",
+      "bookId": "history_culture",
+      "sourceId": "816",
+      "sourceRef": "原题本第 816 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列地点与电影奖搭配不正确的是",
+      "rawAnswer": "柏林-圣马克金狮"
+    },
+    {
+      "id": "geo_env-85",
+      "bookId": "geo_env",
+      "sourceId": "85",
+      "sourceRef": "原题本第 85 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列天体中，距离地球最近的恒星是",
+      "rawAnswer": "太阳"
+    }
+  ]
+}

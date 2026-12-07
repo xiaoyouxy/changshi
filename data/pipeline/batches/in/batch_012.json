@@ -1,0 +1,351 @@
+{
+  "batch": 12,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "sci_tech-1404",
+      "bookId": "sci_tech",
+      "sourceId": "1404",
+      "sourceRef": "原题本第 1404 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "SQL是",
+      "rawAnswer": "结构化查询语言"
+    },
+    {
+      "id": "sci_tech-242",
+      "bookId": "sci_tech",
+      "sourceId": "242",
+      "sourceRef": "原题本第 242 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "鱿鱼又叫",
+      "rawAnswer": "枪乌贼"
+    },
+    {
+      "id": "sci_tech-3236",
+      "bookId": "sci_tech",
+      "sourceId": "3236",
+      "sourceRef": "原题本第 3236 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "蜘蛛属于",
+      "rawAnswer": "节肢动物"
+    },
+    {
+      "id": "sci_tech-485",
+      "bookId": "sci_tech",
+      "sourceId": "485",
+      "sourceRef": "原题本第 485 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "海龟是",
+      "rawAnswer": "爬行动物"
+    },
+    {
+      "id": "sci_tech-726",
+      "bookId": "sci_tech",
+      "sourceId": "726",
+      "sourceRef": "原题本第 726 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "青蛙属于",
+      "rawAnswer": "变温动物"
+    },
+    {
+      "id": "sci_tech-814",
+      "bookId": "sci_tech",
+      "sourceId": "814",
+      "sourceRef": "原题本第 814 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "乌龟的壳",
+      "rawAnswer": "是乌龟的骨骼"
+    },
+    {
+      "id": "life_pedia-1027",
+      "bookId": "life_pedia",
+      "sourceId": "1027",
+      "sourceRef": "原题本第 1027 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一个不属于交通警告标志？",
+      "rawAnswer": "车速限制"
+    },
+    {
+      "id": "life_pedia-1100",
+      "bookId": "life_pedia",
+      "sourceId": "1100",
+      "sourceRef": "原题本第 1100 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国对共有财产所有权分为两类，请将下列选项中错误的一项选出",
+      "rawAnswer": "按人共有"
+    },
+    {
+      "id": "life_pedia-113",
+      "bookId": "life_pedia",
+      "sourceId": "113",
+      "sourceRef": "原题本第 113 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "最耐日晒的织品是哪一种？",
+      "rawAnswer": "腈纶"
+    },
+    {
+      "id": "life_pedia-1162",
+      "bookId": "life_pedia",
+      "sourceId": "1162",
+      "sourceRef": "原题本第 1162 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "哪一种米最有黏性？请选择以下三种之一",
+      "rawAnswer": "糯米"
+    },
+    {
+      "id": "life_pedia-1235",
+      "bookId": "life_pedia",
+      "sourceId": "1235",
+      "sourceRef": "原题本第 1235 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "世界上最高的立式佛像——巴米杨佛在哪个国家？",
+      "rawAnswer": "阿富汗"
+    },
+    {
+      "id": "life_pedia-1249",
+      "bookId": "life_pedia",
+      "sourceId": "1249",
+      "sourceRef": "原题本第 1249 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "云和雾",
+      "rawAnswer": "不是水蒸气"
+    },
+    {
+      "id": "life_pedia-1261",
+      "bookId": "life_pedia",
+      "sourceId": "1261",
+      "sourceRef": "原题本第 1261 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "对于造成可以治疗康复的身体损害的，主要赔偿款项中不包括下列哪些项",
+      "rawAnswer": [
+        "医疗费",
+        "误工费",
+        "交通费"
+      ]
+    },
+    {
+      "id": "life_pedia-13",
+      "bookId": "life_pedia",
+      "sourceId": "13",
+      "sourceRef": "原题本第 13 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "1978年10月国家标准局制定颁布的5吨以上集装箱标准有",
+      "rawAnswer": [
+        "30吨",
+        "20吨",
+        "10吨",
+        "5吨"
+      ]
+    },
+    {
+      "id": "life_pedia-1313",
+      "bookId": "life_pedia",
+      "sourceId": "1313",
+      "sourceRef": "原题本第 1313 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "飞鱼跃出水面后可在空中飞行，下面哪一种是飞鱼的飞行动作？",
+      "rawAnswer": "两翅不动，滑翔"
+    },
+    {
+      "id": "life_pedia-1325",
+      "bookId": "life_pedia",
+      "sourceId": "1325",
+      "sourceRef": "原题本第 1325 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种作物原产于我国？",
+      "rawAnswer": "荔枝"
+    },
+    {
+      "id": "life_pedia-133",
+      "bookId": "life_pedia",
+      "sourceId": "133",
+      "sourceRef": "原题本第 133 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一位曾被称为“药王”?",
+      "rawAnswer": "孙思邈"
+    },
+    {
+      "id": "life_pedia-135",
+      "bookId": "life_pedia",
+      "sourceId": "135",
+      "sourceRef": "原题本第 135 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一作法不利于新生儿更多地看到玩具？",
+      "rawAnswer": "把玩具悬挂在孩子头的正上方"
+    },
+    {
+      "id": "life_pedia-1360",
+      "bookId": "life_pedia",
+      "sourceId": "1360",
+      "sourceRef": "原题本第 1360 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "清代画派才子“扬州八怪”不抱括以下哪人？",
+      "rawAnswer": "李兴"
+    },
+    {
+      "id": "life_pedia-1364",
+      "bookId": "life_pedia",
+      "sourceId": "1364",
+      "sourceRef": "原题本第 1364 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "李小龙最早是学哪一种武术？",
+      "rawAnswer": "咏春拳"
+    },
+    {
+      "id": "life_pedia-1369",
+      "bookId": "life_pedia",
+      "sourceId": "1369",
+      "sourceRef": "原题本第 1369 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "世界上最早采用“十进位值制记数法”的是哪一个国？",
+      "rawAnswer": "中国"
+    },
+    {
+      "id": "life_pedia-1410",
+      "bookId": "life_pedia",
+      "sourceId": "1410",
+      "sourceRef": "原题本第 1410 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个不是输出设备？",
+      "rawAnswer": "扫描仪"
+    },
+    {
+      "id": "life_pedia-1411",
+      "bookId": "life_pedia",
+      "sourceId": "1411",
+      "sourceRef": "原题本第 1411 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面说法错误的是",
+      "rawAnswer": "TCP协议使用IP,提供了不可靠的应用数据传输"
+    },
+    {
+      "id": "life_pedia-1432",
+      "bookId": "life_pedia",
+      "sourceId": "1432",
+      "sourceRef": "原题本第 1432 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个不是光驱的内部结构？",
+      "rawAnswer": "滚轮"
+    },
+    {
+      "id": "life_pedia-1460",
+      "bookId": "life_pedia",
+      "sourceId": "1460",
+      "sourceRef": "原题本第 1460 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种鱼翅是能直接运用的半成品？",
+      "rawAnswer": "堆翅"
+    }
+  ]
+}

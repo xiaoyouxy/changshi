@@ -1,0 +1,355 @@
+{
+  "batch": 4,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "history_culture-666",
+      "bookId": "history_culture",
+      "sourceId": "666",
+      "sourceRef": "原题本第 666 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "古代五音——宫、商、角、徵、羽，相当于现行简谱上的",
+      "rawAnswer": "1、2、3、5、6"
+    },
+    {
+      "id": "history_culture-2013",
+      "bookId": "history_culture",
+      "sourceId": "2013",
+      "sourceRef": "原题本第 2013 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一个人物不是莎士比亚剧作当中的人物",
+      "rawAnswer": "梅非斯特"
+    },
+    {
+      "id": "history_culture-3641",
+      "bookId": "history_culture",
+      "sourceId": "3641",
+      "sourceRef": "原题本第 3641 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪位不是印象派画家",
+      "rawAnswer": "毕加索"
+    },
+    {
+      "id": "history_culture-646",
+      "bookId": "history_culture",
+      "sourceId": "646",
+      "sourceRef": "原题本第 646 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "从人物所处的时代角度，选出不同的一项是",
+      "rawAnswer": "韩愈"
+    },
+    {
+      "id": "history_culture-1024",
+      "bookId": "history_culture",
+      "sourceId": "1024",
+      "sourceRef": "原题本第 1024 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个作家不是法国人？",
+      "rawAnswer": "海涅"
+    },
+    {
+      "id": "history_culture-1083",
+      "bookId": "history_culture",
+      "sourceId": "1083",
+      "sourceRef": "原题本第 1083 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面建筑的风格不属于伊斯兰艺术的是",
+      "rawAnswer": "圣索菲亚大教堂"
+    },
+    {
+      "id": "history_culture-1250",
+      "bookId": "history_culture",
+      "sourceId": "1250",
+      "sourceRef": "原题本第 1250 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列典故，不是发生在“赤壁之战”前后的是",
+      "rawAnswer": "群英会"
+    },
+    {
+      "id": "history_culture-126",
+      "bookId": "history_culture",
+      "sourceId": "126",
+      "sourceRef": "原题本第 126 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国虽然不是双姓大国，但还是有不少双姓，请问以下哪个不是双姓？",
+      "rawAnswer": "三台"
+    },
+    {
+      "id": "history_culture-1371",
+      "bookId": "history_culture",
+      "sourceId": "1371",
+      "sourceRef": "原题本第 1371 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪家不属于“十家”?",
+      "rawAnswer": "文学家"
+    },
+    {
+      "id": "history_culture-1545",
+      "bookId": "history_culture",
+      "sourceId": "1545",
+      "sourceRef": "原题本第 1545 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人物中，哪一个是罗马神话中的神？",
+      "rawAnswer": "朱庇特"
+    },
+    {
+      "id": "history_culture-1757",
+      "bookId": "history_culture",
+      "sourceId": "1757",
+      "sourceRef": "原题本第 1757 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列姓氏读音错误的是",
+      "rawAnswer": "华(滑)"
+    },
+    {
+      "id": "history_culture-1800",
+      "bookId": "history_culture",
+      "sourceId": "1800",
+      "sourceRef": "原题本第 1800 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "著名的诗人不包括",
+      "rawAnswer": "罗曼·罗兰"
+    },
+    {
+      "id": "history_culture-244",
+      "bookId": "history_culture",
+      "sourceId": "244",
+      "sourceRef": "原题本第 244 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国对清明节有多种的称呼，下列哪一种不是对其的称呼？",
+      "rawAnswer": "寒食节"
+    },
+    {
+      "id": "history_culture-2808",
+      "bookId": "history_culture",
+      "sourceId": "2808",
+      "sourceRef": "原题本第 2808 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪座山是中国佛教四大名山之一？",
+      "rawAnswer": "峨嵋山"
+    },
+    {
+      "id": "history_culture-3331",
+      "bookId": "history_culture",
+      "sourceId": "3331",
+      "sourceRef": "原题本第 3331 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪位是古代希腊有名的医学家",
+      "rawAnswer": "希波克拉底"
+    },
+    {
+      "id": "history_culture-3510",
+      "bookId": "history_culture",
+      "sourceId": "3510",
+      "sourceRef": "原题本第 3510 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "成语“趋之若鹜”中的“鹜”是哪一种动物？",
+      "rawAnswer": "野鸭"
+    },
+    {
+      "id": "history_culture-3524",
+      "bookId": "history_culture",
+      "sourceId": "3524",
+      "sourceRef": "原题本第 3524 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪个成语是关于匡衡的？",
+      "rawAnswer": "凿壁偷光"
+    },
+    {
+      "id": "history_culture-3546",
+      "bookId": "history_culture",
+      "sourceId": "3546",
+      "sourceRef": "原题本第 3546 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在以下少数民族中不与汉族在同一天过春节的是",
+      "rawAnswer": "藏族"
+    },
+    {
+      "id": "history_culture-3551",
+      "bookId": "history_culture",
+      "sourceId": "3551",
+      "sourceRef": "原题本第 3551 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“终南捷径”的典故中主人公通过下面哪种方法做了官？",
+      "rawAnswer": "隐居"
+    },
+    {
+      "id": "history_culture-3777",
+      "bookId": "history_culture",
+      "sourceId": "3777",
+      "sourceRef": "原题本第 3777 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“十面埋伏”的典故发生在下面哪个历史时期？",
+      "rawAnswer": "楚汉相争"
+    },
+    {
+      "id": "history_culture-4109",
+      "bookId": "history_culture",
+      "sourceId": "4109",
+      "sourceRef": "原题本第 4109 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "泼水节是我国下列哪个少数民族的节日？",
+      "rawAnswer": "傣族"
+    },
+    {
+      "id": "history_culture-4125",
+      "bookId": "history_culture",
+      "sourceId": "4125",
+      "sourceRef": "原题本第 4125 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“现代五项运动”中包不包括拳击？",
+      "rawAnswer": "不包括"
+    },
+    {
+      "id": "history_culture-641",
+      "bookId": "history_culture",
+      "sourceId": "641",
+      "sourceRef": "原题本第 641 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "请把下列诗句填完整：“去年今日此门中，人面桃花相映红。人面不知何处是，桃花依旧_____。”",
+      "rawAnswer": "笑春风"
+    },
+    {
+      "id": "history_culture-683",
+      "bookId": "history_culture",
+      "sourceId": "683",
+      "sourceRef": "原题本第 683 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种人，不属于古代日耳曼民族？",
+      "rawAnswer": "希洛人"
+    },
+    {
+      "id": "history_culture-783",
+      "bookId": "history_culture",
+      "sourceId": "783",
+      "sourceRef": "原题本第 783 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在我国“写字”的职业中，哪一个有自己的行业节日？",
+      "rawAnswer": "记者"
+    }
+  ]
+}

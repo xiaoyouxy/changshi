@@ -1,0 +1,357 @@
+{
+  "batch": 3,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "history_culture-3190",
+      "bookId": "history_culture",
+      "sourceId": "3190",
+      "sourceRef": "原题本第 3190 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "东汉的医聖是谁？",
+      "rawAnswer": "張機"
+    },
+    {
+      "id": "history_culture-1034",
+      "bookId": "history_culture",
+      "sourceId": "1034",
+      "sourceRef": "原题本第 1034 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“无冕之王”的由来与下列哪一个有关？",
+      "rawAnswer": "英国《泰晤士报》"
+    },
+    {
+      "id": "history_culture-1138",
+      "bookId": "history_culture",
+      "sourceId": "1138",
+      "sourceRef": "原题本第 1138 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国的四大发明不包括",
+      "rawAnswer": "地动仪"
+    },
+    {
+      "id": "history_culture-1247",
+      "bookId": "history_culture",
+      "sourceId": "1247",
+      "sourceRef": "原题本第 1247 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“长调”是属于哪一个少数民族的民歌？",
+      "rawAnswer": "蒙古族"
+    },
+    {
+      "id": "history_culture-1256",
+      "bookId": "history_culture",
+      "sourceId": "1256",
+      "sourceRef": "原题本第 1256 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一位是中西交往史上较早的人物？",
+      "rawAnswer": "玄奘"
+    },
+    {
+      "id": "history_culture-1521",
+      "bookId": "history_culture",
+      "sourceId": "1521",
+      "sourceRef": "原题本第 1521 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列各朝代疆域西至最远的是",
+      "rawAnswer": "唐朝"
+    },
+    {
+      "id": "history_culture-1666",
+      "bookId": "history_culture",
+      "sourceId": "1666",
+      "sourceRef": "原题本第 1666 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人物中没有写过《长恨歌》的是",
+      "rawAnswer": "池莉"
+    },
+    {
+      "id": "history_culture-1865",
+      "bookId": "history_culture",
+      "sourceId": "1865",
+      "sourceRef": "原题本第 1865 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列名著中，以动物为主人公的是",
+      "rawAnswer": "《我是猫》"
+    },
+    {
+      "id": "history_culture-1881",
+      "bookId": "history_culture",
+      "sourceId": "1881",
+      "sourceRef": "原题本第 1881 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列史学著作中论及当时统治者的是",
+      "rawAnswer": "《史记》"
+    },
+    {
+      "id": "history_culture-2212",
+      "bookId": "history_culture",
+      "sourceId": "2212",
+      "sourceRef": "原题本第 2212 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一个阶级，不属于法国大革命前的第三等级？",
+      "rawAnswer": "下级教士"
+    },
+    {
+      "id": "history_culture-2285",
+      "bookId": "history_culture",
+      "sourceId": "2285",
+      "sourceRef": "原题本第 2285 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一首作品不属于著名作曲家刘天华所作？",
+      "rawAnswer": "二泉映月"
+    },
+    {
+      "id": "history_culture-271",
+      "bookId": "history_culture",
+      "sourceId": "271",
+      "sourceRef": "原题本第 271 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "根据公交部《关于修改道路交通事故等级划分标准的通知》规定，重伤三人以上十人以下的事故为？",
+      "rawAnswer": "重大事故"
+    },
+    {
+      "id": "history_culture-2934",
+      "bookId": "history_culture",
+      "sourceId": "2934",
+      "sourceRef": "原题本第 2934 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "不属于古埃及艺术的是",
+      "rawAnswer": "濒死的雄狮"
+    },
+    {
+      "id": "history_culture-2937",
+      "bookId": "history_culture",
+      "sourceId": "2937",
+      "sourceRef": "原题本第 2937 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下不是文艺复兴时期画家的是",
+      "rawAnswer": "列宾"
+    },
+    {
+      "id": "history_culture-3074",
+      "bookId": "history_culture",
+      "sourceId": "3074",
+      "sourceRef": "原题本第 3074 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“花儿”是属于哪一个少数民族的民歌？",
+      "rawAnswer": "回族"
+    },
+    {
+      "id": "history_culture-3178",
+      "bookId": "history_culture",
+      "sourceId": "3178",
+      "sourceRef": "原题本第 3178 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "十岁以下的小娃娃就当了皇帝的，在中国历史上共有几个？",
+      "rawAnswer": "29位"
+    },
+    {
+      "id": "history_culture-3228",
+      "bookId": "history_culture",
+      "sourceId": "3228",
+      "sourceRef": "原题本第 3228 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪部著作不属于明代三大奇书之一",
+      "rawAnswer": "红楼梦"
+    },
+    {
+      "id": "history_culture-3229",
+      "bookId": "history_culture",
+      "sourceId": "3229",
+      "sourceRef": "原题本第 3229 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列那部作品不是古典十大悲剧之一？",
+      "rawAnswer": "《墙头马上》"
+    },
+    {
+      "id": "history_culture-3288",
+      "bookId": "history_culture",
+      "sourceId": "3288",
+      "sourceRef": "原题本第 3288 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一句是林黛玉《葬花辞》的最后一句",
+      "rawAnswer": "花落人亡两不知"
+    },
+    {
+      "id": "history_culture-3841",
+      "bookId": "history_culture",
+      "sourceId": "3841",
+      "sourceRef": "原题本第 3841 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列动画片中，属于我国独创的水墨动画片的是",
+      "rawAnswer": "《牧笛》"
+    },
+    {
+      "id": "history_culture-3844",
+      "bookId": "history_culture",
+      "sourceId": "3844",
+      "sourceRef": "原题本第 3844 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一项不是商鞅变法的内容？",
+      "rawAnswer": "减轻刑罚"
+    },
+    {
+      "id": "history_culture-386",
+      "bookId": "history_culture",
+      "sourceId": "386",
+      "sourceRef": "原题本第 386 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪件事是《水浒》中梁山好汉武松所为？",
+      "rawAnswer": "醉打蒋门神"
+    },
+    {
+      "id": "history_culture-4449",
+      "bookId": "history_culture",
+      "sourceId": "4449",
+      "sourceRef": "原题本第 4449 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“天子门生”是宋代以后人们对以下哪种人的称呼？",
+      "rawAnswer": "进士"
+    },
+    {
+      "id": "history_culture-4551",
+      "bookId": "history_culture",
+      "sourceId": "4551",
+      "sourceRef": "原题本第 4551 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“宰相”的“宰”最早指以下哪一项？",
+      "rawAnswer": "官吏统称"
+    },
+    {
+      "id": "history_culture-569",
+      "bookId": "history_culture",
+      "sourceId": "569",
+      "sourceRef": "原题本第 569 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列官名中哪些不是唐朝的官名？",
+      "rawAnswer": "殿中"
+    }
+  ]
+}

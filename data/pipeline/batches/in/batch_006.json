@@ -1,0 +1,377 @@
+{
+  "batch": 6,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "geo_env-2711",
+      "bookId": "geo_env",
+      "sourceId": "2711",
+      "sourceRef": "原题本第 2711 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列不属于我国西部大开发的省份是",
+      "rawAnswer": "山西"
+    },
+    {
+      "id": "geo_env-1192",
+      "bookId": "geo_env",
+      "sourceId": "1192",
+      "sourceRef": "原题本第 1192 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国面积最大的省份是哪一个？",
+      "rawAnswer": "新疆"
+    },
+    {
+      "id": "geo_env-2989",
+      "bookId": "geo_env",
+      "sourceId": "2989",
+      "sourceRef": "原题本第 2989 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪个不是月球环形山的成因？",
+      "rawAnswer": "地壳隆起"
+    },
+    {
+      "id": "geo_env-946",
+      "bookId": "geo_env",
+      "sourceId": "946",
+      "sourceRef": "原题本第 946 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "张家界风景区位于我国的哪一个省份？",
+      "rawAnswer": "湖南"
+    },
+    {
+      "id": "geo_env-2221",
+      "bookId": "geo_env",
+      "sourceId": "2221",
+      "sourceRef": "原题本第 2221 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个国家是龙卷风频繁发生的地方？",
+      "rawAnswer": "美国"
+    },
+    {
+      "id": "geo_env-2297",
+      "bookId": "geo_env",
+      "sourceId": "2297",
+      "sourceRef": "原题本第 2297 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国有时气温骤降与下列哪种自然现象有关？",
+      "rawAnswer": "拉尼娜现象"
+    },
+    {
+      "id": "geo_env-3750",
+      "bookId": "geo_env",
+      "sourceId": "3750",
+      "sourceRef": "原题本第 3750 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "关于我国“梅雨季节”的说法正确的有",
+      "rawAnswer": [
+        "发生在初夏",
+        "发生在江淮流域",
+        "其气候特征是整天阴雨连绵",
+        "正值梅子黄熟季节",
+        "器物极易发霉"
+      ]
+    },
+    {
+      "id": "geo_env-3980",
+      "bookId": "geo_env",
+      "sourceId": "3980",
+      "sourceRef": "原题本第 3980 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列地区哪个是我国重要的肉、乳和皮毛的生产基地？",
+      "rawAnswer": "大兴安岭两侧"
+    },
+    {
+      "id": "geo_env-510",
+      "bookId": "geo_env",
+      "sourceId": "510",
+      "sourceRef": "原题本第 510 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "地理位置不会发生地震的有？",
+      "rawAnswer": [
+        "北极",
+        "南极"
+      ]
+    },
+    {
+      "id": "geo_env-670",
+      "bookId": "geo_env",
+      "sourceId": "670",
+      "sourceRef": "原题本第 670 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列名称不属于二十四节气的是",
+      "rawAnswer": "大伏"
+    },
+    {
+      "id": "geo_env-902",
+      "bookId": "geo_env",
+      "sourceId": "902",
+      "sourceRef": "原题本第 902 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "树的年轮的形成和下列哪项条件有直接关系？",
+      "rawAnswer": "雨水"
+    },
+    {
+      "id": "geo_env-2794",
+      "bookId": "geo_env",
+      "sourceId": "2794",
+      "sourceRef": "原题本第 2794 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下各项哪些是人造天体？",
+      "rawAnswer": [
+        "人造地球卫星",
+        "空间实验室"
+      ]
+    },
+    {
+      "id": "geo_env-3253-2",
+      "bookId": "geo_env",
+      "sourceId": "3253-2",
+      "sourceRef": "原题本第 3253-2 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "3254关于行星，下列说法不正确的是",
+      "rawAnswer": [
+        "沿着一定轨道运行的天体叫做行星",
+        "月球是一颗行星"
+      ]
+    },
+    {
+      "id": "geo_env-1228",
+      "bookId": "geo_env",
+      "sourceId": "1228",
+      "sourceRef": "原题本第 1228 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国煤炭资源主要集中在哪些省市？",
+      "rawAnswer": "陕西、山西、内蒙"
+    },
+    {
+      "id": "geo_env-1254",
+      "bookId": "geo_env",
+      "sourceId": "1254",
+      "sourceRef": "原题本第 1254 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一项不是地球“五带”的正确叙述？",
+      "rawAnswer": "北热带"
+    },
+    {
+      "id": "geo_env-2040",
+      "bookId": "geo_env",
+      "sourceId": "2040",
+      "sourceRef": "原题本第 2040 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面是卫星发射基地的地方是",
+      "rawAnswer": "西昌"
+    },
+    {
+      "id": "geo_env-2215",
+      "bookId": "geo_env",
+      "sourceId": "2215",
+      "sourceRef": "原题本第 2215 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列不属于在海上发射卫星的优点的是",
+      "rawAnswer": "需要的人员少"
+    },
+    {
+      "id": "geo_env-2392",
+      "bookId": "geo_env",
+      "sourceId": "2392",
+      "sourceRef": "原题本第 2392 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪个城市有“北国春城”之称？",
+      "rawAnswer": "长春"
+    },
+    {
+      "id": "geo_env-3066",
+      "bookId": "geo_env",
+      "sourceId": "3066",
+      "sourceRef": "原题本第 3066 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "铁矿资源主要集中在哪些省市",
+      "rawAnswer": "辽宁、山西"
+    },
+    {
+      "id": "geo_env-3102",
+      "bookId": "geo_env",
+      "sourceId": "3102",
+      "sourceRef": "原题本第 3102 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人中名字没有被用来命名月球上的环形山的是",
+      "rawAnswer": "李时珍"
+    },
+    {
+      "id": "geo_env-3257",
+      "bookId": "geo_env",
+      "sourceId": "3257",
+      "sourceRef": "原题本第 3257 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下植物分类最早在地球上出现的是",
+      "rawAnswer": "蕨类植物"
+    },
+    {
+      "id": "geo_env-4017",
+      "bookId": "geo_env",
+      "sourceId": "4017",
+      "sourceRef": "原题本第 4017 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "潮起潮落主要与下列哪项有关？",
+      "rawAnswer": "月亮"
+    },
+    {
+      "id": "geo_env-468",
+      "bookId": "geo_env",
+      "sourceId": "468",
+      "sourceRef": "原题本第 468 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列山脉中，既是地势阶梯分界，又是省区界线的是",
+      "rawAnswer": "巫山"
+    },
+    {
+      "id": "geo_env-881",
+      "bookId": "geo_env",
+      "sourceId": "881",
+      "sourceRef": "原题本第 881 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "对虾主要产于我国哪些海域？",
+      "rawAnswer": "黄海、勃海"
+    },
+    {
+      "id": "geo_env-3749",
+      "bookId": "geo_env",
+      "sourceId": "3749",
+      "sourceRef": "原题本第 3749 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "传说中愚公要移去的是哪两座山？",
+      "rawAnswer": [
+        "太行山",
+        "王屋山"
+      ]
+    }
+  ]
+}

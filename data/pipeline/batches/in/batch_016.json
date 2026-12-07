@@ -1,0 +1,382 @@
+{
+  "batch": 16,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-2979",
+      "bookId": "life_pedia",
+      "sourceId": "2979",
+      "sourceRef": "原题本第 2979 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一种树被称为“活化石”?",
+      "rawAnswer": "银杏"
+    },
+    {
+      "id": "life_pedia-3013",
+      "bookId": "life_pedia",
+      "sourceId": "3013",
+      "sourceRef": "原题本第 3013 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "关于阴阳下面说法正确的是",
+      "rawAnswer": "山南为阳，水北为阳"
+    },
+    {
+      "id": "life_pedia-3039",
+      "bookId": "life_pedia",
+      "sourceId": "3039",
+      "sourceRef": "原题本第 3039 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种岩石不会沉到水底？",
+      "rawAnswer": "浮石"
+    },
+    {
+      "id": "life_pedia-3092",
+      "bookId": "life_pedia",
+      "sourceId": "3092",
+      "sourceRef": "原题本第 3092 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "鞭炮和爆竹哪一个历史比较悠久？",
+      "rawAnswer": "爆竹"
+    },
+    {
+      "id": "life_pedia-3135",
+      "bookId": "life_pedia",
+      "sourceId": "3135",
+      "sourceRef": "原题本第 3135 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "色彩可以影响人的心理状态，下列哪种色彩被称为“消极的色彩”",
+      "rawAnswer": "蓝"
+    },
+    {
+      "id": "life_pedia-3164",
+      "bookId": "life_pedia",
+      "sourceId": "3164",
+      "sourceRef": "原题本第 3164 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "明代宦官控制的机构有哪些？",
+      "rawAnswer": [
+        "锦衣卫",
+        "西厂",
+        "东厂"
+      ]
+    },
+    {
+      "id": "life_pedia-3179",
+      "bookId": "life_pedia",
+      "sourceId": "3179",
+      "sourceRef": "原题本第 3179 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "中国用最久的歷法是",
+      "rawAnswer": "授時歷"
+    },
+    {
+      "id": "life_pedia-3181",
+      "bookId": "life_pedia",
+      "sourceId": "3181",
+      "sourceRef": "原题本第 3181 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "秦孝公用誰變法",
+      "rawAnswer": "商鞅"
+    },
+    {
+      "id": "life_pedia-3205",
+      "bookId": "life_pedia",
+      "sourceId": "3205",
+      "sourceRef": "原题本第 3205 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面古典名剧哪些属于喜剧？",
+      "rawAnswer": [
+        "救风尘",
+        "西厢记",
+        "绿牡丹"
+      ]
+    },
+    {
+      "id": "life_pedia-3212",
+      "bookId": "life_pedia",
+      "sourceId": "3212",
+      "sourceRef": "原题本第 3212 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪部片不是黑木瞳出演的？",
+      "rawAnswer": "死国"
+    },
+    {
+      "id": "life_pedia-3216",
+      "bookId": "life_pedia",
+      "sourceId": "3216",
+      "sourceRef": "原题本第 3216 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在1992年，巴塞罗那奥运会上哪一个国家得的金牌数最多？",
+      "rawAnswer": "俄罗斯"
+    },
+    {
+      "id": "life_pedia-3221",
+      "bookId": "life_pedia",
+      "sourceId": "3221",
+      "sourceRef": "原题本第 3221 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一项是主动运输的例子",
+      "rawAnswer": "纳在肾小管的重吸收"
+    },
+    {
+      "id": "life_pedia-3231",
+      "bookId": "life_pedia",
+      "sourceId": "3231",
+      "sourceRef": "原题本第 3231 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些是植树造林为人类带来的好处",
+      "rawAnswer": [
+        "保持水土",
+        "阻挡风沙",
+        "净化空气",
+        "增加含氧量"
+      ]
+    },
+    {
+      "id": "life_pedia-3276",
+      "bookId": "life_pedia",
+      "sourceId": "3276",
+      "sourceRef": "原题本第 3276 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些作品是宫崎骏的作品？",
+      "rawAnswer": [
+        "千与千寻的神隐",
+        "龙猫",
+        "红发少女安妮",
+        "猫的报恩"
+      ]
+    },
+    {
+      "id": "life_pedia-328",
+      "bookId": "life_pedia",
+      "sourceId": "328",
+      "sourceRef": "原题本第 328 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国国防系统最高学府是下列哪所大学？",
+      "rawAnswer": "国防大学"
+    },
+    {
+      "id": "life_pedia-3283",
+      "bookId": "life_pedia",
+      "sourceId": "3283",
+      "sourceRef": "原题本第 3283 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种语言最适合用来编写网页中嵌入运行的应用程序",
+      "rawAnswer": "JavaScript"
+    },
+    {
+      "id": "life_pedia-3289",
+      "bookId": "life_pedia",
+      "sourceId": "3289",
+      "sourceRef": "原题本第 3289 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "在windows xp的命令提示符中，用什么命令改变控制台的代码页",
+      "rawAnswer": [
+        "chcp",
+        "mode"
+      ]
+    },
+    {
+      "id": "life_pedia-332",
+      "bookId": "life_pedia",
+      "sourceId": "332",
+      "sourceRef": "原题本第 332 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列门窗中，保温、耐火、防水、防腐、隔音效果最好的是",
+      "rawAnswer": "塑钢门窗"
+    },
+    {
+      "id": "life_pedia-334",
+      "bookId": "life_pedia",
+      "sourceId": "334",
+      "sourceRef": "原题本第 334 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "1947年，第一台微波炉问世了，这是炊用炉具的一次革命。下列对微波炉的表述，错误的是",
+      "rawAnswer": "它的微波发生器是一种晶体管"
+    },
+    {
+      "id": "life_pedia-3346",
+      "bookId": "life_pedia",
+      "sourceId": "3346",
+      "sourceRef": "原题本第 3346 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列几种存储器中,存取周期最短的是？",
+      "rawAnswer": "内存储器"
+    },
+    {
+      "id": "life_pedia-3357",
+      "bookId": "life_pedia",
+      "sourceId": "3357",
+      "sourceRef": "原题本第 3357 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "MPEG标准分成3个部分，其中不属于的是？",
+      "rawAnswer": "MPEG混频"
+    },
+    {
+      "id": "life_pedia-3393",
+      "bookId": "life_pedia",
+      "sourceId": "3393",
+      "sourceRef": "原题本第 3393 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“哪个不属于”燕京八景",
+      "rawAnswer": "苏堤春晓"
+    },
+    {
+      "id": "life_pedia-341",
+      "bookId": "life_pedia",
+      "sourceId": "341",
+      "sourceRef": "原题本第 341 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "任意停放车辆属下列哪类违章？",
+      "rawAnswer": "车辆行驶违章"
+    },
+    {
+      "id": "life_pedia-3452",
+      "bookId": "life_pedia",
+      "sourceId": "3452",
+      "sourceRef": "原题本第 3452 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "首届国际大专辩论会是在下列哪个国家或地区举行的？",
+      "rawAnswer": "新加坡"
+    },
+    {
+      "id": "life_pedia-3488",
+      "bookId": "life_pedia",
+      "sourceId": "3488",
+      "sourceRef": "原题本第 3488 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列4个城市，哪一个不是2008年奥运会的申办城市？",
+      "rawAnswer": "曼彻斯特"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "batch": 18,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-3725",
+      "bookId": "life_pedia",
+      "sourceId": "3725",
+      "sourceRef": "原题本第 3725 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下不属于欧洲的国家是",
+      "rawAnswer": [
+        "以色列",
+        "埃及"
+      ]
+    },
+    {
+      "id": "life_pedia-3727b",
+      "bookId": "life_pedia",
+      "sourceId": "3727b",
+      "sourceRef": "原题本第 3727b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些用具使用时不用交流电？",
+      "rawAnswer": [
+        "燃气灶",
+        "发电机"
+      ]
+    },
+    {
+      "id": "life_pedia-3730",
+      "bookId": "life_pedia",
+      "sourceId": "3730",
+      "sourceRef": "原题本第 3730 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下国家是岛国的有",
+      "rawAnswer": [
+        "日本",
+        "英国",
+        "新西兰"
+      ]
+    },
+    {
+      "id": "life_pedia-3732",
+      "bookId": "life_pedia",
+      "sourceId": "3732",
+      "sourceRef": "原题本第 3732 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "一般而言，下列哪些动物会鸣叫？",
+      "rawAnswer": [
+        "蝈蝈",
+        "知了",
+        "蛐蛐"
+      ]
+    },
+    {
+      "id": "life_pedia-3734",
+      "bookId": "life_pedia",
+      "sourceId": "3734",
+      "sourceRef": "原题本第 3734 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列衣料来源于动物的有",
+      "rawAnswer": [
+        "羽绒",
+        "丝绸",
+        "驼绒"
+      ]
+    },
+    {
+      "id": "life_pedia-3736",
+      "bookId": "life_pedia",
+      "sourceId": "3736",
+      "sourceRef": "原题本第 3736 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪种球不是圆球形的？",
+      "rawAnswer": [
+        "冰球",
+        "橄榄球"
+      ]
+    },
+    {
+      "id": "life_pedia-3738",
+      "bookId": "life_pedia",
+      "sourceId": "3738",
+      "sourceRef": "原题本第 3738 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "所谓实行“三包”是指哪三包？",
+      "rawAnswer": [
+        "包修",
+        "包退",
+        "包换"
+      ]
+    },
+    {
+      "id": "life_pedia-3739",
+      "bookId": "life_pedia",
+      "sourceId": "3739",
+      "sourceRef": "原题本第 3739 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪些食品是中国最早发明的？",
+      "rawAnswer": [
+        "豆腐",
+        "饺子",
+        "皮蛋"
+      ]
+    },
+    {
+      "id": "life_pedia-3743",
+      "bookId": "life_pedia",
+      "sourceId": "3743",
+      "sourceRef": "原题本第 3743 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "我们习惯上说的所谓粗粮包括",
+      "rawAnswer": [
+        "大麦",
+        "玉米",
+        "荞麦",
+        "小米"
+      ]
+    },
+    {
+      "id": "life_pedia-3748",
+      "bookId": "life_pedia",
+      "sourceId": "3748",
+      "sourceRef": "原题本第 3748 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些国家是与中国在陆上接壤的国家",
+      "rawAnswer": [
+        "朝鲜",
+        "缅甸",
+        "印度"
+      ]
+    },
+    {
+      "id": "life_pedia-3754",
+      "bookId": "life_pedia",
+      "sourceId": "3754",
+      "sourceRef": "原题本第 3754 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "一次性发泡餐具的有害特点是",
+      "rawAnswer": [
+        "易造成白色污染",
+        "焚烧会产生有害气体",
+        "不可降解",
+        "高温下毒性会渗入食品中"
+      ]
+    },
+    {
+      "id": "life_pedia-3760",
+      "bookId": "life_pedia",
+      "sourceId": "3760",
+      "sourceRef": "原题本第 3760 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "历史上的“两河文明”中的”两河“指的是哪两条河流？",
+      "rawAnswer": [
+        "底格里斯河",
+        "幼发拉底河"
+      ]
+    },
+    {
+      "id": "life_pedia-3761",
+      "bookId": "life_pedia",
+      "sourceId": "3761",
+      "sourceRef": "原题本第 3761 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些人不领取居民身份证？",
+      "rawAnswer": [
+        "现役军人",
+        "现役武警",
+        "小学生",
+        "服刑人员"
+      ]
+    },
+    {
+      "id": "life_pedia-3784",
+      "bookId": "life_pedia",
+      "sourceId": "3784",
+      "sourceRef": "原题本第 3784 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "我国江南的“三大名楼”是",
+      "rawAnswer": [
+        "黄鹤楼",
+        "滕王阁",
+        "岳阳楼"
+      ]
+    },
+    {
+      "id": "life_pedia-3807",
+      "bookId": "life_pedia",
+      "sourceId": "3807",
+      "sourceRef": "原题本第 3807 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "猴王为了显示它的地位，会做出下面哪种动作？",
+      "rawAnswer": "将尾巴翘起成S状"
+    },
+    {
+      "id": "life_pedia-3809",
+      "bookId": "life_pedia",
+      "sourceId": "3809",
+      "sourceRef": "原题本第 3809 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "铁罗汉是",
+      "rawAnswer": "乌龙茶"
+    },
+    {
+      "id": "life_pedia-3853",
+      "bookId": "life_pedia",
+      "sourceId": "3853",
+      "sourceRef": "原题本第 3853 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "教师节是",
+      "rawAnswer": "9月10日"
+    },
+    {
+      "id": "life_pedia-3866",
+      "bookId": "life_pedia",
+      "sourceId": "3866",
+      "sourceRef": "原题本第 3866 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“江苏”这个地名，取义于哪两个名称的连称？",
+      "rawAnswer": "南京-苏州"
+    },
+    {
+      "id": "life_pedia-3920",
+      "bookId": "life_pedia",
+      "sourceId": "3920",
+      "sourceRef": "原题本第 3920 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "其他条件相同，下列哪种茶壶装水更多？",
+      "rawAnswer": "壶嘴与壶身等高"
+    },
+    {
+      "id": "life_pedia-3950",
+      "bookId": "life_pedia",
+      "sourceId": "3950",
+      "sourceRef": "原题本第 3950 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "人在搬运物体时，下列哪一种方法耗氧量最大？",
+      "rawAnswer": "用手提"
+    },
+    {
+      "id": "life_pedia-3960",
+      "bookId": "life_pedia",
+      "sourceId": "3960",
+      "sourceRef": "原题本第 3960 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种布料不适宜做电视机罩？",
+      "rawAnswer": "平绒布"
+    },
+    {
+      "id": "life_pedia-3961",
+      "bookId": "life_pedia",
+      "sourceId": "3961",
+      "sourceRef": "原题本第 3961 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "人们在收拾鱼身时涂下列哪种东西可防滑？",
+      "rawAnswer": "醋"
+    },
+    {
+      "id": "life_pedia-4046",
+      "bookId": "life_pedia",
+      "sourceId": "4046",
+      "sourceRef": "原题本第 4046 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种电器必须接地线？",
+      "rawAnswer": "洗衣机"
+    },
+    {
+      "id": "life_pedia-4057",
+      "bookId": "life_pedia",
+      "sourceId": "4057",
+      "sourceRef": "原题本第 4057 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪项运动被誉为“体育运动之母”?",
+      "rawAnswer": "田径运动"
+    },
+    {
+      "id": "life_pedia-4080",
+      "bookId": "life_pedia",
+      "sourceId": "4080",
+      "sourceRef": "原题本第 4080 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“盗版”一词是由下面哪个词演变而来的？",
+      "rawAnswer": "海盗"
+    }
+  ]
+}

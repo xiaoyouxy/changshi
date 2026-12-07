@@ -1,0 +1,381 @@
+{
+  "batch": 20,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-546",
+      "bookId": "life_pedia",
+      "sourceId": "546",
+      "sourceRef": "原题本第 546 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一种东西，是川菜的常用调料？",
+      "rawAnswer": "豆瓣"
+    },
+    {
+      "id": "life_pedia-571",
+      "bookId": "life_pedia",
+      "sourceId": "571",
+      "sourceRef": "原题本第 571 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "小虾加工后的干制品通常叫做",
+      "rawAnswer": [
+        "虾米",
+        "开洋",
+        "金钩",
+        "海米"
+      ]
+    },
+    {
+      "id": "life_pedia-587",
+      "bookId": "life_pedia",
+      "sourceId": "587",
+      "sourceRef": "原题本第 587 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "人类食品历史上先后出现了五类食品，其中第四，五类食品是？",
+      "rawAnswer": [
+        "酱油",
+        "醋"
+      ]
+    },
+    {
+      "id": "life_pedia-606",
+      "bookId": "life_pedia",
+      "sourceId": "606",
+      "sourceRef": "原题本第 606 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国新研制的“先行者”的类人型机器人的特征不包括",
+      "rawAnswer": "身高1.7米"
+    },
+    {
+      "id": "life_pedia-627",
+      "bookId": "life_pedia",
+      "sourceId": "627",
+      "sourceRef": "原题本第 627 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "当有水洒在材料表面上时，水滴难以侵入，称材料有憎水性。以下材料有憎水性的？",
+      "rawAnswer": "油漆"
+    },
+    {
+      "id": "life_pedia-693",
+      "bookId": "life_pedia",
+      "sourceId": "693",
+      "sourceRef": "原题本第 693 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列疾病中，属于遗传病的是",
+      "rawAnswer": "白化病"
+    },
+    {
+      "id": "life_pedia-757",
+      "bookId": "life_pedia",
+      "sourceId": "757",
+      "sourceRef": "原题本第 757 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“三姑六婆”中的“六婆”不包括",
+      "rawAnswer": "道婆"
+    },
+    {
+      "id": "life_pedia-764",
+      "bookId": "life_pedia",
+      "sourceId": "764",
+      "sourceRef": "原题本第 764 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国四大名砚中哪一种不是石砚？",
+      "rawAnswer": "澄泥砚"
+    },
+    {
+      "id": "life_pedia-781",
+      "bookId": "life_pedia",
+      "sourceId": "781",
+      "sourceRef": "原题本第 781 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列四种动物中谁的颈椎数最多？",
+      "rawAnswer": "一样多"
+    },
+    {
+      "id": "life_pedia-807",
+      "bookId": "life_pedia",
+      "sourceId": "807",
+      "sourceRef": "原题本第 807 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种邮件如果丢失了，邮局不负赔偿责任？",
+      "rawAnswer": "平信"
+    },
+    {
+      "id": "life_pedia-808b",
+      "bookId": "life_pedia",
+      "sourceId": "808b",
+      "sourceRef": "原题本第 808b 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "如需要一壶50℃的温水，哪一种方法更节省燃料？",
+      "rawAnswer": "把整壶水烧到50℃"
+    },
+    {
+      "id": "life_pedia-813",
+      "bookId": "life_pedia",
+      "sourceId": "813",
+      "sourceRef": "原题本第 813 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下常见儿童心理障碍中，男女发病比例差别不大的是",
+      "rawAnswer": "咬指甲"
+    },
+    {
+      "id": "life_pedia-817",
+      "bookId": "life_pedia",
+      "sourceId": "817",
+      "sourceRef": "原题本第 817 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪些蔬菜的原产地是在中国？",
+      "rawAnswer": [
+        "小白菜",
+        "大白菜"
+      ]
+    },
+    {
+      "id": "life_pedia-820",
+      "bookId": "life_pedia",
+      "sourceId": "820",
+      "sourceRef": "原题本第 820 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列酒中最宜在吃海鲜时饮用的是",
+      "rawAnswer": "干白葡萄酒"
+    },
+    {
+      "id": "life_pedia-846",
+      "bookId": "life_pedia",
+      "sourceId": "846",
+      "sourceRef": "原题本第 846 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些属于田径比赛中的中长跑项目？",
+      "rawAnswer": [
+        "800米跑",
+        "1500米跑",
+        "5000米跑",
+        "10000米跑"
+      ]
+    },
+    {
+      "id": "life_pedia-867",
+      "bookId": "life_pedia",
+      "sourceId": "867",
+      "sourceRef": "原题本第 867 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "不属于棉织品的是哪一种？",
+      "rawAnswer": "驼绒"
+    },
+    {
+      "id": "life_pedia-892",
+      "bookId": "life_pedia",
+      "sourceId": "892",
+      "sourceRef": "原题本第 892 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在第二次世界大战中，中途岛战役发生在哪两个国家之间？",
+      "rawAnswer": "美日"
+    },
+    {
+      "id": "life_pedia-914",
+      "bookId": "life_pedia",
+      "sourceId": "914",
+      "sourceRef": "原题本第 914 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下三种水中生产成本最高的是",
+      "rawAnswer": "天然矿泉水太空水普通加工水"
+    },
+    {
+      "id": "life_pedia-960",
+      "bookId": "life_pedia",
+      "sourceId": "960",
+      "sourceRef": "原题本第 960 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种胶合板是不存在的？",
+      "rawAnswer": "四合板"
+    },
+    {
+      "id": "life_pedia-971",
+      "bookId": "life_pedia",
+      "sourceId": "971",
+      "sourceRef": "原题本第 971 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面提供的几种识别矿泉水真假的方法哪一种是错误的？",
+      "rawAnswer": "同温下吸热速度快于自来水"
+    },
+    {
+      "id": "life_pedia-973",
+      "bookId": "life_pedia",
+      "sourceId": "973",
+      "sourceRef": "原题本第 973 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "交警在纠正交通违章时，对酒后驾车要处以严厉的惩罚，那么驾驶员不能喝下列哪些饮品？",
+      "rawAnswer": [
+        "白酒",
+        "啤酒",
+        "果酒",
+        "汽酒"
+      ]
+    },
+    {
+      "id": "life_pedia-979",
+      "bookId": "life_pedia",
+      "sourceId": "979",
+      "sourceRef": "原题本第 979 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列水产品中，哪种鱼又称“净海龙”?",
+      "rawAnswer": "带鱼"
+    },
+    {
+      "id": "life_pedia-99-2",
+      "bookId": "life_pedia",
+      "sourceId": "99-2",
+      "sourceRef": "原题本第 99-2 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种炊具对人体健康最有益？",
+      "rawAnswer": "铁锅"
+    },
+    {
+      "id": "life_pedia-994",
+      "bookId": "life_pedia",
+      "sourceId": "994",
+      "sourceRef": "原题本第 994 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "法律关系客体不包括",
+      "rawAnswer": "自然人"
+    },
+    {
+      "id": "life_pedia-995",
+      "bookId": "life_pedia",
+      "sourceId": "995",
+      "sourceRef": "原题本第 995 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "许多动物都拥有带电或发光的器官，对这些器官用途说法不正确的是",
+      "rawAnswer": "可以用来照明"
+    }
+  ]
+}

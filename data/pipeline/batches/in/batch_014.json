@@ -1,0 +1,367 @@
+{
+  "batch": 14,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "life_pedia-2051",
+      "bookId": "life_pedia",
+      "sourceId": "2051",
+      "sourceRef": "原题本第 2051 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种方法可以预防龋齿？",
+      "rawAnswer": "茶水漱口"
+    },
+    {
+      "id": "life_pedia-2086",
+      "bookId": "life_pedia",
+      "sourceId": "2086",
+      "sourceRef": "原题本第 2086 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一项不是啄木鸟钻树洞的主要原因？",
+      "rawAnswer": "为了监视敌人"
+    },
+    {
+      "id": "life_pedia-2153",
+      "bookId": "life_pedia",
+      "sourceId": "2153",
+      "sourceRef": "原题本第 2153 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国在下列哪个项目中夺得了第一块奥运会金牌？",
+      "rawAnswer": "射击"
+    },
+    {
+      "id": "life_pedia-2199",
+      "bookId": "life_pedia",
+      "sourceId": "2199",
+      "sourceRef": "原题本第 2199 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "吃下列哪一种食物容易引起食物中毒？",
+      "rawAnswer": "没有煮熟的豆浆"
+    },
+    {
+      "id": "life_pedia-2214",
+      "bookId": "life_pedia",
+      "sourceId": "2214",
+      "sourceRef": "原题本第 2214 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "1992年以来，我国许多高校进行了合并调整。请问下列哪所大学是由原来的四所大学合并而成？",
+      "rawAnswer": "浙江大学"
+    },
+    {
+      "id": "life_pedia-2224",
+      "bookId": "life_pedia",
+      "sourceId": "2224",
+      "sourceRef": "原题本第 2224 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列国家水资源总量最少的是",
+      "rawAnswer": "中国"
+    },
+    {
+      "id": "life_pedia-2249",
+      "bookId": "life_pedia",
+      "sourceId": "2249",
+      "sourceRef": "原题本第 2249 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "我国的哪一个城市素有“日光之城”的美称？",
+      "rawAnswer": "拉萨"
+    },
+    {
+      "id": "life_pedia-2262",
+      "bookId": "life_pedia",
+      "sourceId": "2262",
+      "sourceRef": "原题本第 2262 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“为了健康，请大家不要过量吸烟”这句话是下列哪个国家烟盒上的警告语？",
+      "rawAnswer": "日本"
+    },
+    {
+      "id": "life_pedia-2266",
+      "bookId": "life_pedia",
+      "sourceId": "2266",
+      "sourceRef": "原题本第 2266 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列著名的海港哪些在亚洲",
+      "rawAnswer": [
+        "孟买",
+        "加尔各答",
+        "大阪",
+        "上海"
+      ]
+    },
+    {
+      "id": "life_pedia-2280",
+      "bookId": "life_pedia",
+      "sourceId": "2280",
+      "sourceRef": "原题本第 2280 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "葡萄酒含糖量多少以下的称作干葡萄酒？",
+      "rawAnswer": "4%"
+    },
+    {
+      "id": "life_pedia-2302",
+      "bookId": "life_pedia",
+      "sourceId": "2302",
+      "sourceRef": "原题本第 2302 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个国家将“木帆船”作为国家标志？",
+      "rawAnswer": "科威特"
+    },
+    {
+      "id": "life_pedia-2316",
+      "bookId": "life_pedia",
+      "sourceId": "2316",
+      "sourceRef": "原题本第 2316 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪种酸，人在品尝时不是酸味的？",
+      "rawAnswer": "单宁酸"
+    },
+    {
+      "id": "life_pedia-2320",
+      "bookId": "life_pedia",
+      "sourceId": "2320",
+      "sourceRef": "原题本第 2320 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "洗鱼后手上有腥味用下列哪种东西可以去除？",
+      "rawAnswer": "牙膏"
+    },
+    {
+      "id": "life_pedia-2343",
+      "bookId": "life_pedia",
+      "sourceId": "2343",
+      "sourceRef": "原题本第 2343 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些动物在非洲的原野上是很难看到的？",
+      "rawAnswer": [
+        "狮子",
+        "熊猫",
+        "袋鼠",
+        "北极熊"
+      ]
+    },
+    {
+      "id": "life_pedia-2344",
+      "bookId": "life_pedia",
+      "sourceId": "2344",
+      "sourceRef": "原题本第 2344 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "兽类动物",
+      "rawAnswer": "有些吃肉，有些不吃"
+    },
+    {
+      "id": "life_pedia-2379",
+      "bookId": "life_pedia",
+      "sourceId": "2379",
+      "sourceRef": "原题本第 2379 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "给小孩补充赖氨酸将它搀在下列哪种食品中比较好？",
+      "rawAnswer": "大米饭"
+    },
+    {
+      "id": "life_pedia-2417",
+      "bookId": "life_pedia",
+      "sourceId": "2417",
+      "sourceRef": "原题本第 2417 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下电话号码中，哪种按普通话费收费？",
+      "rawAnswer": "114"
+    },
+    {
+      "id": "life_pedia-2447",
+      "bookId": "life_pedia",
+      "sourceId": "2447",
+      "sourceRef": "原题本第 2447 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面那种面料不能用碱性洗涤剂？",
+      "rawAnswer": "晴纶"
+    },
+    {
+      "id": "life_pedia-2495",
+      "bookId": "life_pedia",
+      "sourceId": "2495",
+      "sourceRef": "原题本第 2495 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在下列土地使用权出让的项目中哪种用地得到的出让土地使用权的年限最高？",
+      "rawAnswer": "居住使用"
+    },
+    {
+      "id": "life_pedia-2512",
+      "bookId": "life_pedia",
+      "sourceId": "2512",
+      "sourceRef": "原题本第 2512 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一个不是构成大满贯的网球公开赛",
+      "rawAnswer": "德国公开赛"
+    },
+    {
+      "id": "life_pedia-2541",
+      "bookId": "life_pedia",
+      "sourceId": "2541",
+      "sourceRef": "原题本第 2541 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一项不属于华表曾经具有的功能？",
+      "rawAnswer": "悬挂路灯"
+    },
+    {
+      "id": "life_pedia-2566",
+      "bookId": "life_pedia",
+      "sourceId": "2566",
+      "sourceRef": "原题本第 2566 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "森林资源主要分布在我国哪些区域？",
+      "rawAnswer": "东北、西南"
+    },
+    {
+      "id": "life_pedia-258",
+      "bookId": "life_pedia",
+      "sourceId": "258",
+      "sourceRef": "原题本第 258 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种菜肴是湖南风味？",
+      "rawAnswer": "东安子鸡"
+    },
+    {
+      "id": "life_pedia-2585",
+      "bookId": "life_pedia",
+      "sourceId": "2585",
+      "sourceRef": "原题本第 2585 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "农业的三色革命不包括下面的哪种颜色？",
+      "rawAnswer": "黄"
+    },
+    {
+      "id": "life_pedia-2611",
+      "bookId": "life_pedia",
+      "sourceId": "2611",
+      "sourceRef": "原题本第 2611 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列活动由右脑控制的是",
+      "rawAnswer": "唱歌"
+    }
+  ]
+}

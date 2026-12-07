@@ -1,0 +1,404 @@
+{
+  "batch": 7,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "geo_env-3265",
+      "bookId": "geo_env",
+      "sourceId": "3265",
+      "sourceRef": "原题本第 3265 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪个是地球内部结构的组成部分",
+      "rawAnswer": [
+        "地壳",
+        "地幔",
+        "地核"
+      ]
+    },
+    {
+      "id": "geo_env-2195",
+      "bookId": "geo_env",
+      "sourceId": "2195",
+      "sourceRef": "原题本第 2195 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列选项哪些属于我国的十大风景名胜？",
+      "rawAnswer": [
+        "万里长城",
+        "安徽黄山",
+        "杭州西湖"
+      ]
+    },
+    {
+      "id": "geo_env-3697",
+      "bookId": "geo_env",
+      "sourceId": "3697",
+      "sourceRef": "原题本第 3697 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "城市炎热有哪两个主要原因？",
+      "rawAnswer": [
+        "汽车尾气",
+        "温室效应"
+      ]
+    },
+    {
+      "id": "geo_env-3780",
+      "bookId": "geo_env",
+      "sourceId": "3780",
+      "sourceRef": "原题本第 3780 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪四种茶叶属于绿茶？",
+      "rawAnswer": [
+        "西湖龙井",
+        "黄山毛峰",
+        "洞庭碧螺春",
+        "峨眉竹叶青"
+      ]
+    },
+    {
+      "id": "geo_env-3783",
+      "bookId": "geo_env",
+      "sourceId": "3783",
+      "sourceRef": "原题本第 3783 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下属于中国直辖市的城市是",
+      "rawAnswer": [
+        "北京",
+        "上海",
+        "重庆",
+        "天津"
+      ]
+    },
+    {
+      "id": "geo_env-3371",
+      "bookId": "geo_env",
+      "sourceId": "3371",
+      "sourceRef": "原题本第 3371 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "disputed_note"
+      ],
+      "stem": "要是月亮绕地球的周期为12小时.月亮该从何处升起？",
+      "rawAnswer": "轨道力学需重新计算/西"
+    },
+    {
+      "id": "geo_env-3720",
+      "bookId": "geo_env",
+      "sourceId": "3720",
+      "sourceRef": "原题本第 3720 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "disputed_note",
+        "long_answer"
+      ],
+      "stem": "龙卷风的方向总是朝向什么方向？",
+      "rawAnswer": "东北,受地球自转和大气环流影响，北半球龙卷风多朝向东北方向移动"
+    },
+    {
+      "id": "geo_env-1203",
+      "bookId": "geo_env",
+      "sourceId": "1203",
+      "sourceRef": "原题本第 1203 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "稀土是",
+      "rawAnswer": "金属"
+    },
+    {
+      "id": "geo_env-2436",
+      "bookId": "geo_env",
+      "sourceId": "2436",
+      "sourceRef": "原题本第 2436 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "一次地震",
+      "rawAnswer": "只有一个震级"
+    },
+    {
+      "id": "geo_env-3598",
+      "bookId": "geo_env",
+      "sourceId": "3598",
+      "sourceRef": "原题本第 3598 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "瑙鲁盛产",
+      "rawAnswer": "磷土矿"
+    },
+    {
+      "id": "geo_env-3890",
+      "bookId": "geo_env",
+      "sourceId": "3890",
+      "sourceRef": "原题本第 3890 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [],
+      "stem": "冰雹出自",
+      "rawAnswer": "积雨云"
+    },
+    {
+      "id": "sci_tech-1487",
+      "bookId": "sci_tech",
+      "sourceId": "1487",
+      "sourceRef": "原题本第 1487 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面不是棉花纤维成分组成的是",
+      "rawAnswer": "角蛋白纤维"
+    },
+    {
+      "id": "sci_tech-1752",
+      "bookId": "sci_tech",
+      "sourceId": "1752",
+      "sourceRef": "原题本第 1752 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些是鲸和普通鱼类的不同之处？",
+      "rawAnswer": [
+        "生育方法",
+        "呼吸方式",
+        "血液温度"
+      ]
+    },
+    {
+      "id": "sci_tech-3746",
+      "bookId": "sci_tech",
+      "sourceId": "3746",
+      "sourceRef": "原题本第 3746 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下面哪些现象是化学反应？",
+      "rawAnswer": [
+        "树叶变黄",
+        "铁生锈",
+        "汽油燃烧"
+      ]
+    },
+    {
+      "id": "sci_tech-1809",
+      "bookId": "sci_tech",
+      "sourceId": "1809",
+      "sourceRef": "原题本第 1809 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下不属于电脑软件的是",
+      "rawAnswer": "Pentium133"
+    },
+    {
+      "id": "sci_tech-3351",
+      "bookId": "sci_tech",
+      "sourceId": "3351",
+      "sourceRef": "原题本第 3351 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面不会直接造成计算机硬件故障的环境因素是？",
+      "rawAnswer": "强嗓音"
+    },
+    {
+      "id": "sci_tech-4075",
+      "bookId": "sci_tech",
+      "sourceId": "4075",
+      "sourceRef": "原题本第 4075 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列人体细胞中，与人的寿命一样长的是",
+      "rawAnswer": "神经细胞"
+    },
+    {
+      "id": "sci_tech-3745",
+      "bookId": "sci_tech",
+      "sourceId": "3745",
+      "sourceRef": "原题本第 3745 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些属于电子信息传输",
+      "rawAnswer": [
+        "广播",
+        "电话",
+        "电视",
+        "计算机网络"
+      ]
+    },
+    {
+      "id": "sci_tech-4365",
+      "bookId": "sci_tech",
+      "sourceId": "4365",
+      "sourceRef": "原题本第 4365 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "目前一些城市的公交车和出租车使用LPG清洁燃料，LPG是指下列哪一项？",
+      "rawAnswer": "液化石油气"
+    },
+    {
+      "id": "sci_tech-665",
+      "bookId": "sci_tech",
+      "sourceId": "665",
+      "sourceRef": "原题本第 665 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "适量补充下列哪种元素可防治粉刺？",
+      "rawAnswer": "锌"
+    },
+    {
+      "id": "sci_tech-3751",
+      "bookId": "sci_tech",
+      "sourceId": "3751",
+      "sourceRef": "原题本第 3751 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "用微波炉热菜，应该选用下面哪四种器皿",
+      "rawAnswer": [
+        "耐热玻璃容器",
+        "食用塑料容器",
+        "纸质容器",
+        "陶瓷容器"
+      ]
+    },
+    {
+      "id": "sci_tech-3757",
+      "bookId": "sci_tech",
+      "sourceId": "3757",
+      "sourceRef": "原题本第 3757 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下物质中，哪些是属于绝缘体？",
+      "rawAnswer": [
+        "玻璃",
+        "橡胶",
+        "陶瓷",
+        "云母"
+      ]
+    },
+    {
+      "id": "sci_tech-620",
+      "bookId": "sci_tech",
+      "sourceId": "620",
+      "sourceRef": "原题本第 620 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在摄氏零下40度以下，应该使用哪种温度计？",
+      "rawAnswer": "酒精温度计"
+    },
+    {
+      "id": "sci_tech-2104",
+      "bookId": "sci_tech",
+      "sourceId": "2104",
+      "sourceRef": "原题本第 2104 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种蚁类不属于膜翅目昆虫？",
+      "rawAnswer": "白蚂蚁"
+    },
+    {
+      "id": "sci_tech-2400",
+      "bookId": "sci_tech",
+      "sourceId": "2400",
+      "sourceRef": "原题本第 2400 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一项不属于种子植物？",
+      "rawAnswer": "孢子植物"
+    }
+  ]
+}

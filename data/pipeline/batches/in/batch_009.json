@@ -1,0 +1,367 @@
+{
+  "batch": 9,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "sci_tech-38",
+      "bookId": "sci_tech",
+      "sourceId": "38",
+      "sourceRef": "原题本第 38 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "绿色服装应具备哪些特点？",
+      "rawAnswer": [
+        "不褪色",
+        "获得环境标志",
+        "不含铅",
+        "不含汞"
+      ]
+    },
+    {
+      "id": "sci_tech-1296",
+      "bookId": "sci_tech",
+      "sourceId": "1296",
+      "sourceRef": "原题本第 1296 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一项是目前列入我国空气污染指数的？",
+      "rawAnswer": "二氧化硫"
+    },
+    {
+      "id": "sci_tech-1447",
+      "bookId": "sci_tech",
+      "sourceId": "1447",
+      "sourceRef": "原题本第 1447 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪句诗与“小荷才露尖尖角，早有蜻蜓立上头”出自同一作者？",
+      "rawAnswer": "接天莲叶无穷碧，映日荷花别样红"
+    },
+    {
+      "id": "sci_tech-1501",
+      "bookId": "sci_tech",
+      "sourceId": "1501",
+      "sourceRef": "原题本第 1501 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一种商品的需求价格弹性最小？",
+      "rawAnswer": "食盐"
+    },
+    {
+      "id": "sci_tech-2007",
+      "bookId": "sci_tech",
+      "sourceId": "2007",
+      "sourceRef": "原题本第 2007 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "金刚石的组成元素与下列什么物质相同",
+      "rawAnswer": "石墨"
+    },
+    {
+      "id": "sci_tech-2337",
+      "bookId": "sci_tech",
+      "sourceId": "2337",
+      "sourceRef": "原题本第 2337 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在英语当中，哪两个字母的出现频率最高？",
+      "rawAnswer": "(e,t)"
+    },
+    {
+      "id": "sci_tech-2378",
+      "bookId": "sci_tech",
+      "sourceId": "2378",
+      "sourceRef": "原题本第 2378 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面两种扫描仪的感光器件中谁的清晰度和色彩还原度好？",
+      "rawAnswer": "CCD"
+    },
+    {
+      "id": "sci_tech-2485",
+      "bookId": "sci_tech",
+      "sourceId": "2485",
+      "sourceRef": "原题本第 2485 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一项不是1993年电子部提出的三金工程？",
+      "rawAnswer": "金路工程"
+    },
+    {
+      "id": "sci_tech-2755",
+      "bookId": "sci_tech",
+      "sourceId": "2755",
+      "sourceRef": "原题本第 2755 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面哪一项不属于不可再生的三大常规能源",
+      "rawAnswer": "汽油"
+    },
+    {
+      "id": "sci_tech-291",
+      "bookId": "sci_tech",
+      "sourceId": "291",
+      "sourceRef": "原题本第 291 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列鱼中，对水中的氧气含量要求最高的是",
+      "rawAnswer": "海水热带鱼"
+    },
+    {
+      "id": "sci_tech-3120",
+      "bookId": "sci_tech",
+      "sourceId": "3120",
+      "sourceRef": "原题本第 3120 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下面清洗轿车的方法中正确的是",
+      "rawAnswer": "用海绵蘸煤油擦油渍"
+    },
+    {
+      "id": "sci_tech-3153",
+      "bookId": "sci_tech",
+      "sourceId": "3153",
+      "sourceRef": "原题本第 3153 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列食品中，哪个含钙量最高？",
+      "rawAnswer": "水果"
+    },
+    {
+      "id": "sci_tech-3851",
+      "bookId": "sci_tech",
+      "sourceId": "3851",
+      "sourceRef": "原题本第 3851 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下那种行为不可用来判别婴儿是否吃饱？",
+      "rawAnswer": "哭的频率"
+    },
+    {
+      "id": "sci_tech-4065",
+      "bookId": "sci_tech",
+      "sourceId": "4065",
+      "sourceRef": "原题本第 4065 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种物质可以提炼出沥青？",
+      "rawAnswer": "石油"
+    },
+    {
+      "id": "sci_tech-4600",
+      "bookId": "sci_tech",
+      "sourceId": "4600",
+      "sourceRef": "原题本第 4600 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在等量条件下，以下食物中含碘最多的是",
+      "rawAnswer": "海带"
+    },
+    {
+      "id": "sci_tech-487",
+      "bookId": "sci_tech",
+      "sourceId": "487",
+      "sourceRef": "原题本第 487 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下三种材料中最耐腐蚀的是",
+      "rawAnswer": "聚四氟乙烯"
+    },
+    {
+      "id": "sci_tech-738",
+      "bookId": "sci_tech",
+      "sourceId": "738",
+      "sourceRef": "原题本第 738 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "铝制器皿初次使用不宜熬下列哪一种东西",
+      "rawAnswer": "水"
+    },
+    {
+      "id": "sci_tech-926",
+      "bookId": "sci_tech",
+      "sourceId": "926",
+      "sourceRef": "原题本第 926 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "照相机镜头呈淡紫色，是因为其上有一层增透膜，请问增透膜的厚度是下列哪种有色光波长的四分之一？",
+      "rawAnswer": "绿光"
+    },
+    {
+      "id": "sci_tech-2322",
+      "bookId": "sci_tech",
+      "sourceId": "2322",
+      "sourceRef": "原题本第 2322 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列哪些项不能申请专利？",
+      "rawAnswer": [
+        "发现原子",
+        "感冒治疗方法"
+      ]
+    },
+    {
+      "id": "sci_tech-1116",
+      "bookId": "sci_tech",
+      "sourceId": "1116",
+      "sourceRef": "原题本第 1116 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪些是酒类广告中不应出现的内容？",
+      "rawAnswer": "驾驶汽车"
+    },
+    {
+      "id": "sci_tech-1255",
+      "bookId": "sci_tech",
+      "sourceId": "1255",
+      "sourceRef": "原题本第 1255 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列属于自然资源的是",
+      "rawAnswer": "花生"
+    },
+    {
+      "id": "sci_tech-1260",
+      "bookId": "sci_tech",
+      "sourceId": "1260",
+      "sourceRef": "原题本第 1260 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪一类茶是半发酵茶？",
+      "rawAnswer": "乌龙茶"
+    },
+    {
+      "id": "sci_tech-1297",
+      "bookId": "sci_tech",
+      "sourceId": "1297",
+      "sourceRef": "原题本第 1297 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "蜂王浆是哪一种蜂的分泌物？",
+      "rawAnswer": "工蜂"
+    },
+    {
+      "id": "sci_tech-1557",
+      "bookId": "sci_tech",
+      "sourceId": "1557",
+      "sourceRef": "原题本第 1557 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪里是大熊猫的产地？",
+      "rawAnswer": "甘肃"
+    },
+    {
+      "id": "sci_tech-1631",
+      "bookId": "sci_tech",
+      "sourceId": "1631",
+      "sourceRef": "原题本第 1631 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种鸟类只会生蛋不会孵蛋",
+      "rawAnswer": "杜鹃"
+    }
+  ]
+}

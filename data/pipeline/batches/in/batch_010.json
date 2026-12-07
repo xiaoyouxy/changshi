@@ -1,0 +1,392 @@
+{
+  "batch": 10,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "sci_tech-175",
+      "bookId": "sci_tech",
+      "sourceId": "175",
+      "sourceRef": "原题本第 175 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列蔬菜中富含铁质营养的是",
+      "rawAnswer": "菠菜"
+    },
+    {
+      "id": "sci_tech-2190",
+      "bookId": "sci_tech",
+      "sourceId": "2190",
+      "sourceRef": "原题本第 2190 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "一公斤铁和一公斤棉花哪一个轻？",
+      "rawAnswer": "一样重"
+    },
+    {
+      "id": "sci_tech-2659",
+      "bookId": "sci_tech",
+      "sourceId": "2659",
+      "sourceRef": "原题本第 2659 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "请判断下列哪种机车是烧煤的？",
+      "rawAnswer": "蒸汽机车"
+    },
+    {
+      "id": "sci_tech-2845",
+      "bookId": "sci_tech",
+      "sourceId": "2845",
+      "sourceRef": "原题本第 2845 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪些生物被誉为“活化石”?",
+      "rawAnswer": "鹦鹉螺,银杏树"
+    },
+    {
+      "id": "sci_tech-2869",
+      "bookId": "sci_tech",
+      "sourceId": "2869",
+      "sourceRef": "原题本第 2869 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "最大的企鹅直立起来有1米多高，它是下面的哪一种？",
+      "rawAnswer": "帝企鹅"
+    },
+    {
+      "id": "sci_tech-2877",
+      "bookId": "sci_tech",
+      "sourceId": "2877",
+      "sourceRef": "原题本第 2877 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "最小的企鹅身长只有30-40厘米，它是下面的哪一种？",
+      "rawAnswer": "蓝企鹅"
+    },
+    {
+      "id": "sci_tech-3111",
+      "bookId": "sci_tech",
+      "sourceId": "3111",
+      "sourceRef": "原题本第 3111 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列动物谁的眼睛最大",
+      "rawAnswer": "大王乌贼"
+    },
+    {
+      "id": "sci_tech-3366",
+      "bookId": "sci_tech",
+      "sourceId": "3366",
+      "sourceRef": "原题本第 3366 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种化学物质可成为正离子？",
+      "rawAnswer": "镁"
+    },
+    {
+      "id": "sci_tech-3469",
+      "bookId": "sci_tech",
+      "sourceId": "3469",
+      "sourceRef": "原题本第 3469 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "用来制做高档家具的“花梨木”是下列哪种树的木材？",
+      "rawAnswer": "海南檀"
+    },
+    {
+      "id": "sci_tech-3735",
+      "bookId": "sci_tech",
+      "sourceId": "3735",
+      "sourceRef": "原题本第 3735 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "multi_raw"
+      ],
+      "stem": "中药中的“五味子”有哪五味？",
+      "rawAnswer": [
+        "酸",
+        "甜",
+        "苦",
+        "咸",
+        "辣"
+      ]
+    },
+    {
+      "id": "sci_tech-388",
+      "bookId": "sci_tech",
+      "sourceId": "388",
+      "sourceRef": "原题本第 388 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "消防队除了负责灭火之外，还负责其它救援工作，以下哪一项不属于他们的工作范围？",
+      "rawAnswer": "平定骚乱"
+    },
+    {
+      "id": "sci_tech-4030",
+      "bookId": "sci_tech",
+      "sourceId": "4030",
+      "sourceRef": "原题本第 4030 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "冰冻后的牛奶与鲜牛奶相比，哪一个的营养成分更容易被人体吸收？",
+      "rawAnswer": "鲜牛奶"
+    },
+    {
+      "id": "sci_tech-4107",
+      "bookId": "sci_tech",
+      "sourceId": "4107",
+      "sourceRef": "原题本第 4107 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种环境中可以找到珊瑚？",
+      "rawAnswer": "海洋"
+    },
+    {
+      "id": "sci_tech-4178",
+      "bookId": "sci_tech",
+      "sourceId": "4178",
+      "sourceRef": "原题本第 4178 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "海马属于下列哪种动物？",
+      "rawAnswer": "鱼类"
+    },
+    {
+      "id": "sci_tech-4261",
+      "bookId": "sci_tech",
+      "sourceId": "4261",
+      "sourceRef": "原题本第 4261 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "口蹄疫是一种极易在下列哪种动物中传染的急性、接触性传染病？",
+      "rawAnswer": "偶蹄类动物"
+    },
+    {
+      "id": "sci_tech-4384",
+      "bookId": "sci_tech",
+      "sourceId": "4384",
+      "sourceRef": "原题本第 4384 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下三个人体部位中，最早衰老的部位是",
+      "rawAnswer": "骨骼"
+    },
+    {
+      "id": "sci_tech-450",
+      "bookId": "sci_tech",
+      "sourceId": "450",
+      "sourceRef": "原题本第 450 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪种植物不能在一块地连续种植？",
+      "rawAnswer": "西瓜"
+    },
+    {
+      "id": "sci_tech-53",
+      "bookId": "sci_tech",
+      "sourceId": "53",
+      "sourceRef": "原题本第 53 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪些果实是核果？",
+      "rawAnswer": "樱桃"
+    },
+    {
+      "id": "sci_tech-642",
+      "bookId": "sci_tech",
+      "sourceId": "642",
+      "sourceRef": "原题本第 642 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "根据对偶要求，下列与“孙行者”不相适合的是",
+      "rawAnswer": "唐三藏"
+    },
+    {
+      "id": "sci_tech-763",
+      "bookId": "sci_tech",
+      "sourceId": "763",
+      "sourceRef": "原题本第 763 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下哪种植物是被子植？",
+      "rawAnswer": "苹果"
+    },
+    {
+      "id": "sci_tech-2861",
+      "bookId": "sci_tech",
+      "sourceId": "2861",
+      "sourceRef": "原题本第 2861 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "对于哺乳动物来说，下列哪些特点是正确的？",
+      "rawAnswer": [
+        "胎生",
+        "温血",
+        "哺乳",
+        "长毛发"
+      ]
+    },
+    {
+      "id": "sci_tech-2868",
+      "bookId": "sci_tech",
+      "sourceId": "2868",
+      "sourceRef": "原题本第 2868 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "在古爬行动物中有哪些动物残存至今？",
+      "rawAnswer": [
+        "鳄鱼",
+        "龟",
+        "蜥蜴",
+        "蛇"
+      ]
+    },
+    {
+      "id": "sci_tech-3729",
+      "bookId": "sci_tech",
+      "sourceId": "3729",
+      "sourceRef": "原题本第 3729 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "请从下列动物中选出能游泳的动物",
+      "rawAnswer": [
+        "乌龟",
+        "鸭子",
+        "海龟",
+        "海豹"
+      ]
+    },
+    {
+      "id": "sci_tech-3737",
+      "bookId": "sci_tech",
+      "sourceId": "3737",
+      "sourceRef": "原题本第 3737 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "一般情况下，下列能够眨眼的动物有",
+      "rawAnswer": [
+        "蜥蜴",
+        "青蛙",
+        "乌龟"
+      ]
+    },
+    {
+      "id": "sci_tech-3740",
+      "bookId": "sci_tech",
+      "sourceId": "3740",
+      "sourceRef": "原题本第 3740 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "我国农家窗花中的蝙蝠、小鹿、白鹤、喜鹊分别代表下列哪四个字？",
+      "rawAnswer": [
+        "福",
+        "禄",
+        "寿",
+        "喜"
+      ]
+    }
+  ]
+}

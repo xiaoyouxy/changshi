@@ -1,0 +1,383 @@
+{
+  "batch": 2,
+  "count": 25,
+  "bookFilter": null,
+  "items": [
+    {
+      "id": "pol_eco-3729b",
+      "bookId": "pol_eco",
+      "sourceId": "3729b",
+      "sourceRef": "原题本第 3729b 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "以下哪些家庭财产不予保险？",
+      "rawAnswer": [
+        "化妆品",
+        "邮票",
+        "烟酒",
+        "账册"
+      ]
+    },
+    {
+      "id": "history_culture-4238",
+      "bookId": "history_culture",
+      "sourceId": "4238",
+      "sourceRef": "原题本第 4238 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "《娘子军连歌》这首歌吸取了哪些戏曲和民歌作为素材？",
+      "rawAnswer": "海南琼剧和五指山民歌"
+    },
+    {
+      "id": "history_culture-1795",
+      "bookId": "history_culture",
+      "sourceId": "1795",
+      "sourceRef": "原题本第 1795 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“建元”是我国哪一个皇帝使用的年号？",
+      "rawAnswer": "汉武帝"
+    },
+    {
+      "id": "history_culture-2027",
+      "bookId": "history_culture",
+      "sourceId": "2027",
+      "sourceRef": "原题本第 2027 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列音乐作品中，由柴可夫斯基作曲的是",
+      "rawAnswer": "悲怆交响曲"
+    },
+    {
+      "id": "history_culture-662",
+      "bookId": "history_culture",
+      "sourceId": "662",
+      "sourceRef": "原题本第 662 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列王朝中统治时间最短的是",
+      "rawAnswer": "秦朝"
+    },
+    {
+      "id": "history_culture-1845",
+      "bookId": "history_culture",
+      "sourceId": "1845",
+      "sourceRef": "原题本第 1845 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列与世界著名文学大师海明威有关的是",
+      "rawAnswer": [
+        "《老人与海》",
+        "诺贝尔文学奖",
+        "冒险",
+        "美国"
+      ]
+    },
+    {
+      "id": "history_culture-1550",
+      "bookId": "history_culture",
+      "sourceId": "1550",
+      "sourceRef": "原题本第 1550 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "被称为我国最最大的古典艺术宝库的石窟是哪一个？",
+      "rawAnswer": "甘肃敦煌莫高窟"
+    },
+    {
+      "id": "history_culture-3936",
+      "bookId": "history_culture",
+      "sourceId": "3936",
+      "sourceRef": "原题本第 3936 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪一部作品不属于莎士比亚的“四大悲剧”?",
+      "rawAnswer": "《罗密欧与朱丽叶》"
+    },
+    {
+      "id": "history_culture-1423",
+      "bookId": "history_culture",
+      "sourceId": "1423",
+      "sourceRef": "原题本第 1423 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "请问下列小说中哪些不是凡尔纳的作品",
+      "rawAnswer": "《火星公主》"
+    },
+    {
+      "id": "history_culture-169",
+      "bookId": "history_culture",
+      "sourceId": "169",
+      "sourceRef": "原题本第 169 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列影片中，以歌颂少数民族新生活为题材的是",
+      "rawAnswer": "《达吉和她的父亲》"
+    },
+    {
+      "id": "history_culture-1886",
+      "bookId": "history_culture",
+      "sourceId": "1886",
+      "sourceRef": "原题本第 1886 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "中国古代曾有多次的焚书事件，下列帝王焚书最多的是",
+      "rawAnswer": "乾隆"
+    },
+    {
+      "id": "history_culture-2976",
+      "bookId": "history_culture",
+      "sourceId": "2976",
+      "sourceRef": "原题本第 2976 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪部著名歌剧不是根据法国作家的作品改编的？",
+      "rawAnswer": "《图兰朵》(普契尼)"
+    },
+    {
+      "id": "history_culture-439",
+      "bookId": "history_culture",
+      "sourceId": "439",
+      "sourceRef": "原题本第 439 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列对清明两代“乡试”考试地点解释正确的是",
+      "rawAnswer": "在各省省城"
+    },
+    {
+      "id": "history_culture-4493",
+      "bookId": "history_culture",
+      "sourceId": "4493",
+      "sourceRef": "原题本第 4493 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "《红楼梦》的四大家族中没有下列哪个姓氏？",
+      "rawAnswer": "吴"
+    },
+    {
+      "id": "history_culture-690",
+      "bookId": "history_culture",
+      "sourceId": "690",
+      "sourceRef": "原题本第 690 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "以下选项中，哪项不是明代大戏剧家汤显祖创作的“临川四梦”中的一部？",
+      "rawAnswer": "《玉簪记》"
+    },
+    {
+      "id": "history_culture-2947",
+      "bookId": "history_culture",
+      "sourceId": "2947",
+      "sourceRef": "原题本第 2947 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "流行于中世纪后期的哥特式美术具有以下哪些特点？",
+      "rawAnswer": [
+        "建筑具有顽强的冲天力",
+        "气质峻峭清冷",
+        "窗子多用彩色玻璃",
+        "效果迷离变幻",
+        "绘画显像真实、纤细、病态感"
+      ]
+    },
+    {
+      "id": "history_culture-4409",
+      "bookId": "history_culture",
+      "sourceId": "4409",
+      "sourceRef": "原题本第 4409 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“梦笔生花”是下列哪位诗人少年时做的梦？",
+      "rawAnswer": "李白"
+    },
+    {
+      "id": "history_culture-3755",
+      "bookId": "history_culture",
+      "sourceId": "3755",
+      "sourceRef": "原题本第 3755 题",
+      "rawType": "multi",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref",
+        "multi_raw"
+      ],
+      "stem": "下列“三国演义”的情节中，与诸葛亮有关的有",
+      "rawAnswer": [
+        "三顾茅庐",
+        "空城计",
+        "三气周瑜",
+        "赤壁之战",
+        "隆中对策"
+      ]
+    },
+    {
+      "id": "history_culture-1596",
+      "bookId": "history_culture",
+      "sourceId": "1596",
+      "sourceRef": "原题本第 1596 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "“身无彩凤双飞翼，心有灵犀一点通”是哪一个诗人的诗句？",
+      "rawAnswer": "李商隐"
+    },
+    {
+      "id": "history_culture-1665",
+      "bookId": "history_culture",
+      "sourceId": "1665",
+      "sourceRef": "原题本第 1665 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "在下列作品中，哪一部小说塑造了俄国文学史上第一个“多余人”的形象？",
+      "rawAnswer": "叶普盖尼·奥涅金"
+    },
+    {
+      "id": "history_culture-2256",
+      "bookId": "history_culture",
+      "sourceId": "2256",
+      "sourceRef": "原题本第 2256 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列哪个神话传说最能体现远古社会母系氏族的痕迹？",
+      "rawAnswer": "女娲造人"
+    },
+    {
+      "id": "history_culture-344",
+      "bookId": "history_culture",
+      "sourceId": "344",
+      "sourceRef": "原题本第 344 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "古筝和古琴哪一个的弦更多？",
+      "rawAnswer": "古筝"
+    },
+    {
+      "id": "history_culture-3555",
+      "bookId": "history_culture",
+      "sourceId": "3555",
+      "sourceRef": "原题本第 3555 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "成语“千疮百孔”最初是形容下面哪项破烂了不堪修补？",
+      "rawAnswer": "儒家经典"
+    },
+    {
+      "id": "history_culture-415",
+      "bookId": "history_culture",
+      "sourceId": "415",
+      "sourceRef": "原题本第 415 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "option_ref"
+      ],
+      "stem": "下列影片中，反映抗日战争时期革命斗争的是",
+      "rawAnswer": "《野火春风斗古城》(1943)"
+    },
+    {
+      "id": "history_culture-3158",
+      "bookId": "history_culture",
+      "sourceId": "3158",
+      "sourceRef": "原题本第 3158 题",
+      "rawType": "recall",
+      "targetType": "single",
+      "needsLawReview": false,
+      "flags": [
+        "traditional_chars"
+      ],
+      "stem": "中國焚書坑儒的是谁的结果？",
+      "rawAnswer": "秦始皇"
+    }
+  ]
+}

@@ -1529,7 +1529,7 @@
     "sourceId": "174",
     "sourceRef": "原题本第 174 题",
     "rawType": "recall",
-    "stem": "美术作品<<开国大典>>是一幅",
+    "stem": "美术作品《开国大典》是一幅",
     "answer": "油画",
     "flags": []
   },
@@ -6964,11 +6964,11 @@
     "flags": []
   },
   {
-    "sourceId": "815",
-    "sourceRef": "原题本第 815 题",
+    "sourceId": "896",
+    "sourceRef": "原题本第 896 题",
     "rawType": "recall",
-    "stem": "中外合营企业的注册资本在该企业合营期内不得",
-    "answer": "减少",
+    "stem": "中外合资企业在合营期内是否可以减少注册资本",
+    "answer": "不得减少",
     "flags": [
       "law_sensitive"
     ]
@@ -7644,16 +7644,6 @@
     "flags": []
   },
   {
-    "sourceId": "896",
-    "sourceRef": "原题本第 896 题",
-    "rawType": "recall",
-    "stem": "中外合资企业在合营期内是否可以减少注册资本",
-    "answer": "不得减少",
-    "flags": [
-      "law_sensitive"
-    ]
-  },
-  {
     "sourceId": "897",
     "sourceRef": "原题本第 897 题",
     "rawType": "recall",
@@ -7685,14 +7675,6 @@
     "rawType": "recall",
     "stem": "“二人转”是",
     "answer": "东北曲艺",
-    "flags": []
-  },
-  {
-    "sourceId": "901",
-    "sourceRef": "原题本第 901 题",
-    "rawType": "recall",
-    "stem": "《包法利夫人》的作者是",
-    "answer": "福楼拜",
     "flags": []
   },
   {
@@ -8987,16 +8969,6 @@
     "flags": []
   },
   {
-    "sourceId": "1056",
-    "sourceRef": "原题本第 1056 题",
-    "rawType": "recall",
-    "stem": "下列产品，不属于《产品质量法》调整的是",
-    "answer": "别墅",
-    "flags": [
-      "option_ref"
-    ]
-  },
-  {
     "sourceId": "1057",
     "sourceRef": "原题本第 1057 题",
     "rawType": "recall",
@@ -9496,14 +9468,6 @@
     "flags": [
       "option_ref"
     ]
-  },
-  {
-    "sourceId": "1117",
-    "sourceRef": "原题本第 1117 题",
-    "rawType": "recall",
-    "stem": "汉字“廿”表示",
-    "answer": "二十",
-    "flags": []
   },
   {
     "sourceId": "1118",
@@ -10072,14 +10036,6 @@
     "flags": []
   },
   {
-    "sourceId": "1187",
-    "sourceRef": "原题本第 1187 题",
-    "rawType": "recall",
-    "stem": "《在那遥远的地方》是哪里的民歌？",
-    "answer": "青海民歌",
-    "flags": []
-  },
-  {
     "sourceId": "1188",
     "sourceRef": "原题本第 1188 题",
     "rawType": "recall",
@@ -10435,8 +10391,8 @@
     "sourceId": "1231",
     "sourceRef": "原题本第 1231 题",
     "rawType": "recall",
-    "stem": "<<义勇军进行曲>>是哪部电影的主题歌？",
-    "answer": "<<风云儿女>>",
+    "stem": "《义勇军进行曲》是哪部电影的主题歌？",
+    "answer": "《风云儿女》",
     "flags": [
       "era_obsolete"
     ]
@@ -11690,14 +11646,6 @@
     "flags": []
   },
   {
-    "sourceId": "1383",
-    "sourceRef": "原题本第 1383 题",
-    "rawType": "recall",
-    "stem": "电影《刘三姐》是反映什么民族的生活故事？",
-    "answer": "壮族",
-    "flags": []
-  },
-  {
     "sourceId": "1384",
     "sourceRef": "原题本第 1384 题",
     "rawType": "recall",
@@ -12155,14 +12103,6 @@
     "rawType": "recall",
     "stem": "哈雷彗星绕太阳运行的周期约为",
     "answer": "76年",
-    "flags": []
-  },
-  {
-    "sourceId": "1440",
-    "sourceRef": "原题本第 1440 题",
-    "rawType": "recall",
-    "stem": "油画《最后的晚餐》作者是",
-    "answer": "达·芬奇",
     "flags": []
   },
   {
@@ -15042,14 +14982,6 @@
     "rawType": "recall",
     "stem": "中国的铁轨宽多少米？",
     "answer": "1.435米",
-    "flags": []
-  },
-  {
-    "sourceId": "1785",
-    "sourceRef": "原题本第 1785 题",
-    "rawType": "recall",
-    "stem": "号“六一居士”的是",
-    "answer": "欧阳修",
     "flags": []
   },
   {
@@ -18118,13 +18050,17 @@
     "flags": []
   },
   {
-    "sourceId": "2248",
-    "sourceRef": "原题本第 2248 题",
-    "rawType": "recall",
-    "stem": "以下节气中哪几个反映了自然界生物的物候现象？",
-    "answer": "惊蛰",
+    "sourceId": "3781",
+    "sourceRef": "原题本第 3781 题",
+    "rawType": "multi",
+    "stem": "以上节气中哪几个反映了自然界生物的物候现象？",
+    "answer": [
+      "惊蛰",
+      "小满",
+      "芒种"
+    ],
     "flags": [
-      "option_ref"
+      "multi_raw"
     ]
   },
   {
@@ -18151,14 +18087,6 @@
     "rawType": "recall",
     "stem": "由于坚持太阳只是一颗普通的恒星，并非宇宙的中心而被烧死在繁花广场的是",
     "answer": "布鲁诺",
-    "flags": []
-  },
-  {
-    "sourceId": "2252",
-    "sourceRef": "原题本第 2252 题",
-    "rawType": "recall",
-    "stem": "被赞誉为“诗中有画，画中有诗”的唐代诗人是",
-    "answer": "王维",
     "flags": []
   },
   {
@@ -18365,16 +18293,6 @@
     "stem": "成语“动如参商”的意思是",
     "answer": "不能见面",
     "flags": []
-  },
-  {
-    "sourceId": "2276",
-    "sourceRef": "原题本第 2276 题",
-    "rawType": "recall",
-    "stem": "《义勇军进行曲》是哪部电影的主题歌？",
-    "answer": "《风云儿女》",
-    "flags": [
-      "era_obsolete"
-    ]
   },
   {
     "sourceId": "2277",
@@ -19011,14 +18929,6 @@
     "rawType": "recall",
     "stem": "一条热带鱼的口上翘，则这条鱼",
     "answer": "在上层水域活动",
-    "flags": []
-  },
-  {
-    "sourceId": "2350",
-    "sourceRef": "原题本第 2350 题",
-    "rawType": "recall",
-    "stem": "世界上流经国家最多的河流是",
-    "answer": "多瑙河",
     "flags": []
   },
   {
@@ -21178,14 +21088,6 @@
     "flags": []
   },
   {
-    "sourceId": "2615",
-    "sourceRef": "原题本第 2615 题",
-    "rawType": "recall",
-    "stem": "世界上盐度最高的海洋是什么海？",
-    "answer": "红海",
-    "flags": []
-  },
-  {
     "sourceId": "2616",
     "sourceRef": "原题本第 2616 题",
     "rawType": "recall",
@@ -21425,11 +21327,11 @@
     "flags": []
   },
   {
-    "sourceId": "2645",
-    "sourceRef": "原题本第 2645 题",
+    "sourceId": "3922",
+    "sourceRef": "原题本第 3922 题",
     "rawType": "recall",
-    "stem": "玛瑙上的一圈圈花纹形成于",
-    "answer": "不同时期",
+    "stem": "玛瑙上的每一圈花纹与树的年轮一样，都是",
+    "answer": "形成于不同时期",
     "flags": []
   },
   {
@@ -21573,14 +21475,12 @@
     "flags": []
   },
   {
-    "sourceId": "2663",
-    "sourceRef": "原题本第 2663 题",
+    "sourceId": "3175",
+    "sourceRef": "原题本第 3175 题",
     "rawType": "recall",
-    "stem": "人类五感中哪一个感觉反应最快？",
+    "stem": "人的五感中哪个感觉反应最快？",
     "answer": "味觉",
-    "flags": [
-      "option_ref"
-    ]
+    "flags": []
   },
   {
     "sourceId": "2664",
@@ -22237,7 +22137,9 @@
     "rawType": "recall",
     "stem": "云南的“普洱茶”缘于什麽？",
     "answer": "地名",
-    "flags": []
+    "flags": [
+      "traditional_chars"
+    ]
   },
   {
     "sourceId": "2743",
@@ -22389,7 +22291,7 @@
     "sourceId": "2761",
     "sourceRef": "原题本第 2761 题",
     "rawType": "recall",
-    "stem": "我国现存第一部脉学专著<<脉经>>的作者是",
+    "stem": "我国现存第一部脉学专著《脉经》的作者是",
     "answer": "王叔和",
     "flags": []
   },
@@ -23873,14 +23775,6 @@
     "flags": []
   },
   {
-    "sourceId": "2927",
-    "sourceRef": "原题本第 2927 题",
-    "rawType": "recall",
-    "stem": "金鱼的故乡在哪里？",
-    "answer": "中国",
-    "flags": []
-  },
-  {
     "sourceId": "2928",
     "sourceRef": "原题本第 2928 题",
     "rawType": "recall",
@@ -24094,7 +23988,7 @@
     "sourceRef": "原题本第 2951 题",
     "rawType": "recall",
     "stem": "世界上第一份中文刊物是",
-    "answer": "<<察世俗每月统计传>>",
+    "answer": "《察世俗每月统计传》",
     "flags": []
   },
   {
@@ -25940,24 +25834,6 @@
     "flags": []
   },
   {
-    "sourceId": "3175",
-    "sourceRef": "原题本第 3175 题",
-    "rawType": "recall",
-    "stem": "人的五感中哪个感觉反应最快？",
-    "answer": "味觉",
-    "flags": []
-  },
-  {
-    "sourceId": "3176",
-    "sourceRef": "原题本第 3176 题",
-    "rawType": "recall",
-    "stem": "下列官名中那个不是唐朝的官名？",
-    "answer": "殿中",
-    "flags": [
-      "option_ref"
-    ]
-  },
-  {
     "sourceId": "3177",
     "sourceRef": "原题本第 3177 题",
     "rawType": "recall",
@@ -27093,11 +26969,11 @@
     "flags": []
   },
   {
-    "sourceId": "3302",
-    "sourceRef": "原题本第 3302 题",
+    "sourceId": "3771",
+    "sourceRef": "原题本第 3771 题",
     "rawType": "recall",
-    "stem": "成语“信口雌黄”中的“雌黄”原指什么？",
-    "answer": "矿物",
+    "stem": "成语“信口雌黄”中的“雌黄”原指",
+    "answer": "一种石头",
     "flags": []
   },
   {
@@ -27755,10 +27631,10 @@
     "flags": []
   },
   {
-    "sourceId": "3383",
-    "sourceRef": "原题本第 3383 题",
+    "sourceId": "4361",
+    "sourceRef": "原题本第 4361 题",
     "rawType": "recall",
-    "stem": "超市保安在什麽情况下可以对顾客进行搜身",
+    "stem": "超市保安在什么情况下可以对顾客搜身？",
     "answer": "任何情况下都不行",
     "flags": []
   },
@@ -28515,11 +28391,11 @@
     "flags": []
   },
   {
-    "sourceId": "3496",
-    "sourceRef": "原题本第 3496 题",
+    "sourceId": "3936",
+    "sourceRef": "原题本第 3936 题",
     "rawType": "recall",
-    "stem": "下面哪部名著不是莎士比亚的“四大悲剧”之一？",
-    "answer": "《俄狄浦斯王》",
+    "stem": "下列哪一部作品不属于莎士比亚的“四大悲剧”?",
+    "answer": "《罗密欧与朱丽叶》",
     "flags": [
       "option_ref"
     ]
@@ -28793,14 +28669,6 @@
     "flags": []
   },
   {
-    "sourceId": "3530",
-    "sourceRef": "原题本第 3530 题",
-    "rawType": "recall",
-    "stem": "牛的“年轮”长在",
-    "answer": "牙齿上",
-    "flags": []
-  },
-  {
     "sourceId": "3531",
     "sourceRef": "原题本第 3531 题",
     "rawType": "recall",
@@ -28822,14 +28690,6 @@
     "rawType": "recall",
     "stem": "人吃下的食物经过消化道时，在哪个部位停留时间最长？",
     "answer": "结肠",
-    "flags": []
-  },
-  {
-    "sourceId": "3534",
-    "sourceRef": "原题本第 3534 题",
-    "rawType": "recall",
-    "stem": "刘三姐是我国哪个民族民间传说中的人物？",
-    "answer": "壮族",
     "flags": []
   },
   {
@@ -31298,14 +31158,6 @@
     "flags": []
   },
   {
-    "sourceId": "3771",
-    "sourceRef": "原题本第 3771 题",
-    "rawType": "recall",
-    "stem": "成语“信口雌黄”中的“雌黄”原指",
-    "answer": "一种石头",
-    "flags": []
-  },
-  {
     "sourceId": "3772",
     "sourceRef": "原题本第 3772 题",
     "rawType": "recall",
@@ -31364,11 +31216,11 @@
     "flags": []
   },
   {
-    "sourceId": "3779",
-    "sourceRef": "原题本第 3779 题",
+    "sourceId": "4396",
+    "sourceRef": "原题本第 4396 题",
     "rawType": "recall",
-    "stem": "风马牛不相及典故中涉及的是哪两个国家？",
-    "answer": "齐楚",
+    "stem": "“风马牛不相及”典帮中涉及的是哪两个国家？",
+    "answer": "齐、楚",
     "flags": [
       "option_ref"
     ]
@@ -31386,20 +31238,6 @@
     ],
     "flags": [
       "option_ref",
-      "multi_raw"
-    ]
-  },
-  {
-    "sourceId": "3781",
-    "sourceRef": "原题本第 3781 题",
-    "rawType": "multi",
-    "stem": "以上节气中哪几个反映了自然界生物的物候现象？",
-    "answer": [
-      "惊蛰",
-      "小满",
-      "芒种"
-    ],
-    "flags": [
       "multi_raw"
     ]
   },
@@ -31856,7 +31694,7 @@
     "sourceRef": "原题本第 3834 题",
     "rawType": "recall",
     "stem": "下列影片中，不是由电影大师希区柯克执导的是",
-    "answer": "<<卡萨布兰卡>>",
+    "answer": "《卡萨布兰卡》",
     "flags": [
       "option_ref"
     ]
@@ -31916,7 +31754,7 @@
     "sourceRef": "原题本第 3841 题",
     "rawType": "recall",
     "stem": "下列动画片中，属于我国独创的水墨动画片的是",
-    "answer": "<<牧笛>>",
+    "answer": "《牧笛》",
     "flags": [
       "option_ref"
     ]
@@ -32260,16 +32098,6 @@
     "flags": []
   },
   {
-    "sourceId": "3884",
-    "sourceRef": "原题本第 3884 题",
-    "rawType": "recall",
-    "stem": "设立股份有限公司应当有几个以上的发起人？",
-    "answer": "5人",
-    "flags": [
-      "law_sensitive"
-    ]
-  },
-  {
     "sourceId": "3885",
     "sourceRef": "原题本第 3885 题",
     "rawType": "recall",
@@ -32558,14 +32386,6 @@
     "flags": []
   },
   {
-    "sourceId": "3922",
-    "sourceRef": "原题本第 3922 题",
-    "rawType": "recall",
-    "stem": "玛瑙上的每一圈花纹与树的年轮一样，都是",
-    "answer": "形成于不同时期",
-    "flags": []
-  },
-  {
     "sourceId": "3923",
     "sourceRef": "原题本第 3923 题",
     "rawType": "recall",
@@ -32585,7 +32405,7 @@
     "sourceId": "3925",
     "sourceRef": "原题本第 3925 题",
     "rawType": "recall",
-    "stem": "被称为“中国17世纪工艺百科全书”的<<天工开物>>是谁创作的？",
+    "stem": "被称为“中国17世纪工艺百科全书”的《天工开物》是谁创作的？",
     "answer": "宋应星",
     "flags": []
   },
@@ -32670,16 +32490,6 @@
     "stem": "引起中毒的“煤气”中主要的有毒气体是",
     "answer": "一氧化碳",
     "flags": []
-  },
-  {
-    "sourceId": "3936",
-    "sourceRef": "原题本第 3936 题",
-    "rawType": "recall",
-    "stem": "下列哪一部作品不属于莎士比亚的“四大悲剧”?",
-    "answer": "《罗密欧与朱丽叶》",
-    "flags": [
-      "option_ref"
-    ]
   },
   {
     "sourceId": "3937",
@@ -36127,22 +35937,6 @@
     "flags": []
   },
   {
-    "sourceId": "4361",
-    "sourceRef": "原题本第 4361 题",
-    "rawType": "recall",
-    "stem": "超市保安在什么情况下可以对顾客搜身？",
-    "answer": "任何情况下都不行",
-    "flags": []
-  },
-  {
-    "sourceId": "4362",
-    "sourceRef": "原题本第 4362 题",
-    "rawType": "recall",
-    "stem": "成语“一衣带水”中的“水”原意是指",
-    "answer": "长江",
-    "flags": []
-  },
-  {
     "sourceId": "4363",
     "sourceRef": "原题本第 4363 题",
     "rawType": "recall",
@@ -36415,16 +36209,6 @@
     "stem": "砌墙时砖为什么要交错着砌？",
     "answer": "为了牢固",
     "flags": []
-  },
-  {
-    "sourceId": "4396",
-    "sourceRef": "原题本第 4396 题",
-    "rawType": "recall",
-    "stem": "“风马牛不相及”典帮中涉及的是哪两个国家？",
-    "answer": "齐、楚",
-    "flags": [
-      "option_ref"
-    ]
   },
   {
     "sourceId": "4397",

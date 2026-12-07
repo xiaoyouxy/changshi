@@ -1,0 +1,442 @@
+[
+  {
+    "id": "life_pedia-2051",
+    "sourceId": "2051",
+    "type": "single",
+    "stem": "以下哪种日常方法有助于预防龋齿？",
+    "options": [
+      "睡前吃糖",
+      "茶水漱口",
+      "常喝甜汽水",
+      "用醋漱口"
+    ],
+    "answer": 1,
+    "explanation": "茶叶含有氟化物与茶多酚，能增强牙釉质抗酸能力并抑制致龋菌繁殖，饭后用茶水漱口有助于预防龋齿；睡前吃糖、常喝甜汽水及用醋漱口均会损害牙齿。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2086",
+    "sourceId": "2086",
+    "type": "single",
+    "stem": "下列哪一项不是啄木鸟钻树洞的主要原因？",
+    "options": [
+      "捕食树干害虫",
+      "开凿洞穴筑巢",
+      "为了监视敌人",
+      "敲击宣示领地"
+    ],
+    "answer": 2,
+    "explanation": "啄木鸟啄击树干和钻洞主要用于寻找树皮下的蛀干害虫、开凿繁殖巢穴以及通过敲击声求偶和宣示领地，并非为了在树洞中监视敌人。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2153",
+    "sourceId": "2153",
+    "type": "single",
+    "stem": "我国在下列哪个项目中夺得了第一块奥运会金牌？",
+    "options": [
+      "乒乓球",
+      "跳水",
+      "体操",
+      "射击"
+    ],
+    "answer": 3,
+    "explanation": "1984年7月29日，在第23届洛杉矶奥运会上，中国运动员许海峰在男子手枪60发慢射（射击项目）比赛中夺冠，实现了我国奥运金牌“零的突破”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2199",
+    "sourceId": "2199",
+    "type": "single",
+    "stem": "食用下列哪一种食物容易引起食物中毒？",
+    "options": [
+      "没有煮熟的豆浆",
+      "充分煮熟的四季豆",
+      "巴氏杀菌的鲜牛奶",
+      "新鲜洗净的苹果"
+    ],
+    "answer": 0,
+    "explanation": "生豆浆含有皂苷、胰蛋白酶抑制剂等有毒或抗营养成分，80℃左右易出现“假沸”现象，若未彻底煮沸数分钟，饮用后易引发恶心、呕吐和腹泻等中毒症状。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2214",
+    "sourceId": "2214",
+    "type": "single",
+    "stem": "1992年以来，我国许多高校进行了合并调整。下列哪所大学是由原来的四所大学合并而成？",
+    "options": [
+      "北京大学",
+      "浙江大学",
+      "复旦大学",
+      "中山大学"
+    ],
+    "answer": 1,
+    "explanation": "1998年9月，原浙江大学、杭州大学、浙江农业大学和浙江医科大学四校合并组建新浙江大学；北京大学、复旦大学和中山大学均由两校合并组建。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2224",
+    "sourceId": "2224",
+    "type": "single",
+    "stem": "下列四个国家中，淡水资源总量最少的是哪一个？",
+    "options": [
+      "巴西",
+      "俄罗斯",
+      "中国",
+      "美国"
+    ],
+    "answer": 2,
+    "explanation": "按多年平均径流总量计，世界水资源总量居前的国家依次为巴西、俄罗斯、美国、加拿大、印度尼西亚和中国，因此四个选项中我国淡水资源总量相对最少。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2249",
+    "sourceId": "2249",
+    "type": "single",
+    "stem": "我国的哪一个城市素有“日光之城”的美称？",
+    "options": [
+      "昆明",
+      "西宁",
+      "银川",
+      "拉萨"
+    ],
+    "answer": 3,
+    "explanation": "西藏拉萨海拔高、空气稀薄、晴天多云量少，年日照时数超过3000小时，太阳辐射强烈，素有“日光城”美称；昆明称“春城”，西宁称“夏都”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2262",
+    "sourceId": "2262",
+    "type": "single",
+    "stem": "曾将“为了健康，请大家不要过量吸烟”印作烟盒警示语的是下列哪个国家？",
+    "options": [
+      "日本",
+      "美国",
+      "英国",
+      "新加坡"
+    ],
+    "answer": 0,
+    "explanation": "日本自1972年起长期在烟盒上印制“为了健康，请注意不要吸食过量”这一措辞委婉的警示语，直至2005年后才按世卫组织公约改为更明确的健康危害警示。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2266",
+    "sourceId": "2266",
+    "type": "single",
+    "stem": "下列世界著名海港中，不属于亚洲的是哪一个？",
+    "options": [
+      "孟买",
+      "鹿特丹",
+      "加尔各答",
+      "大阪"
+    ],
+    "answer": 1,
+    "explanation": "鹿特丹位于荷兰莱茵河与马斯河入海口，是欧洲最大的港口；孟买、加尔各答位于印度，大阪位于日本，与我国上海同属亚洲著名海港。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2280",
+    "sourceId": "2280",
+    "type": "single",
+    "stem": "根据我国国家标准，一般而言含糖量不超过多少的葡萄酒称作干葡萄酒？",
+    "options": [
+      "12克/升（1.2%）",
+      "45克/升（4.5%）",
+      "4克/升（0.4%）",
+      "40克/升（4%）"
+    ],
+    "answer": 2,
+    "explanation": "按国家标准GB/T 15037-2006，干葡萄酒含糖量（以葡萄糖计）一般不超过4.0克/升（约0.4%）；12克/升以下为半干，45克/升以下为半甜，高于45克/升为甜葡萄酒。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "correct",
+      "field": "answer",
+      "before": "4%",
+      "after": "4克/升（0.4%）",
+      "reason": "原答案将4克/升（约0.4%）误写作4%（40克/升已属半甜葡萄酒范围）",
+      "basis": "国家标准《葡萄酒》（GB/T 15037-2006）",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "life_pedia-2302",
+    "sourceId": "2302",
+    "type": "single",
+    "stem": "下列哪个国家将“木帆船”作为国家标志绘制在国徽中心？",
+    "options": [
+      "埃及",
+      "伊朗",
+      "沙特阿拉伯",
+      "科威特"
+    ],
+    "answer": 3,
+    "explanation": "科威特国徽中心绘有一艘乘风破浪的传统阿拉伯独桅木帆船（布姆船），象征该国悠久的航海采珠与海上贸易传统；埃及为金鹰，沙特为双剑与棕榈树。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2316",
+    "sourceId": "2316",
+    "type": "single",
+    "stem": "下面哪种酸，人在品尝时不是酸味的？",
+    "options": [
+      "单宁酸",
+      "柠檬酸",
+      "苹果酸",
+      "醋酸"
+    ],
+    "answer": 0,
+    "explanation": "单宁酸又称鞣酸，广泛存在于浓茶、红葡萄酒和未熟柿子中，与口腔唾液蛋白结合产生明显涩味而非酸味；柠檬酸、苹果酸和醋酸均呈明显酸味。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2320",
+    "sourceId": "2320",
+    "type": "single",
+    "stem": "洗鱼后手上留有腥味，用下列哪种常见物品搓洗可以有效去除？",
+    "options": [
+      "清水",
+      "牙膏",
+      "白糖",
+      "食用油"
+    ],
+    "answer": 1,
+    "explanation": "牙膏含有表面活性剂、细微摩擦剂和薄荷芳香成分，能分解并清除残留在手上的鱼腥黏液和三甲胺等腥味物质；清水、白糖与食用油难以有效除腥。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2343",
+    "sourceId": "2343",
+    "type": "single",
+    "stem": "下列动物中，在非洲原野上自然分布且能够见到野生种群的是哪一种？",
+    "options": [
+      "大熊猫",
+      "袋鼠",
+      "狮子",
+      "北极熊"
+    ],
+    "answer": 2,
+    "explanation": "狮子是非洲热带草原原野的典型大型猫科动物；大熊猫为中国特有，袋鼠主要分布于大洋洲，北极熊栖息于北极圈，三者在非洲原野均无自然分布。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "correct",
+      "field": "answer",
+      "before": "狮子、熊猫、袋鼠、北极熊",
+      "after": "狮子（可在非洲原野见到，熊猫、袋鼠、北极熊无自然分布）",
+      "reason": "原答案将非洲草原典型动物狮子误列为非洲原野难以看到的动物，现改为考查四者中自然分布于非洲原野的动物",
+      "basis": "《世界动物地理学》及野生动物自然分布常识",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "life_pedia-2344",
+    "sourceId": "2344",
+    "type": "single",
+    "stem": "关于自然界中的兽类（哺乳动物）食性，下列说法正确的是哪一项？",
+    "options": [
+      "全部都是食肉动物",
+      "全部都是食草动物",
+      "仅以昆虫和果实为食",
+      "有些吃肉，有些不吃肉"
+    ],
+    "answer": 3,
+    "explanation": "兽类即哺乳动物，按食性可分为食肉动物（如虎、狼）、食草动物（如牛、羊、鹿）和杂食动物（如熊、猪），并非全部吃肉或全部吃草。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "兽类动物",
+      "after": "关于自然界中的兽类（哺乳动物）食性，下列说法正确的是哪一项？",
+      "reason": "原题干残缺不完整且不足5字，补全为清晰规范的单选题表述",
+      "basis": "哺乳动物食性基础常识与规范题干编写要求",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "life_pedia-2379",
+    "sourceId": "2379",
+    "type": "single",
+    "stem": "给儿童补充赖氨酸时，将其掺在下列哪种食品中更为合适？",
+    "options": [
+      "大米饭",
+      "鸡蛋羹",
+      "瘦牛肉",
+      "豆腐脑"
+    ],
+    "answer": 0,
+    "explanation": "大米等谷类食物的第一限制性氨基酸是赖氨酸，含量相对偏低；蛋类、肉类和豆制品本身富含赖氨酸，故在米饭中补充赖氨酸更能实现营养互补。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "给小孩补充赖氨酸将它搀在下列哪种食品中比较好？",
+      "after": "给儿童补充赖氨酸时，将其掺在下列哪种食品中更为合适？",
+      "reason": "原题干中“搀”为错别字，表示混入应写作“掺”",
+      "basis": "《现代汉语词典》（第7版）",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "life_pedia-2417",
+    "sourceId": "2417",
+    "type": "single",
+    "stem": "以下电话号码中，哪种按普通市话标准收费？",
+    "options": [
+      "110",
+      "114",
+      "119",
+      "120"
+    ],
+    "answer": 1,
+    "explanation": "114为电信查号及便民信息查询热线，通常按普通市话资费计收；110（报警）、119（火警）、120（医疗急救）均属公益紧急特服号码，免收通话费。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2447",
+    "sourceId": "2447",
+    "type": "single",
+    "stem": "下面哪种面料不宜使用碱性洗涤剂清洗？",
+    "options": [
+      "纯棉",
+      "亚麻",
+      "腈纶",
+      "锦纶"
+    ],
+    "answer": 2,
+    "explanation": "腈纶（聚丙烯腈纤维）耐酸性好但耐碱性差，接触碱性洗涤剂或高温碱液易发黄、变硬和受损，宜用中性洗涤剂；纯棉、亚麻和锦纶对弱碱耐受性均较好。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "answer",
+      "before": "晴纶",
+      "after": "腈纶",
+      "reason": "修正原答案纤维名称错别字“晴纶”为“腈纶”，并同步修正题干“那种”为“哪种”",
+      "basis": "《现代汉语词典》（第7版）及纺织材料常识",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "life_pedia-2495",
+    "sourceId": "2495",
+    "type": "single",
+    "stem": "根据我国现行规定，下列土地使用权出让项目中，法定最高出让年限最长的是哪一种？",
+    "options": [
+      "工业用地",
+      "商业用地",
+      "教育科技用地",
+      "居住用地"
+    ],
+    "answer": 3,
+    "explanation": "根据《城镇国有土地使用权出让和转让暂行条例》第十二条，居住用地出让最高年限为70年，工业与教育科技用地为50年，商业、旅游、娱乐用地为40年。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2512",
+    "sourceId": "2512",
+    "type": "single",
+    "stem": "下面哪一项不属于网球四大满贯赛事？",
+    "options": [
+      "德国公开赛",
+      "法国公开赛",
+      "美国公开赛",
+      "澳大利亚公开赛"
+    ],
+    "answer": 0,
+    "explanation": "国际网球四大满贯赛事包括澳大利亚网球公开赛、法国网球公开赛、温布尔登网球锦标赛和美国网球公开赛，德国公开赛不属于四大满贯赛事。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2541",
+    "sourceId": "2541",
+    "type": "single",
+    "stem": "下列哪一项不属于华表曾经具有的功能？",
+    "options": [
+      "指示道路方向",
+      "悬挂路灯",
+      "供百姓书写谏言",
+      "象征皇家威仪"
+    ],
+    "answer": 1,
+    "explanation": "华表源于上古设于交通要道用于指路和供民众书写谏言的“诽谤木”，后演变为宫殿陵墓前象征皇家威仪的石柱标志，历史上并未具备悬挂路灯的功能。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2566",
+    "sourceId": "2566",
+    "type": "single",
+    "stem": "我国最主要的天然森林资源集中分布在下列哪两大区域？",
+    "options": [
+      "西北、华北",
+      "华北、青藏",
+      "东北、西南",
+      "西北、江淮"
+    ],
+    "answer": 2,
+    "explanation": "我国三大林区中，东北林区（大小兴安岭和长白山）与西南林区（横断山区等）是最主要的天然林区，林木蓄积量占比最高；西北和华北气候偏干，森林覆盖率较低。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-258",
+    "sourceId": "258",
+    "type": "single",
+    "stem": "以下哪种传统名菜属于湖南风味（湘菜）？",
+    "options": [
+      "麻婆豆腐",
+      "西湖醋鱼",
+      "糖醋鲤鱼",
+      "东安子鸡"
+    ],
+    "answer": 3,
+    "explanation": "东安子鸡又称东安鸡，发源于湖南永州东安县，色泽鲜亮、酸辣鲜嫩，是湘菜代表名菜；麻婆豆腐属川菜，西湖醋鱼属浙菜，糖醋鲤鱼属鲁菜。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2585",
+    "sourceId": "2585",
+    "type": "single",
+    "stem": "现代农业的“三色革命”（三色农业）不包括下面的哪种颜色？",
+    "options": [
+      "黄色",
+      "绿色",
+      "白色",
+      "蓝色"
+    ],
+    "answer": 0,
+    "explanation": "现代“三色农业”指以水土种植为基础的绿色农业、以微生物工程为核心的白色农业和以海洋水产开发为主的蓝色农业，不包括黄色农业。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2611",
+    "sourceId": "2611",
+    "type": "single",
+    "stem": "按照大脑左右半球功能偏侧化规律，下列活动中主要由右脑主导的是哪一项？",
+    "options": [
+      "数学运算",
+      "唱歌",
+      "逻辑推理",
+      "语法分析"
+    ],
+    "answer": 1,
+    "explanation": "对大多数人而言，大脑左半球主要负责语言、语法分析、数学运算和逻辑推理等抽象思维；右半球则偏重音乐旋律、唱歌、绘画和空间形象思维。",
+    "lawVerified": false,
+    "revision": null
+  }
+]

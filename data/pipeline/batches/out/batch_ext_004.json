@@ -1,0 +1,434 @@
+[
+  {
+    "id": "history_culture-666",
+    "sourceId": "666",
+    "type": "single",
+    "stem": "我国古代五音（宫、商、角、徵、羽）依次相当于现行简谱上的哪五个音？",
+    "options": [
+      "1、2、3、5、6",
+      "1、2、3、4、5",
+      "1、2、4、5、6",
+      "2、3、5、6、7"
+    ],
+    "answer": 0,
+    "explanation": "中国古代五声音阶中的宫、商、角、徵、羽，依次对应现代简谱的1（do）、2（re）、3（mi）、5（sol）、6（la），不含简谱中的4（fa）和7（si）。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "古代五音——宫、商、角、徵、羽，相当于现行简谱上的",
+      "after": "我国古代五音（宫、商、角、徵、羽）依次相当于现行简谱上的哪五个音？",
+      "reason": "去除原题干中的破折号分隔符，并补全为规范完整的单选题问法",
+      "basis": "《中国音乐史》五声调式常识与题库规范",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-2013",
+    "sourceId": "2013",
+    "type": "single",
+    "stem": "下列哪一个人物不是莎士比亚剧作中的人物？",
+    "options": [
+      "夏洛克",
+      "梅非斯特",
+      "奥赛罗",
+      "麦克白"
+    ],
+    "answer": 1,
+    "explanation": "梅非斯特（又译梅菲斯特）是德国作家歌德名著《浮士德》中的魔鬼形象。夏洛克出自莎士比亚喜剧《威尼斯商人》，奥赛罗与麦克白分别出自莎士比亚悲剧《奥赛罗》《麦克白》。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3641",
+    "sourceId": "3641",
+    "type": "single",
+    "stem": "下列哪位画家不属于印象派画家？",
+    "options": [
+      "莫奈",
+      "雷诺阿",
+      "毕加索",
+      "德加"
+    ],
+    "answer": 2,
+    "explanation": "毕加索是西班牙现代艺术大师，立体派绘画的主要创始人。莫奈、雷诺阿与德加均为19世纪法国印象派代表画家，其中莫奈的《日出·印象》直接赋予了印象派之名。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-646",
+    "sourceId": "646",
+    "type": "single",
+    "stem": "从人物所处的朝代角度看，下列与其余三项不同的是？",
+    "options": [
+      "欧阳修",
+      "苏轼",
+      "王安石",
+      "韩愈"
+    ],
+    "answer": 3,
+    "explanation": "四人均位列“唐宋八大家”，但韩愈生活于唐代中后期，是古文运动的倡导者；欧阳修、苏轼和王安石均生活于北宋时期，因此从所处朝代来看韩愈与其余三项不同。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1024",
+    "sourceId": "1024",
+    "type": "single",
+    "stem": "下列哪位作家不是法国人？",
+    "options": [
+      "海涅",
+      "巴尔扎克",
+      "雨果",
+      "莫泊桑"
+    ],
+    "answer": 0,
+    "explanation": "海因里希·海涅是19世纪德国著名浪漫主义诗人、政论家，代表作有《德国，一个冬天的童话》。巴尔扎克、雨果和莫泊桑均为19世纪法国著名文学家。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1083",
+    "sourceId": "1083",
+    "type": "single",
+    "stem": "下列建筑的风格不属于伊斯兰艺术的是？",
+    "options": [
+      "泰姬陵",
+      "圣索菲亚大教堂",
+      "阿尔罕布拉宫",
+      "圆顶清真寺"
+    ],
+    "answer": 1,
+    "explanation": "圣索菲亚大教堂位于土耳其伊斯坦布尔，始建于公元6世纪东罗马帝国时期，是拜占庭建筑艺术的杰出代表。泰姬陵、阿尔罕布拉宫和圆顶清真寺均属典型伊斯兰建筑风格。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1250",
+    "sourceId": "1250",
+    "type": "single",
+    "stem": "下列典故中，不是发生在“赤壁之战”前后的是？",
+    "options": [
+      "群英会",
+      "草船借箭",
+      "空城计",
+      "苦肉计"
+    ],
+    "answer": 2,
+    "explanation": "“空城计”出自《三国演义》第九十五回，发生在诸葛亮北伐失街亭之后。“群英会”指周瑜宴请蒋干施反间计，与草船借箭、苦肉计均发生在赤壁之战前夕。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "correct",
+      "field": "answer",
+      "before": "群英会",
+      "after": "空城计",
+      "reason": "原题答案有误，“群英会”出自《三国演义》第四十五回，正是赤壁之战前夕周瑜设宴诓骗蒋干的典故，故更正为发生于蜀汉北伐时期的“空城计”",
+      "basis": "《三国演义》第四十五回、第九十五回",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-126",
+    "sourceId": "126",
+    "type": "single",
+    "stem": "中国有不少传统双字复姓，请问以下哪一项不是中国传统复姓？",
+    "options": [
+      "欧阳",
+      "上官",
+      "诸葛",
+      "三台"
+    ],
+    "answer": 3,
+    "explanation": "欧阳、上官、诸葛均为收录于《百家姓》的中国传统双字复姓。三台多指古代星宿名、官署名或四川三台县等地名，并非我国传统双字复姓。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1371",
+    "sourceId": "1371",
+    "type": "single",
+    "stem": "我国古代“九流十家”中，以下哪一家不属于“十家”？",
+    "options": [
+      "文学家",
+      "小说家",
+      "阴阳家",
+      "纵横家"
+    ],
+    "answer": 0,
+    "explanation": "据《汉书·艺文志》记载，先秦诸子“九流”指儒、道、阴阳、法、名、墨、纵横、杂、农九家，加上小说家合称“十家”，其中并不包括“文学家”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1545",
+    "sourceId": "1545",
+    "type": "single",
+    "stem": "下列人物中，哪一个是古罗马神话中的神？",
+    "options": [
+      "宙斯",
+      "朱庇特",
+      "雅典娜",
+      "波塞冬"
+    ],
+    "answer": 1,
+    "explanation": "朱庇特是古罗马神话中的主神与雷电之神，对应古希腊神话中的宙斯。宙斯、雅典娜（罗马称密涅瓦）和波塞冬（罗马称涅普顿）均为古希腊神话中的神祇。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1757",
+    "sourceId": "1757",
+    "type": "single",
+    "stem": "下列姓氏的读音标注错误的是？",
+    "options": [
+      "区（欧）",
+      "任（人）",
+      "华（滑）",
+      "仇（求）"
+    ],
+    "answer": 2,
+    "explanation": "“华”作姓氏时读作“huà”（同“化”），如东汉名医华佗、数学家华罗庚，不读“huá”（滑）。其余三项作姓氏时分别读作“ōu”（欧）、“rén”（人）、“qiú”（求），均正确。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-1800",
+    "sourceId": "1800",
+    "type": "single",
+    "stem": "下列世界著名文学家中，不属于著名诗人的是？",
+    "options": [
+      "普希金",
+      "拜伦",
+      "雪莱",
+      "罗曼·罗兰"
+    ],
+    "answer": 3,
+    "explanation": "罗曼·罗兰是法国著名小说家、传记作家和社会活动家，以长篇小说《约翰·克里斯朵夫》和《名人传》享誉世界，并非诗人。普希金、拜伦、雪莱均为欧洲著名诗人。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-244",
+    "sourceId": "244",
+    "type": "single",
+    "stem": "我国传统节日清明节有多种别称，下列哪一种不是对清明节的称呼？",
+    "options": [
+      "寒食节",
+      "踏青节",
+      "行清节",
+      "祭祖节"
+    ],
+    "answer": 0,
+    "explanation": "清明节又称踏青节、行清节、三月节、祭祖节等。寒食节在清明节前一至二日，原为纪念介子推而设的独立节日，虽后来习俗与清明相融，但并非清明节本身的别称。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-2808",
+    "sourceId": "2808",
+    "type": "single",
+    "stem": "下列哪座山是中国佛教四大名山之一？",
+    "options": [
+      "武当山",
+      "峨眉山",
+      "龙虎山",
+      "青城山"
+    ],
+    "answer": 1,
+    "explanation": "中国佛教四大名山为山西五台山、浙江普陀山、四川峨眉山和安徽九华山。武当山、龙虎山和青城山则与安徽齐云山并称中国道教四大名山。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "answer",
+      "before": "峨嵋山",
+      "after": "峨眉山",
+      "reason": "将旧体异形地名“峨嵋山”规范为现行标准地名“峨眉山”",
+      "basis": "《中华人民共和国行政区划简册》及国家标准地名规范",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-3331",
+    "sourceId": "3331",
+    "type": "single",
+    "stem": "以下哪位是古希腊著名的医学家？",
+    "options": [
+      "阿基米德",
+      "亚里士多德",
+      "希波克拉底",
+      "希罗多德"
+    ],
+    "answer": 2,
+    "explanation": "希波克拉底是古希腊著名医学家，被西方尊为“医学之父”，《希波克拉底誓言》影响至今。阿基米德是数学家与物理学家，亚里士多德是哲学家，希罗多德是历史学家。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3510",
+    "sourceId": "3510",
+    "type": "single",
+    "stem": "成语“趋之若鹜”中的“鹜”是指哪一种动物？",
+    "options": [
+      "大雁",
+      "乌鸦",
+      "老鹰",
+      "野鸭"
+    ],
+    "answer": 3,
+    "explanation": "“趋之若鹜”比喻许多人争相追逐不好的事物，其中“鹜”指野鸭（鸭子）。王勃《滕王阁序》中“落霞与孤鹜齐飞”的“鹜”同样指野鸭。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3524",
+    "sourceId": "3524",
+    "type": "single",
+    "stem": "以下哪个成语典故是关于西汉匡衡的？",
+    "options": [
+      "凿壁偷光",
+      "囊萤映雪",
+      "悬梁刺股",
+      "韦编三绝"
+    ],
+    "answer": 0,
+    "explanation": "“凿壁偷光”出自《西京杂记》，讲述西汉匡衡幼年家贫，凿穿墙壁借邻家灯光刻苦读书的故事。囊萤映雪指车胤与孙康，悬梁刺股指孙敬与苏秦，韦编三绝指孔子。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3546",
+    "sourceId": "3546",
+    "type": "single",
+    "stem": "在以下少数民族中，通常不与汉族固定在同一天过春节的是？",
+    "options": [
+      "满族",
+      "藏族",
+      "壮族",
+      "朝鲜族"
+    ],
+    "answer": 1,
+    "explanation": "满族、壮族、朝鲜族等少数民族均按农历正月初一与汉族同日欢度春节。藏族则按传统藏历欢度藏历新年，因藏历与农历置闰规则不同，多数年份并不与汉族春节同日。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3551",
+    "sourceId": "3551",
+    "type": "single",
+    "stem": "“终南捷径”的典故中，主人公卢藏用通过下面哪种方法做了官？",
+    "options": [
+      "科举",
+      "军功",
+      "隐居",
+      "联姻"
+    ],
+    "answer": 2,
+    "explanation": "“终南捷径”出自《新唐书·卢藏用传》。唐代卢藏用为求仕进，故意隐居于距长安极近的终南山，借隐士清名博取声望而被朝廷征召入仕，后比喻求官或成名的便捷门路。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-3777",
+    "sourceId": "3777",
+    "type": "single",
+    "stem": "“十面埋伏”的典故发生在下面哪个历史时期？",
+    "options": [
+      "春秋战国",
+      "三国鼎立",
+      "两晋南北朝",
+      "楚汉相争"
+    ],
+    "answer": 3,
+    "explanation": "“十面埋伏”源于公元前202年楚汉相争时期的垓下之战。汉军主将韩信布下层层伏兵，将楚霸王项羽重重包围，最终迫使项羽突围失败、自刎乌江。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4109",
+    "sourceId": "4109",
+    "type": "single",
+    "stem": "泼水节是我国下列哪个少数民族的传统节日？",
+    "options": [
+      "傣族",
+      "蒙古族",
+      "彝族",
+      "苗族"
+    ],
+    "answer": 0,
+    "explanation": "泼水节是傣族、德昂族等民族的新年传统节日，其中以云南傣族泼水节最为著名。蒙古族代表节日为那达慕大会，彝族为火把节，苗族为苗年、芦笙节等。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-4125",
+    "sourceId": "4125",
+    "type": "single",
+    "stem": "现代五项运动由五个比赛项目组成，下列哪一项不属于现代五项运动？",
+    "options": [
+      "击剑",
+      "拳击",
+      "游泳",
+      "射击"
+    ],
+    "answer": 1,
+    "explanation": "现代五项运动由顾拜旦创立，传统项目为击剑、游泳、马术、射击与越野跑（2024年巴黎奥运会后障碍赛逐步取代马术），其中从未包含拳击项目。",
+    "lawVerified": false,
+    "revision": {
+      "kind": "wording",
+      "field": "stem",
+      "before": "“现代五项运动”中包不包括拳击？",
+      "after": "现代五项运动由五个比赛项目组成，下列哪一项不属于现代五项运动？",
+      "reason": "原题为是非问句，为适配单选题四选一形式，将题干改写为规范单选问法并保留核心考点",
+      "basis": "国际现代五项联盟（UIPM）竞赛规则",
+      "basisUrl": null
+    }
+  },
+  {
+    "id": "history_culture-641",
+    "sourceId": "641",
+    "type": "single",
+    "stem": "请将下列诗句补充完整：“去年今日此门中，人面桃花相映红。人面不知何处是，桃花依旧（  ）。”",
+    "options": [
+      "映春风",
+      "醉春风",
+      "笑春风",
+      "舞春风"
+    ],
+    "answer": 2,
+    "explanation": "诗句出自唐代诗人崔护的七言绝句《题都城南庄》，全诗为“去年今日此门中，人面桃花相映红。人面不知何处是，桃花依旧笑春风”，抒发了物是人非之感。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-683",
+    "sourceId": "683",
+    "type": "single",
+    "stem": "以下哪一族群不属于古代日耳曼民族？",
+    "options": [
+      "法兰克人",
+      "哥特人",
+      "汪达尔人",
+      "希洛人"
+    ],
+    "answer": 3,
+    "explanation": "希洛人是古希腊斯巴达城邦的国有奴隶，属于古希腊社会阶层而非日耳曼民族。法兰克人、哥特人和汪达尔人均为罗马帝国后期迁徙并建立王国的古代日耳曼部落。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "history_culture-783",
+    "sourceId": "783",
+    "type": "single",
+    "stem": "在我国以文字工作为主的职业中，下列哪一个设有法定的全国性行业节日？",
+    "options": [
+      "记者",
+      "作家",
+      "编辑",
+      "翻译"
+    ],
+    "answer": 0,
+    "explanation": "2000年国务院批复同意将每年11月8日定为“中国记者节”，记者节是与护士节、教师节、医师节等并列的我国全国性行业节日，作家、编辑和翻译暂无对应全国性行业节日。",
+    "lawVerified": false,
+    "revision": null
+  }
+]

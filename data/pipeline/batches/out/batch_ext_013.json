@@ -1,0 +1,402 @@
+[
+  {
+    "id": "life_pedia-1476",
+    "sourceId": "1476",
+    "type": "single",
+    "stem": "下列哪个城市横跨欧、亚两洲？",
+    "options": [
+      "安卡拉",
+      "伊斯坦布尔",
+      "雅典",
+      "莫斯科"
+    ],
+    "answer": 1,
+    "explanation": "伊斯坦布尔位于土耳其西北部，被博斯普鲁斯海峡分为欧洲部分和亚洲部分，是世界著名的跨洲名城；安卡拉位于亚洲，雅典和莫斯科位于欧洲。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1478",
+    "sourceId": "1478",
+    "type": "single",
+    "stem": "以下哪种食品不适于小儿冬季补益？",
+    "options": [
+      "山药",
+      "红枣",
+      "何首乌",
+      "核桃"
+    ],
+    "answer": 2,
+    "explanation": "何首乌属于滋补类中药材，且存在一定肝损伤风险，不适于小儿常规冬季食补；山药、红枣、核桃性质温和，适量食用适合小儿冬季日常营养调理。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1523",
+    "sourceId": "1523",
+    "type": "single",
+    "stem": "“三北”防护林体系不包括下列哪个省区？",
+    "options": [
+      "河南",
+      "山西",
+      "宁夏",
+      "辽宁"
+    ],
+    "answer": 0,
+    "explanation": "“三北”防护林工程跨西北、华北、东北三大区域，覆盖陕、甘、宁、青、新、晋、冀、京、津、蒙、辽、吉、黑共13个省区市，不包括河南省。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1542",
+    "sourceId": "1542",
+    "type": "single",
+    "stem": "以下哪种动物是软体动物？",
+    "options": [
+      "蚯蚓",
+      "水蛭",
+      "海星",
+      "蜗牛"
+    ],
+    "answer": 3,
+    "explanation": "蜗牛身体柔软、具外套膜和螺旋形贝壳，属于软体动物门腹足纲；蚯蚓和水蛭属于环节动物，海星属于棘皮动物。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1559",
+    "sourceId": "1559",
+    "type": "single",
+    "stem": "下列人种的分布中，纯属人口迁移造成的是哪一项？",
+    "options": [
+      "美洲黑色人种",
+      "非洲黑色人种",
+      "亚洲黄色人种",
+      "欧洲白色人种"
+    ],
+    "answer": 0,
+    "explanation": "美洲原住民为黄色人种印第安人，美洲黑色人种主要是16至19世纪殖民扩张与“三角贸易”期间从非洲大规模迁入形成的；其余三项均为原生分布。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-156",
+    "sourceId": "156",
+    "type": "single",
+    "stem": "预防颈椎病，下列哪种方法是错误的？",
+    "options": [
+      "选择高度适中的枕头",
+      "长期睡过软的床",
+      "避免长时间低头伏案",
+      "定时适度活动颈肩部"
+    ],
+    "answer": 1,
+    "explanation": "过软的床垫缺乏足够支撑力，容易使脊柱和颈椎偏离正常生理曲度，加重肌肉劳损，不利于预防颈椎病；选用合适枕头、减少低头和活动颈肩均有预防作用。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1591",
+    "sourceId": "1591",
+    "type": "single",
+    "stem": "下面哪种动物在生物学上真正属于“鱼”？",
+    "options": [
+      "鲸鱼",
+      "娃娃鱼",
+      "乌鱼",
+      "甲鱼"
+    ],
+    "answer": 2,
+    "explanation": "乌鱼学名乌鳢，俗称黑鱼，用鳃呼吸、靠鳍游动，属于硬骨鱼纲，是真正的鱼类；鲸鱼是哺乳动物，娃娃鱼是两栖动物，甲鱼是爬行动物。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1615",
+    "sourceId": "1615",
+    "type": "single",
+    "stem": "纺织用的纱线粗细常用“支”来表示，下列四种棉纱中最细的是哪一种？",
+    "options": [
+      "10支",
+      "16支",
+      "21支",
+      "32支"
+    ],
+    "answer": 3,
+    "explanation": "棉纱的英制支数指单位重量纱线所含规定长度的倍数，支数越高说明同等重量拉出的纱线越长、单根纱线越细，因此32支比21支、16支、10支更细。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1625",
+    "sourceId": "1625",
+    "type": "single",
+    "stem": "兴凯湖是哪两个国家共有的界湖？",
+    "options": [
+      "中国和俄罗斯",
+      "中国和蒙古",
+      "中国和朝鲜",
+      "中国和哈萨克斯坦"
+    ],
+    "answer": 0,
+    "explanation": "兴凯湖位于黑龙江省东南部与俄罗斯滨海边疆区交界处，是中俄两国共有的大型淡水界湖，也是东北地区最大的湖泊。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1647",
+    "sourceId": "1647",
+    "type": "single",
+    "stem": "广西简称为“桂”与下列哪一项有关？",
+    "options": [
+      "山脉",
+      "特产",
+      "湖泊",
+      "民族"
+    ],
+    "answer": 1,
+    "explanation": "广西简称“桂”，源于历史上的桂林郡与桂州；“桂林”之名正因当地气候湿热、盛产桂树这一地域特产而来，故广西简称与特产密切相关。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1696",
+    "sourceId": "1696",
+    "type": "single",
+    "stem": "周长相等的等边三角形、正方形、正六边形和圆形中，哪一个的面积最大？",
+    "options": [
+      "等边三角形",
+      "正方形",
+      "圆形",
+      "正六边形"
+    ],
+    "answer": 2,
+    "explanation": "根据几何学的等周定理，周长相等的所有平面封闭图形中，圆形的面积最大；正多边形边数越多，面积越接近同周长的圆，故等边三角形面积最小。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1701",
+    "sourceId": "1701",
+    "type": "single",
+    "stem": "油桶着火时，我们不能采用下列哪种方式扑救？",
+    "options": [
+      "用沙土覆盖",
+      "用干粉灭火器",
+      "用泡沫灭火器",
+      "用水浇灭"
+    ],
+    "answer": 3,
+    "explanation": "油类密度小于水且不溶于水，用水扑救会使燃烧的油浮在水面四处流淌，导致火势迅速扩大；应使用泡沫、干粉灭火器或沙土覆盖隔绝空气灭火。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-171",
+    "sourceId": "171",
+    "type": "single",
+    "stem": "下面的通讯社哪个属于美国？",
+    "options": [
+      "美联社",
+      "路透社",
+      "法新社",
+      "塔斯社"
+    ],
+    "answer": 0,
+    "explanation": "美联社（美国联合通讯社）总部设于纽约，是美国最大的通讯社；路透社源于英国，法新社属于法国，塔斯社属于俄罗斯。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1736",
+    "sourceId": "1736",
+    "type": "single",
+    "stem": "以下哪一个故事属于“弄假成真”？",
+    "options": [
+      "草船借箭",
+      "孙权嫁妹",
+      "三顾茅庐",
+      "单刀赴会"
+    ],
+    "answer": 1,
+    "explanation": "《三国演义》中周瑜献计让孙权假意将妹妹许配刘备以赚其入吴讨还荆州，不料诸葛亮将计就计，最终促成婚事，使孙权弄假成真、“赔了夫人又折兵”。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1746",
+    "sourceId": "1746",
+    "type": "single",
+    "stem": "原始人类在制造独木舟时，除了用石器砍削，还常用下列哪种办法掏空树干？",
+    "options": [
+      "水浸",
+      "风化",
+      "火烧",
+      "铁凿"
+    ],
+    "answer": 2,
+    "explanation": "原始社会尚未出现铁器，先民制造独木舟时先用火烧使树干内部炭化松脆，再用石斧、石锛刮去炭层，反复操作掏空舟体，跨湖桥独木舟即留有火烧痕迹。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1749",
+    "sourceId": "1749",
+    "type": "single",
+    "stem": "桂林山水素有“四绝”之称，下列哪一项不属于“桂林四绝”？",
+    "options": [
+      "簪山",
+      "带水",
+      "幽洞",
+      "云海"
+    ],
+    "answer": 3,
+    "explanation": "“桂林四绝”指簪山、带水、幽洞、奇石，亦称“山青、水秀、洞奇、石美”，出自韩愈“江作青罗带，山如碧玉簪”之句；云海属于黄山四绝之一。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1761",
+    "sourceId": "1761",
+    "type": "single",
+    "stem": "正常成年人体内，下列哪一项具有主要造血功能？",
+    "options": [
+      "红骨髓",
+      "黄骨髓",
+      "甲状腺",
+      "胰腺"
+    ],
+    "answer": 0,
+    "explanation": "红骨髓富含造血干细胞，是正常成年人生成红细胞、白细胞和血小板的主要造血场所；黄骨髓主要为脂肪组织，通常不造血，甲状腺和胰腺属内分泌或消化腺。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1770",
+    "sourceId": "1770",
+    "type": "single",
+    "stem": "下列四个罗马数字中，数值最大的是哪一个？",
+    "options": [
+      "Ⅳ",
+      "Ⅵ",
+      "Ⅴ",
+      "Ⅲ"
+    ],
+    "answer": 1,
+    "explanation": "罗马数字计数规则为小数在大数左侧表示相减、在右侧表示相加：Ⅲ代表3，Ⅳ代表4，Ⅴ代表5，Ⅵ代表6，因此数值最大的是Ⅵ。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1782",
+    "sourceId": "1782",
+    "type": "single",
+    "stem": "下列各大洲中，土地资源开发潜力最大的是哪一个？",
+    "options": [
+      "亚洲",
+      "欧洲",
+      "南美洲",
+      "大洋洲"
+    ],
+    "answer": 2,
+    "explanation": "南美洲地广人稀，拥有广袤平原与热带草原，水热条件优越，未开垦土地比重高，土地开发潜力最大；亚欧开发程度高，大洋洲内陆大面积干旱。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1815",
+    "sourceId": "1815",
+    "type": "single",
+    "stem": "下面四种珍珠中，哪一种最为珍贵？",
+    "options": [
+      "养殖淡水珠",
+      "养殖海水珠",
+      "天然淡水珠",
+      "天然海水珠"
+    ],
+    "answer": 3,
+    "explanation": "天然海水珠由野生海蚌在自然环境中历经漫长岁月孕育而成，光泽温润、珠层致密且产量极其稀少，因此在四类珍珠中最为珍贵。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1837",
+    "sourceId": "1837",
+    "type": "single",
+    "stem": "以下哪种物质属于矿物？",
+    "options": [
+      "玛瑙",
+      "琥珀",
+      "珍珠",
+      "珊瑚"
+    ],
+    "answer": 0,
+    "explanation": "玛瑙主要成分为隐晶质二氧化硅，是由地质作用形成的天然无机矿物类玉髓；琥珀、珍珠、珊瑚均由生物作用形成，属于有机宝石而非矿物。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-1850",
+    "sourceId": "1850",
+    "type": "single",
+    "stem": "在经典比率智商测算公式 IQ = MA / CA × 100 中，MA 代表什么？",
+    "options": [
+      "儿童的实足年龄",
+      "儿童的智力年龄",
+      "同龄人的平均智商",
+      "测验的标准分数"
+    ],
+    "answer": 1,
+    "explanation": "比率智商公式中，MA 为 Mental Age 的缩写，代表被测儿童的智力年龄（心理年龄）；CA 为 Chronological Age，代表实足年龄（生理年龄）。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-190",
+    "sourceId": "190",
+    "type": "single",
+    "stem": "我国最著名的热水湖位于下列哪一处？",
+    "options": [
+      "西藏纳木错",
+      "青海湖",
+      "西藏羊八井",
+      "云南洱海"
+    ],
+    "answer": 2,
+    "explanation": "西藏羊八井地处念青唐古拉山南麓地热活动带，拥有我国最著名的高温热水湖和大型地热田，并建有我国第一座大型地热发电站；其余三湖均为普通冷水湖。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2038",
+    "sourceId": "2038",
+    "type": "single",
+    "stem": "下列常见服装面料中，弹性好、抗皱且最挺括的是哪一种？",
+    "options": [
+      "纯棉织品",
+      "亚麻织品",
+      "真丝织品",
+      "涤纶织品"
+    ],
+    "answer": 3,
+    "explanation": "涤纶即聚酯纤维，弹性回复率高、抗皱保形性强，制成衣物挺括不易变形；纯棉、亚麻、真丝等天然纤维面料虽然透气亲肤，但均较易起皱。",
+    "lawVerified": false,
+    "revision": null
+  },
+  {
+    "id": "life_pedia-2045",
+    "sourceId": "2045",
+    "type": "single",
+    "stem": "用下列哪种锅炒菜，对人体健康相对更有益？",
+    "options": [
+      "铁锅",
+      "铝锅",
+      "铜锅",
+      "铅锡合金锅"
+    ],
+    "answer": 0,
+    "explanation": "传统铁锅不含化学涂层和重金属有害成分，高温烹调相对安全稳定；铝锅遇酸碱易溶出铝离子，铜锅易生铜绿，铅锡锅更存在重金属析出风险。",
+    "lawVerified": false,
+    "revision": null
+  }
+]
