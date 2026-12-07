@@ -119,6 +119,21 @@ function formatRevisionDate(iso: string): string {
   return `${year}-${month}-${day}`;
 }
 
+function pickLatestRevision(
+  revisions: readonly QuestionRevision[],
+): QuestionRevision | null {
+  if (revisions.length === 0) {
+    return null;
+  }
+  for (let i = revisions.length - 1; i >= 0; i -= 1) {
+    const rev = revisions[i]!;
+    if (rev.kind !== 'verified') {
+      return rev;
+    }
+  }
+  return revisions[revisions.length - 1] ?? null;
+}
+
 interface FullRevisionDialogProps {
   readonly open: boolean;
   readonly stem: string;
@@ -279,6 +294,8 @@ export function QuizPage() {
   const startedAtRef = useRef<number>(Date.now());
   const pendingSavesRef = useRef<Promise<unknown>[]>([]);
   const dueAtByIdRef = useRef<Map<string, string>>(new Map());
+  const answeredIdsRef = useRef<Set<string>>(new Set());
+  const advancedFromIndexRef = useRef<number>(-1);
 
   useEffect(() => {
     void import('@changshi/shared/fsrs').then((mod) => mod.getFsrsScheduler());
@@ -297,6 +314,8 @@ export function QuizPage() {
     startedAtRef.current = Date.now();
     pendingSavesRef.current = [];
     dueAtByIdRef.current = new Map();
+    answeredIdsRef.current = new Set();
+    advancedFromIndexRef.current = -1;
   }, [sessionKey]);
 
   const booksById = useMemo(() => {
@@ -334,7 +353,7 @@ export function QuizPage() {
     progressLoading ||
     isSyncing ||
     (Boolean(bookId) && scopedBookQuery.isLoading) ||
-    (!hasAvailableQuestions && books.length > 0 && !booksError);
+    (!bookId && !hasAvailableQuestions && books.length > 0 && !booksError);
 
   useEffect(() => {
     if (initializedKey === sessionKey) {
@@ -373,7 +392,11 @@ export function QuizPage() {
       startedAtRef.current = Date.now();
       return;
     }
-    if (hasAvailableQuestions || (!booksLoading && books.length === 0)) {
+    if (
+      hasAvailableQuestions ||
+      (!booksLoading && books.length === 0) ||
+      (Boolean(bookId) && !scopedBookQuery.isLoading && !scopedBookQuery.isError)
+    ) {
       setSessionQuestionIds([]);
       setInitializedKey(sessionKey);
     }
@@ -385,6 +408,8 @@ export function QuizPage() {
     bookId,
     mode,
     scopedBookQuery.questions,
+    scopedBookQuery.isLoading,
+    scopedBookQuery.isError,
     hasAvailableQuestions,
     booksLoading,
     books.length,
@@ -416,13 +441,24 @@ export function QuizPage() {
   const currentOptions = currentQuestion
     ? getQuestionOptions(currentQuestion)
     : null;
-  const latestRevision =
-    currentQuestion && currentQuestion.revisions.length > 0
-      ? currentQuestion.revisions[0]!
-      : null;
+  const latestRevision = currentQuestion
+    ? pickLatestRevision(currentQuestion.revisions)
+    : null;
   const showWrongRevisionDiff = Boolean(
     currentAnswer && !currentAnswer.isCorrect && latestRevision,
   );
+
+  const { refetch: refetchScopedBook } = scopedBookQuery;
+
+  const handleRetry = useCallback(() => {
+    setInitializedKey(null);
+    answeredIdsRef.current = new Set();
+    advancedFromIndexRef.current = -1;
+    void refreshBooks();
+    if (bookId) {
+      void refetchScopedBook();
+    }
+  }, [bookId, refetchScopedBook, refreshBooks]);
 
   const handleExit = useCallback(() => {
     if (location.key !== 'default' && window.history.length > 1) {
@@ -441,9 +477,10 @@ export function QuizPage() {
         readonly selectedBool?: boolean;
       },
     ) => {
-      if (answersById[question.id]) {
+      if (answeredIdsRef.current.has(question.id) || answersById[question.id]) {
         return;
       }
+      answeredIdsRef.current.add(question.id);
 
       const rating: ReviewRating = isCorrect ? 3 : 1;
       const answeredAtMs = Date.now();
@@ -493,13 +530,20 @@ export function QuizPage() {
   );
 
   const handleAdvance = useCallback(async () => {
-    if (!currentQuestion || !currentAnswer || isFinishing) {
+    if (
+      !currentQuestion ||
+      !currentAnswer ||
+      isFinishing ||
+      advancedFromIndexRef.current >= currentIndex
+    ) {
       return;
     }
 
+    advancedFromIndexRef.current = currentIndex;
+
     const isLastQuestion = currentIndex >= sessionQuestions.length - 1;
     if (!isLastQuestion) {
-      setCurrentIndex((prev) => prev + 1);
+      setCurrentIndex(currentIndex + 1);
       setRevealedRecall(false);
       setRevisionDialogOpen(false);
       return;
@@ -620,7 +664,10 @@ export function QuizPage() {
     );
   }
 
-  if (booksError && sessionQuestions.length === 0) {
+  if (
+    (booksError || (Boolean(bookId) && scopedBookQuery.isError)) &&
+    sessionQuestions.length === 0
+  ) {
     return (
       <div className="quiz-page">
         <header className="quiz-topbar">
@@ -634,13 +681,21 @@ export function QuizPage() {
           </button>
         </header>
         <section className="shell-card quiz-state-card">
-          <h2>题目加载失败</h2>
-          <p>未能连接到题库服务，请检查网络后重试。</p>
+          <h2>
+            {bookId && !booksError
+              ? '未找到该题册或题目加载失败'
+              : '题目加载失败'}
+          </h2>
+          <p>
+            {bookId && !booksError
+              ? '该题册不存在、尚未离线缓存，或当前网络不可用，请重试或返回首页切换题册。'
+              : '未能连接到题库服务，请检查网络后重试。'}
+          </p>
           <div className="link-list">
             <button
               type="button"
               className="link-pill link-pill--primary"
-              onClick={() => void refreshBooks()}
+              onClick={handleRetry}
             >
               重新加载
             </button>
@@ -687,6 +742,14 @@ export function QuizPage() {
                 onClick={() => void navigate('/quiz')}
               >
                 直接刷 10 题
+              </button>
+            ) : bookId ? (
+              <button
+                type="button"
+                className="link-pill link-pill--primary"
+                onClick={handleRetry}
+              >
+                重新加载
               </button>
             ) : null}
             <button
