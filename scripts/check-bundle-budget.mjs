@@ -18,19 +18,37 @@ const ZOD_RUNTIME_SIGNATURES = [
 ];
 
 function extractEntryScriptPaths(html) {
+  const entryPaths = new Set();
+
   const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
-  const entryPaths = [];
   for (const tag of scriptTags) {
-    if (!/\btype\s*=\s*["']module["']/i.test(tag)) {
+    if (!/\btype\s*=\s*(?:["']module["']|module\b)/i.test(tag)) {
       continue;
     }
     const srcMatch = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
     const src = srcMatch?.[1];
     if (src && src.startsWith('/assets/') && src.endsWith('.js')) {
-      entryPaths.push(src);
+      entryPaths.add(src);
     }
   }
-  return entryPaths;
+
+  const linkTags = html.match(/<link\b[^>]*>/gi) ?? [];
+  for (const tag of linkTags) {
+    if (
+      !/\brel\s*=\s*(?:["'][^"']*\bmodulepreload\b[^"']*["']|modulepreload\b)/i.test(
+        tag,
+      )
+    ) {
+      continue;
+    }
+    const hrefMatch = tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
+    const href = hrefMatch?.[1];
+    if (href && href.startsWith('/assets/') && href.endsWith('.js')) {
+      entryPaths.add(href);
+    }
+  }
+
+  return Array.from(entryPaths);
 }
 
 function findZodLeaks(assetsDir) {

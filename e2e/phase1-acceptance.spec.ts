@@ -538,6 +538,62 @@ test.describe.serial('Phase 1 §9.1 Full-Link Acceptance', () => {
       mkdirSync(dirname(screenshotPath), { recursive: true });
       await primaryPage.screenshot({ path: screenshotPath, fullPage: true });
     }
+
+    await primaryPage.goto('/skim?bookId=02-law');
+    await expect(primaryPage.locator('.skim-card')).toHaveCount(20);
+    await expect(
+      primaryPage.locator('.skim-card[data-question-id="p1-law-011"]'),
+    ).toBeVisible();
+    await expect(
+      primaryPage.locator('.skim-card[data-question-id="p1-law-020"]'),
+    ).toBeVisible();
+
+    await primaryPage.goto('/me');
+    await primaryPage.getByRole('button', { name: '退出登录' }).click();
+    await expect(
+      primaryPage.getByRole('heading', { name: '游客模式' }),
+    ).toBeVisible();
+
+    await expect
+      .poll(() =>
+        primaryPage.evaluate(async () => {
+          if (!('serviceWorker' in navigator)) {
+            return false;
+          }
+          await navigator.serviceWorker.ready;
+          return Boolean(navigator.serviceWorker.controller);
+        }),
+      )
+      .toBe(true);
+
+    await primaryContext.setOffline(true);
+    try {
+      await primaryPage.goto('/skim?bookId=02-law');
+      await expect(primaryPage.locator('.skim-toolbar')).toBeVisible();
+      await expect(
+        primaryPage.locator('.skim-state-card[role="status"]'),
+      ).toBeHidden();
+
+      for (let num = 11; num <= 20; num += 1) {
+        const paidId = `p1-law-${String(num).padStart(3, '0')}`;
+        await expect(
+          primaryPage.locator(`.skim-card[data-question-id="${paidId}"]`),
+        ).toHaveCount(0);
+      }
+
+      const renderedQuestionIds = await primaryPage
+        .locator('.skim-card')
+        .evaluateAll((nodes) =>
+          nodes
+            .map((node) => node.getAttribute('data-question-id') ?? '')
+            .filter(Boolean),
+        );
+      expect(
+        renderedQuestionIds.filter((id) => /^p1-law-0(1[1-9]|20)$/.test(id)),
+      ).toEqual([]);
+    } finally {
+      await primaryContext.setOffline(false);
+    }
   });
 
   test('7. 390 x 844 zero horizontal overflow sweep across 7 pages and primary overlays', async ({
