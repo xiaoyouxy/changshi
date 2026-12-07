@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from common import (
@@ -9,7 +9,10 @@ from common import (
     PIPELINE_DIR,
     RAW_JSON_PATH,
     TRADITIONAL_CHAR_RE,
-    canonical_stem_key,
+    DedupSignature,
+    build_dedup_signature,
+    core_trigrams,
+    match_near_duplicate,
     normalize_answer_value,
     normalize_stem,
     read_json,
@@ -50,13 +53,51 @@ def answer_richness(answer) -> int:
     return len(str(answer))
 
 
+def _entry_quality_key(entry: dict, preserve_ids: set[str] | None) -> tuple[int, int, int, int]:
+    flags = set(entry["flags"])
+    return (
+        1 if (preserve_ids and entry["sourceId"] in preserve_ids) else 0,
+        answer_richness(entry["answer"]),
+        0 if "traditional_chars" in flags else 1,
+        0 if "option_ref" in flags else 1,
+    )
+
+
+def _index_signature(
+    idx: int,
+    sig: DedupSignature,
+    exact_map: dict[str, int],
+    by_core: dict[str, list[int]],
+    by_ans: dict[str, list[int]],
+    by_neg: dict[str, list[int]],
+    by_trigram: dict[str, list[int]],
+) -> None:
+    exact_map[sig.exact_key] = idx
+    by_core[sig.core_key].append(idx)
+    if sig.norm_answer is not None:
+        by_ans[sig.norm_answer].append(idx)
+    if sig.neg_target_key is not None:
+        by_neg[sig.neg_target_key].append(idx)
+    for tg in core_trigrams(sig.core_key):
+        by_trigram[tg].append(idx)
+
+
 def run_clean(
     raw_path: Path = RAW_JSON_PATH,
     out_dir: Path = PIPELINE_DIR,
+    preserve_ids: set[str] | None = None,
 ) -> dict:
     raw_items = read_json(raw_path)
-    dedup_map: dict[str, dict] = {}
-    dropped_dups: list[dict] = []
+    kept_entries: list[dict] = []
+    kept_sigs: list[DedupSignature] = []
+    exact_map: dict[str, int] = {}
+    by_core: dict[str, list[int]] = defaultdict(list)
+    by_ans: dict[str, list[int]] = defaultdict(list)
+    by_neg: dict[str, list[int]] = defaultdict(list)
+    by_trigram: dict[str, list[int]] = defaultdict(list)
+
+    exact_dups: list[dict] = []
+    near_dups: list[dict] = []
     quote_fixed = 0
 
     for raw in raw_items:
@@ -78,39 +119,75 @@ def run_clean(
             "answer": answer,
             "flags": flags,
         }
+        sig = build_dedup_signature(stem, answer)
 
-        key = canonical_stem_key(stem)
-        existing = dedup_map.get(key)
-        if existing is None:
-            dedup_map[key] = entry
+        matched_idx = exact_map.get(sig.exact_key)
+        match_reason: str | None = "exact" if matched_idx is not None else None
+
+        if matched_idx is None:
+            cand_indices: set[int] = set()
+            cand_indices.update(by_core.get(sig.core_key, ()))
+            if sig.norm_answer is not None:
+                cand_indices.update(by_ans.get(sig.norm_answer, ()))
+            if sig.neg_target_key is not None:
+                cand_indices.update(by_neg.get(sig.neg_target_key, ()))
+            tg_counts: Counter[int] = Counter()
+            for tg in core_trigrams(sig.core_key):
+                for prev_idx in by_trigram.get(tg, ()):
+                    tg_counts[prev_idx] += 1
+            for prev_idx, cnt in tg_counts.items():
+                if cnt >= 3:
+                    cand_indices.add(prev_idx)
+
+            for prev_idx in sorted(cand_indices):
+                reason = match_near_duplicate(kept_sigs[prev_idx], sig)
+                if reason is not None:
+                    matched_idx = prev_idx
+                    match_reason = reason
+                    break
+
+        if matched_idx is None:
+            new_idx = len(kept_entries)
+            kept_entries.append(entry)
+            kept_sigs.append(sig)
+            _index_signature(new_idx, sig, exact_map, by_core, by_ans, by_neg, by_trigram)
             continue
 
-        if answer_richness(entry["answer"]) > answer_richness(existing["answer"]):
-            dropped_dups.append({
-                "droppedId": existing["sourceId"],
-                "keptId": entry["sourceId"],
-                "stem": entry["stem"],
-            })
-            dedup_map[key] = entry
+        existing = kept_entries[matched_idx]
+        if _entry_quality_key(entry, preserve_ids) > _entry_quality_key(existing, preserve_ids):
+            kept_entries[matched_idx] = entry
+            kept_sigs[matched_idx] = sig
+            _index_signature(matched_idx, sig, exact_map, by_core, by_ans, by_neg, by_trigram)
+            kept_item, dropped_item = entry, existing
         else:
-            dropped_dups.append({
-                "droppedId": entry["sourceId"],
-                "keptId": existing["sourceId"],
-                "stem": existing["stem"],
-            })
+            kept_item, dropped_item = existing, entry
 
-    cleaned = list(dedup_map.values())
+        dup_record = {
+            "kind": "exact" if match_reason == "exact" else "near",
+            "reason": match_reason,
+            "droppedId": dropped_item["sourceId"],
+            "keptId": kept_item["sourceId"],
+            "stem": kept_item["stem"],
+            "droppedStem": dropped_item["stem"],
+        }
+        if match_reason == "exact":
+            exact_dups.append(dup_record)
+        else:
+            near_dups.append(dup_record)
+
+    cleaned = kept_entries
     out_path = out_dir / "01_cleaned.json"
     write_json(out_path, cleaned)
 
     flag_counts = Counter(f for item in cleaned for f in item["flags"])
     type_counts = Counter(item["rawType"] for item in cleaned)
+    total_dups = len(exact_dups) + len(near_dups)
 
     report_lines = [
         "# 阶段 1：清洗与去重报告",
         "",
         f"- 原始输入：{len(raw_items)} 题",
-        f"- 去重后留存：{len(cleaned)} 题（合并重复题干 {len(dropped_dups)} 题）",
+        f"- 去重后留存：{len(cleaned)} 题（合并重复题干 {total_dups} 题：精确重复 {len(exact_dups)} 题，近重复 {len(near_dups)} 题）",
         f"- 引号规范修复：{quote_fixed} 题",
         "- 题型分布：" + "，".join(f"{k} {v}" for k, v in type_counts.most_common()),
         "",
@@ -118,11 +195,18 @@ def run_clean(
         "",
         *(f"- `{k}`：{v} 题" for k, v in flag_counts.most_common()),
         "",
-        "## 合并的重复题干",
+        "## 合并的精确重复题干",
         "",
         *(
             f"- 保留 `#{d['keptId']}`，合并 `#{d['droppedId']}`：{d['stem']}"
-            for d in dropped_dups
+            for d in exact_dups
+        ),
+        "",
+        "## 合并的近重复题干",
+        "",
+        *(
+            f"- [{d['reason']}] 保留 `#{d['keptId']}`（{d['stem']}），合并 `#{d['droppedId']}`（{d['droppedStem']}）"
+            for d in near_dups
         ),
         "",
     ]
@@ -133,7 +217,9 @@ def run_clean(
     return {
         "rawCount": len(raw_items),
         "cleanedCount": len(cleaned),
-        "droppedDups": len(dropped_dups),
+        "droppedDups": total_dups,
+        "droppedExactDups": len(exact_dups),
+        "droppedNearDups": len(near_dups),
         "quoteFixed": quote_fixed,
         "flagCounts": dict(flag_counts),
         "outPath": str(out_path),

@@ -9,8 +9,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from common import (
+    DANGLING_CHOICE_RE,
     OPTION_REF_RE,
     PIPELINE_DIR,
+    RAW_SEPARATOR_RE,
     normalize_stem,
     normalize_text,
     read_json,
@@ -434,6 +436,88 @@ def run_api_conversion(
         "cachedCount": len(cache),
         "remaining": remaining,
         "errors": errors,
+    }
+
+
+def _is_safe_passthrough_item(item: dict) -> bool:
+    if item.get("passthroughEligible") is not True:
+        return False
+    target_type = item.get("targetType")
+    if target_type not in ("judge", "recall"):
+        return False
+    if item.get("needsLawReview"):
+        return False
+    raw_stem = str(item.get("stem", ""))
+    stem = normalize_stem(raw_stem)
+    if len(raw_stem.strip()) < 5 or len(stem) < 5:
+        return False
+    if RAW_SEPARATOR_RE.search(raw_stem) or DANGLING_CHOICE_RE.search(raw_stem):
+        return False
+    answer = item.get("answer")
+    if target_type == "judge":
+        return isinstance(answer, bool)
+    if OPTION_REF_RE.search(raw_stem) or OPTION_REF_RE.search(stem):
+        return False
+    return isinstance(answer, str) and bool(normalize_text(answer))
+
+
+def fill_passthrough(out_dir: Path = PIPELINE_DIR) -> dict:
+    selected = read_json(out_dir / "02_selected.json")
+    selected_by_id = {x["id"]: x for x in selected}
+    cache = load_cache(out_dir)
+
+    filled = 0
+    filled_by_type: Counter = Counter()
+
+    for item in selected:
+        qid = item["id"]
+        if qid in cache:
+            continue
+        if not _is_safe_passthrough_item(item):
+            continue
+
+        target_type = item["targetType"]
+        if target_type == "judge":
+            ans = bool(item["answer"])
+            raw_entry = {
+                "id": qid,
+                "sourceId": item["sourceId"],
+                "type": "judge",
+                "stem": item["stem"],
+                "options": ["对", "错"],
+                "answer": ans,
+                "explanation": f"本题为常识判断题，参考答案为「{'对' if ans else '错'}」（出处：{item['sourceRef']}）。",
+                "lawVerified": True,
+                "revision": None,
+            }
+        else:
+            ans_str = str(item["answer"])
+            raw_entry = {
+                "id": qid,
+                "sourceId": item["sourceId"],
+                "type": "recall",
+                "stem": item["stem"],
+                "options": None,
+                "answer": ans_str,
+                "explanation": f"参考答案：{ans_str}（出处：{item['sourceRef']}，适用于翻卡自测与考前速览）。",
+                "lawVerified": True,
+                "revision": None,
+            }
+
+        normalized = normalize_and_validate_converted(raw_entry, selected_by_id)
+        cache[qid] = normalized
+        filled += 1
+        filled_by_type[target_type] += 1
+
+    if filled > 0:
+        save_cache(cache, out_dir)
+
+    remaining = sum(1 for item in selected if item["id"] not in cache)
+    return {
+        "filled": filled,
+        "filledByType": dict(filled_by_type),
+        "cachedCount": len(cache),
+        "remainingForLlm": remaining,
     }
 
 

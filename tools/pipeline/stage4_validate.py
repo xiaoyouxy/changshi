@@ -5,13 +5,39 @@ from pathlib import Path
 from common import (
     BOOKS_CATALOG,
     CURATED_DIR,
+    DANGLING_CHOICE_RE,
     OPTION_REF_RE,
     PIPELINE_DIR,
+    RAW_SEPARATOR_RE,
+    build_dedup_signature,
     canonical_stem_key,
+    find_near_duplicate_pairs,
     read_json,
     write_json,
 )
 from stage3_mcq import load_cache
+
+
+def _semantic_answer_for_dedup(question: dict):
+    qtype = question["type"]
+    answer = question["answer"]
+    options = question.get("options")
+    if qtype == "single":
+        if isinstance(options, list) and isinstance(answer, int) and not isinstance(answer, bool) and 0 <= answer < len(options):
+            return str(options[answer])
+        return None
+    if qtype == "judge":
+        return answer if isinstance(answer, bool) else None
+    if qtype == "recall":
+        return answer if isinstance(answer, str) else None
+    if qtype == "multi":
+        if (
+            isinstance(options, list)
+            and isinstance(answer, list)
+            and all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(options) for i in answer)
+        ):
+            return "、".join(str(options[i]) for i in sorted(answer))
+    return None
 
 
 def run_validate_and_build(
@@ -52,7 +78,7 @@ def run_validate_and_build(
 
         if not stem or len(stem) < 5:
             errors.append(f"{qid}: 题干过短或为空")
-        if "->" in stem or "答：" in stem:
+        if RAW_SEPARATOR_RE.search(stem):
             errors.append(f"{qid}: 题干残留原始分隔符")
         if '"' in stem:
             warnings.append(f"{qid}: 题干含半角引号")
@@ -83,6 +109,8 @@ def run_validate_and_build(
         elif qtype == "recall":
             if OPTION_REF_RE.search(stem):
                 errors.append(f"{qid}: 问答题不得保留“下列/以下/哪一项”等选项指代措辞")
+            if DANGLING_CHOICE_RE.search(stem):
+                errors.append(f"{qid}: 问答题题干残留残缺选项标记")
             if not isinstance(answer, str) or not answer.strip():
                 errors.append(f"{qid}: 问答题 answer 必须为非空字符串")
         elif qtype == "multi":
@@ -130,6 +158,16 @@ def run_validate_and_build(
 
         questions.append(question_record)
 
+    sig_items = [
+        (q["id"], build_dedup_signature(q["stem"], _semantic_answer_for_dedup(q)))
+        for q in questions
+    ]
+    near_dup_errors, near_dup_warnings = find_near_duplicate_pairs(sig_items)
+    for prev_id, cur_id, reason in near_dup_errors:
+        errors.append(f"{cur_id}: 与 {prev_id} 存在高置信度近重复（{reason}）")
+    for prev_id, cur_id, reason in near_dup_warnings:
+        warnings.append(f"{cur_id}: 与 {prev_id} 存在疑似近重复（{reason}）")
+
     question_by_id = {q["id"]: q for q in questions}
     for mrev in manual_revisions:
         rid = mrev["id"]
@@ -161,6 +199,7 @@ def run_validate_and_build(
         f"- 校验模式：{'部分预览 (--allow-partial)' if allow_partial else '全量严格发布'}",
         f"- 通过题目数：{len(questions)} / {len(selected)}",
         f"- 修订记录数：{len(revisions)}",
+        f"- 跨册近重复检查：阻断 {len(near_dup_errors)} 对，告警 {len(near_dup_warnings)} 对",
         f"- 阻断错误：**{len(errors)}**，警告：{len(warnings)}",
         "- 题型分布：" + ("，".join(f"{k} {v}" for k, v in type_counts.most_common()) or "无"),
         "",
@@ -209,6 +248,8 @@ def run_validate_and_build(
         "revisionCount": len(revisions),
         "errorCount": len(errors),
         "warningCount": len(warnings),
+        "nearDupErrors": len(near_dup_errors),
+        "nearDupWarnings": len(near_dup_warnings),
         "errors": errors[:20],
         "warnings": warnings[:20],
         "reportPath": str(report_path),
