@@ -149,6 +149,61 @@ describe('auth helpers & mailer', () => {
     expect(payload.to).toEqual(['user@example.com']);
     expect(payload.text).toContain('654321');
   });
+
+  it('validates SMTP env requirements and sends email via SMTP transport', async () => {
+    expect(() =>
+      parseEnv({
+        NODE_ENV: 'test',
+        EMAIL_PROVIDER: 'smtp',
+      }),
+    ).toThrow(/SMTP_HOST/);
+
+    const parsed = parseEnv({
+      NODE_ENV: 'test',
+      EMAIL_PROVIDER: 'smtp',
+      SMTP_HOST: 'smtp.gmail.com',
+      SMTP_PORT: '465',
+      SMTP_USER: 'demo@gmail.com',
+      SMTP_PASS: 'abcdefghijklmnop',
+      EMAIL_FROM: '常识校本 <demo@gmail.com>',
+    });
+    expect(parsed.SMTP_SECURE).toBe(true);
+
+    const parsedStartTls = parseEnv({
+      NODE_ENV: 'test',
+      EMAIL_PROVIDER: 'smtp',
+      SMTP_HOST: 'smtp.gmail.com',
+      SMTP_PORT: '587',
+      SMTP_USER: 'demo@gmail.com',
+      SMTP_PASS: 'abcdefghijklmnop',
+    });
+    expect(parsedStartTls.SMTP_SECURE).toBe(false);
+
+    const sendMail = vi.fn().mockResolvedValue({ messageId: 'smtp-1' });
+    const close = vi.fn();
+
+    await sendVerificationEmail(
+      {
+        to: 'candidate@example.com',
+        purpose: 'register',
+        code: '135790',
+        expiresInMinutes: 10,
+      },
+      {
+        config: parsed,
+        smtpTransport: { sendMail, close },
+      },
+    );
+
+    expect(sendMail).toHaveBeenCalledTimes(1);
+    expect(sendMail).toHaveBeenCalledWith({
+      from: '常识校本 <demo@gmail.com>',
+      to: 'candidate@example.com',
+      subject: '常识校本注册验证码',
+      text: expect.stringContaining('135790'),
+    });
+    expect(close).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('auth HTTP routes, session middleware, and rate limits', () => {

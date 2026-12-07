@@ -1,4 +1,5 @@
 import type { EmailCodePurpose } from '@changshi/shared/schemas';
+import nodemailer from 'nodemailer';
 import { type Env, env } from '../env.js';
 
 export interface VerificationEmailMessage {
@@ -10,9 +11,30 @@ export interface VerificationEmailMessage {
 
 export type MailerListener = (message: VerificationEmailMessage) => void;
 
+export interface SmtpMailPayload {
+  readonly from: string;
+  readonly to: string;
+  readonly subject: string;
+  readonly text: string;
+}
+
+export interface SmtpTransportLike {
+  sendMail(payload: SmtpMailPayload): Promise<unknown>;
+  close?(): void;
+}
+
+export type MailerConfig = Pick<
+  Env,
+  'EMAIL_PROVIDER' | 'RESEND_API_KEY' | 'EMAIL_FROM'
+> &
+  Partial<
+    Pick<Env, 'SMTP_HOST' | 'SMTP_PORT' | 'SMTP_SECURE' | 'SMTP_USER' | 'SMTP_PASS'>
+  >;
+
 export interface SendMailOptions {
-  readonly config?: Pick<Env, 'EMAIL_PROVIDER' | 'RESEND_API_KEY' | 'EMAIL_FROM'>;
+  readonly config?: MailerConfig;
   readonly fetchImpl?: typeof fetch;
+  readonly smtpTransport?: SmtpTransportLike;
 }
 
 const listeners = new Set<MailerListener>();
@@ -66,8 +88,40 @@ export async function sendVerificationEmail(
     return;
   }
 
-  const fetchImpl = options.fetchImpl ?? fetch;
   const { subject, text } = formatEmailCopy(message);
+
+  if (config.EMAIL_PROVIDER === 'smtp') {
+    const port = config.SMTP_PORT ?? 465;
+    const secure = config.SMTP_SECURE ?? port === 465;
+    const transport: SmtpTransportLike =
+      options.smtpTransport ??
+      nodemailer.createTransport({
+        host: config.SMTP_HOST,
+        port,
+        secure,
+        auth: {
+          user: config.SMTP_USER,
+          pass: config.SMTP_PASS,
+        },
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      });
+
+    try {
+      await transport.sendMail({
+        from: config.EMAIL_FROM,
+        to: message.to,
+        subject,
+        text,
+      });
+    } finally {
+      transport.close?.();
+    }
+    return;
+  }
+
+  const fetchImpl = options.fetchImpl ?? fetch;
   const response = await fetchImpl('https://api.resend.com/emails', {
     method: 'POST',
     headers: {

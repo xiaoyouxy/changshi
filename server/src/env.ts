@@ -14,9 +14,14 @@ const RawEnvSchema = z.object({
   SESSION_SECRET: z.string().optional(),
   SESSION_COOKIE_NAME: z.string().min(1).default('cs_session'),
   SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(365).default(30),
-  EMAIL_PROVIDER: z.enum(['console', 'resend']).default('console'),
+  EMAIL_PROVIDER: z.enum(['console', 'resend', 'smtp']).default('console'),
   RESEND_API_KEY: z.string().default(''),
   EMAIL_FROM: z.string().min(1).default('常识校本 <noreply@example.com>'),
+  SMTP_HOST: z.string().default(''),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+  SMTP_SECURE: z.string().optional(),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASS: z.string().default(''),
   ACTIVATION_CODE_PEPPER: z.string().optional(),
   UNLOCK_PRICE_CNY: z.coerce.number().int().min(1).default(29),
   UNLOCK_STORE_NAME: z.string().min(1).default('常识校本官方店'),
@@ -29,6 +34,21 @@ const EnvSchema = RawEnvSchema.superRefine((data, ctx) => {
   const pepper = data.ACTIVATION_CODE_PEPPER?.trim() ?? '';
   const databaseUrl = data.DATABASE_URL?.trim() ?? '';
   const resendApiKey = data.RESEND_API_KEY.trim();
+  const smtpHost = data.SMTP_HOST.trim();
+  const smtpUser = data.SMTP_USER.trim();
+  const smtpPass = data.SMTP_PASS.trim();
+  const smtpSecureRaw = data.SMTP_SECURE?.trim().toLowerCase() ?? '';
+
+  if (
+    smtpSecureRaw.length > 0 &&
+    !['true', 'false', '1', '0'].includes(smtpSecureRaw)
+  ) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['SMTP_SECURE'],
+      message: 'SMTP_SECURE must be true or false',
+    });
+  }
 
   if (data.EMAIL_PROVIDER === 'resend' && resendApiKey.length === 0) {
     ctx.addIssue({
@@ -36,6 +56,30 @@ const EnvSchema = RawEnvSchema.superRefine((data, ctx) => {
       path: ['RESEND_API_KEY'],
       message: 'RESEND_API_KEY is required when EMAIL_PROVIDER=resend',
     });
+  }
+
+  if (data.EMAIL_PROVIDER === 'smtp') {
+    if (smtpHost.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SMTP_HOST'],
+        message: 'SMTP_HOST is required when EMAIL_PROVIDER=smtp',
+      });
+    }
+    if (smtpUser.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SMTP_USER'],
+        message: 'SMTP_USER is required when EMAIL_PROVIDER=smtp',
+      });
+    }
+    if (smtpPass.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SMTP_PASS'],
+        message: 'SMTP_PASS is required when EMAIL_PROVIDER=smtp',
+      });
+    }
   }
 
   if (data.NODE_ENV === 'production') {
@@ -77,6 +121,20 @@ const EnvSchema = RawEnvSchema.superRefine((data, ctx) => {
   EMAIL_PROVIDER: data.EMAIL_PROVIDER,
   RESEND_API_KEY: data.RESEND_API_KEY.trim(),
   EMAIL_FROM: data.EMAIL_FROM,
+  SMTP_HOST: data.SMTP_HOST.trim(),
+  SMTP_PORT: data.SMTP_PORT,
+  SMTP_SECURE: (() => {
+    const raw = data.SMTP_SECURE?.trim().toLowerCase() ?? '';
+    if (raw === 'true' || raw === '1') {
+      return true;
+    }
+    if (raw === 'false' || raw === '0') {
+      return false;
+    }
+    return data.SMTP_PORT === 465;
+  })(),
+  SMTP_USER: data.SMTP_USER.trim(),
+  SMTP_PASS: data.SMTP_PASS.trim(),
   ACTIVATION_CODE_PEPPER:
     data.ACTIVATION_CODE_PEPPER?.trim() || DEV_DEFAULT_ACTIVATION_CODE_PEPPER,
   UNLOCK_PRICE_CNY: data.UNLOCK_PRICE_CNY,
