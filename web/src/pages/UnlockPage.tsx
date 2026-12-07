@@ -16,6 +16,7 @@ import {
   isValidActivationCode,
   normalizeActivationCode,
 } from '@changshi/shared/codes';
+import { ShieldCheckIcon, SparkleIcon } from '../components/Icons';
 import { useAuth } from '../hooks/useAuth';
 import {
   useBooks,
@@ -256,7 +257,12 @@ export function UnlockPage() {
       <section className="unlock-card unlock-card--hero" aria-label="29 元永久买断权益对比">
         <div className="unlock-hero__head">
           <div className="unlock-price">
-            <span className="unlock-price__amount">¥{priceCny}</span>
+            <span className="unlock-price__amount">
+              <span className="unlock-price__sparkle" aria-hidden="true">
+                <SparkleIcon size={18} />
+              </span>
+              <span>¥{priceCny}</span>
+            </span>
             <span className="unlock-price__label">永久买断</span>
             <span className="unlock-price__sub">一次解锁全库</span>
           </div>
@@ -271,6 +277,7 @@ export function UnlockPage() {
 
         <div
           className="unlock-table-wrap"
+          tabIndex={0}
           role="region"
           aria-labelledby={comparisonCaptionId}
         >
@@ -364,7 +371,10 @@ export function UnlockPage() {
           aria-label="已永久解锁"
         >
           <div className="unlock-section-head">
-            <h2 className="unlock-section-title">已永久解锁全库题册</h2>
+            <h2 className="unlock-section-title unlock-section-title--with-icon">
+              <ShieldCheckIcon size={18} className="unlock-unlocked-icon" />
+              <span>已永久解锁全库题册</span>
+            </h2>
             <span className="status-pill status-pill--ok">永久生效</span>
           </div>
           <p className="unlock-unlocked-desc">

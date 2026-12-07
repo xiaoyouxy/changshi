@@ -4,7 +4,9 @@ import {
   useState,
   type FormEvent,
 } from 'react';
+import { m, useReducedMotion } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router';
+import { CheckCircleIcon, SparkleIcon } from '../components/Icons';
 import { useAuth } from '../hooks/useAuth';
 import { useStudyProgress } from '../hooks/useStudyProgress';
 import { useSubPageHeader } from '../layouts/SubPageShell';
@@ -65,6 +67,36 @@ function readStoredSummary(): QuizSessionSummary | null {
   }
 }
 
+type MilestoneTone = 'perfect' | 'hot' | 'steady' | 'grow';
+
+interface AccuracyMilestone {
+  readonly minAccuracy: number;
+  readonly label: string;
+  readonly tone: MilestoneTone;
+}
+
+const DEFAULT_ACCURACY_MILESTONE: AccuracyMilestone = {
+  minAccuracy: 0,
+  label: '越错越牢',
+  tone: 'grow',
+};
+
+const ACCURACY_MILESTONES: readonly AccuracyMilestone[] = [
+  { minAccuracy: 100, label: '全对满分', tone: 'perfect' },
+  { minAccuracy: 80, label: '状态火热', tone: 'hot' },
+  { minAccuracy: 60, label: '稳步推进', tone: 'steady' },
+  DEFAULT_ACCURACY_MILESTONE,
+];
+
+function getAccuracyMilestone(accuracyPercent: number): AccuracyMilestone {
+  for (const item of ACCURACY_MILESTONES) {
+    if (accuracyPercent >= item.minAccuracy) {
+      return item;
+    }
+  }
+  return DEFAULT_ACCURACY_MILESTONE;
+}
+
 function formatDuration(elapsedMs: number): string {
   const totalSeconds = Math.max(1, Math.round(elapsedMs / 1000));
   const minutes = Math.floor(totalSeconds / 60);
@@ -84,6 +116,7 @@ export function SummaryPage() {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
   const auth = useAuth();
   const { guestReviewCount } = useStudyProgress();
 
@@ -137,7 +170,22 @@ export function SummaryPage() {
       ? Math.min(1, Math.max(0, summary.correctCount / summary.totalCount))
       : 0;
   const accuracyPercent = Math.round(accuracyRatio * 100);
+  const milestone = getAccuracyMilestone(accuracyPercent);
   const strokeDashoffset = RING_CIRCUMFERENCE * (1 - accuracyRatio);
+  const scoreMetrics = [
+    {
+      label: '答对题数',
+      value: `${summary.correctCount}/${summary.totalCount}`,
+    },
+    {
+      label: '最高连对',
+      value: String(summary.maxStreak),
+    },
+    {
+      label: '本组用时',
+      value: summary.elapsedMs > 0 ? formatDuration(summary.elapsedMs) : '--',
+    },
+  ] as const;
 
   const scheduleTotal =
     summary.reviewSchedule.todayCount +
@@ -224,13 +272,33 @@ export function SummaryPage() {
   return (
     <div className="summary-page">
       <header className="summary-header">
-        <h1 className="summary-header__title">本组完成</h1>
+        <div className="summary-header__lead">
+          <h1 className="summary-header__title">本组完成</h1>
+          <span
+            className={`summary-milestone summary-milestone--${milestone.tone}`}
+          >
+            <SparkleIcon size={12} className="summary-milestone__icon" />
+            <span>{milestone.label}</span>
+          </span>
+        </div>
         <span className="summary-header__tag">
           {summary.bookName ?? `${summary.totalCount} 题结算`}
         </span>
       </header>
 
-      <section className="summary-score-card" aria-label="本组成绩与复习排期">
+      <m.section
+        className="summary-score-card"
+        aria-label="本组成绩与复习排期"
+        initial={
+          prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }
+        }
+        animate={
+          prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
+        }
+        transition={
+          prefersReducedMotion ? undefined : { duration: 0.22, ease: 'easeOut' }
+        }
+      >
         <div className="summary-score-top">
           <div
             className="summary-ring"
@@ -250,37 +318,52 @@ export function SummaryPage() {
                 cy="34"
                 r={RING_RADIUS}
               />
-              <circle
+              <m.circle
                 className="summary-ring__progress"
                 cx="34"
                 cy="34"
                 r={RING_RADIUS}
                 strokeDasharray={RING_CIRCUMFERENCE}
                 strokeDashoffset={strokeDashoffset}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { strokeDashoffset: RING_CIRCUMFERENCE }
+                }
+                animate={
+                  prefersReducedMotion ? undefined : { strokeDashoffset }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : { duration: 0.52, ease: 'easeOut' }
+                }
               />
             </svg>
             <span className="summary-ring__label">{accuracyPercent}%</span>
           </div>
 
           <div className="summary-metrics">
-            <div className="summary-metric">
-              <span className="summary-metric__value">
-                {summary.correctCount}/{summary.totalCount}
-              </span>
-              <span className="summary-metric__label">答对题数</span>
-            </div>
-            <div className="summary-metric">
-              <span className="summary-metric__value">{summary.maxStreak}</span>
-              <span className="summary-metric__label">最高连对</span>
-            </div>
-            <div className="summary-metric">
-              <span className="summary-metric__value">
-                {summary.elapsedMs > 0
-                  ? formatDuration(summary.elapsedMs)
-                  : '--'}
-              </span>
-              <span className="summary-metric__label">本组用时</span>
-            </div>
+            {scoreMetrics.map((metric, idx) => (
+              <m.div
+                key={metric.label}
+                className="summary-metric"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }
+                }
+                animate={
+                  prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : { duration: 0.18, delay: 0.05 + idx * 0.04, ease: 'easeOut' }
+                }
+              >
+                <span className="summary-metric__value">{metric.value}</span>
+                <span className="summary-metric__label">{metric.label}</span>
+              </m.div>
+            ))}
           </div>
         </div>
 
@@ -324,7 +407,7 @@ export function SummaryPage() {
             </span>
           </div>
         </div>
-      </section>
+      </m.section>
 
       {auth.isAuthenticated ? (
         <section
@@ -332,7 +415,10 @@ export function SummaryPage() {
           role="status"
           aria-label="云端同步状态"
         >
-          <span>已同步至云端账号 · 换设备进度不丢</span>
+          <span className="summary-synced-strip__lead">
+            <CheckCircleIcon size={16} className="summary-synced-strip__icon" />
+            <span>已同步至云端账号 · 换设备进度不丢</span>
+          </span>
           {mergedCount !== null && mergedCount > 0 ? (
             <span className="summary-synced-strip__meta">
               已合并 {mergedCount} 条

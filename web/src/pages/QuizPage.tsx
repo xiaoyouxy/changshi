@@ -16,6 +16,12 @@ import type {
   QuestionRevision,
   ReviewRating,
 } from '@changshi/shared/schemas';
+import {
+  CheckCircleIcon,
+  CloseIcon,
+  FlameIcon,
+  XCircleIcon,
+} from '../components/Icons';
 import { RevisionDiffBlock } from '../components/RevisionDiffBlock';
 import { useAllCachedQuestions, useBookQuestions, useBooks } from '../hooks/useBooks';
 import { usePreferences } from '../hooks/usePreferences';
@@ -64,6 +70,35 @@ function parseQuizMode(raw: string | null): QuizModeParam {
     return raw;
   }
   return 'quiz';
+}
+
+type OptionFeedbackState =
+  | 'idle'
+  | 'selected-correct'
+  | 'revealed-correct'
+  | 'selected-wrong'
+  | 'dim';
+
+const OPTION_STATE_CLASS: Readonly<Record<OptionFeedbackState, string>> = {
+  idle: '',
+  'selected-correct': 'quiz-option--correct quiz-option--pop',
+  'revealed-correct': 'quiz-option--correct',
+  'selected-wrong': 'quiz-option--wrong quiz-option--shake',
+  dim: 'quiz-option--dim',
+};
+
+function resolveOptionFeedbackState(
+  answered: boolean,
+  isSelected: boolean,
+  isCorrect: boolean,
+): OptionFeedbackState {
+  if (!answered) {
+    return 'idle';
+  }
+  if (isCorrect) {
+    return isSelected ? 'selected-correct' : 'revealed-correct';
+  }
+  return isSelected ? 'selected-wrong' : 'dim';
 }
 
 function getQuestionTypeLabel(type: Question['type']): string {
@@ -650,7 +685,7 @@ export function QuizPage() {
             onClick={handleExit}
             aria-label="退出答题"
           >
-            ✕
+            <CloseIcon size={17} />
           </button>
           <div className="quiz-topbar__right">
             <span className="quiz-topbar__counter">--/--</span>
@@ -677,7 +712,7 @@ export function QuizPage() {
             onClick={handleExit}
             aria-label="退出答题"
           >
-            ✕
+            <CloseIcon size={17} />
           </button>
         </header>
         <section className="shell-card quiz-state-card">
@@ -722,7 +757,7 @@ export function QuizPage() {
             onClick={handleExit}
             aria-label="退出答题"
           >
-            ✕
+            <CloseIcon size={17} />
           </button>
         </header>
         <section className="shell-card quiz-state-card">
@@ -783,7 +818,7 @@ export function QuizPage() {
           onClick={handleExit}
           aria-label="退出答题"
         >
-          ✕
+          <CloseIcon size={17} />
         </button>
         <div className="quiz-topbar__right">
           <button
@@ -833,7 +868,7 @@ export function QuizPage() {
                     transition={
                       prefersReducedMotion
                         ? undefined
-                        : { duration: 0.2, ease: 'easeOut' }
+                        : { duration: 0.22, ease: 'easeOut' }
                     }
                   />
                 ) : null}
@@ -847,170 +882,214 @@ export function QuizPage() {
             className="quiz-streak-badge"
             aria-live="polite"
             initial={
-              prefersReducedMotion ? false : { scale: 0.85, opacity: 0 }
+              prefersReducedMotion ? false : { scale: 0.72, opacity: 0 }
             }
             animate={
               prefersReducedMotion ? undefined : { scale: 1, opacity: 1 }
             }
             transition={
-              prefersReducedMotion ? undefined : { duration: 0.18 }
+              prefersReducedMotion
+                ? undefined
+                : { type: 'spring', stiffness: 460, damping: 24 }
             }
           >
-            连对 {streak}
+            <FlameIcon size={13} className="quiz-streak-badge__icon" />
+            <span>连对 {streak}</span>
           </m.span>
         ) : null}
       </div>
 
-      <div className="quiz-body">
-        <section className="quiz-stem-area" aria-label="题目内容">
-          <div className="quiz-meta-row">
-            <span className="quiz-type-tag">
-              {getQuestionTypeLabel(currentQuestion.type)}
-            </span>
-            {currentBookName ? (
-              <span className="quiz-book-tag">{currentBookName}</span>
-            ) : null}
-          </div>
-          <h2 className="quiz-stem">{currentQuestion.stem}</h2>
-        </section>
+      <div
+        className={
+          currentAnswer ? 'quiz-body quiz-body--answered' : 'quiz-body'
+        }
+      >
+        <m.div
+          key={currentQuestion.id}
+          className="quiz-question-stage"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 14 }}
+          animate={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+          transition={
+            prefersReducedMotion ? undefined : { duration: 0.18, ease: 'easeOut' }
+          }
+        >
+          <section className="quiz-stem-area" aria-label="题目内容">
+            <div className="quiz-meta-row">
+              <span className="quiz-type-tag">
+                {getQuestionTypeLabel(currentQuestion.type)}
+              </span>
+              {currentBookName ? (
+                <span className="quiz-book-tag">{currentBookName}</span>
+              ) : null}
+            </div>
+            <h2 className="quiz-stem">{currentQuestion.stem}</h2>
+          </section>
 
-        {currentQuestion.type === 'single' ? (
-          <div className="quiz-options" role="group" aria-label="单选题选项">
-            {currentQuestion.options.map((option, idx) => {
-              const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
-              const isSelected = currentAnswer?.selectedIndex === idx;
-              const isCorrectOption = idx === currentQuestion.answer;
-              const optionClass = currentAnswer
-                ? isCorrectOption
-                  ? 'quiz-option quiz-option--correct'
-                  : isSelected
-                    ? 'quiz-option quiz-option--wrong'
-                    : 'quiz-option quiz-option--dim'
-                : 'quiz-option';
-              return (
-                <button
-                  key={`${currentQuestion.id}-${idx}`}
-                  type="button"
-                  className={optionClass}
-                  disabled={Boolean(currentAnswer)}
-                  onClick={() =>
-                    commitAnswer(
-                      currentQuestion,
-                      idx === currentQuestion.answer,
-                      { selectedIndex: idx },
-                    )
-                  }
-                >
-                  <span className="quiz-option__letter">{letter}</span>
-                  <span className="quiz-option__text">{option}</span>
-                  {currentAnswer && isCorrectOption ? (
-                    <span className="quiz-option__mark" aria-hidden="true">
-                      ✓
-                    </span>
-                  ) : currentAnswer && isSelected ? (
-                    <span className="quiz-option__mark" aria-hidden="true">
-                      ✕
-                    </span>
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-        ) : currentQuestion.type === 'judge' ? (
-          <div className="quiz-judge-grid" role="group" aria-label="判断题选项">
-            {(
-              [
-                { label: '对', value: true },
-                { label: '错', value: false },
-              ] as const
-            ).map((choice) => {
-              const isSelected = currentAnswer?.selectedBool === choice.value;
-              const isCorrectChoice = choice.value === currentQuestion.answer;
-              const judgeClass = currentAnswer
-                ? isCorrectChoice
-                  ? 'quiz-option quiz-judge-btn quiz-option--correct'
-                  : isSelected
-                    ? 'quiz-option quiz-judge-btn quiz-option--wrong'
-                    : 'quiz-option quiz-judge-btn quiz-option--dim'
-                : 'quiz-option quiz-judge-btn';
-              return (
-                <button
-                  key={choice.label}
-                  type="button"
-                  className={judgeClass}
-                  disabled={Boolean(currentAnswer)}
-                  onClick={() =>
-                    commitAnswer(
-                      currentQuestion,
-                      choice.value === currentQuestion.answer,
-                      { selectedBool: choice.value },
-                    )
-                  }
-                >
-                  {choice.label}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="quiz-recall-area">
-            {currentQuestion.type === 'multi' ? (
-              <ul className="quiz-multi-list" aria-label="多选题候选选项">
-                {currentQuestion.options.map((opt, idx) => (
-                  <li key={opt} className="quiz-multi-item">
-                    <span className="quiz-option__letter">
-                      {OPTION_LETTERS[idx] ?? String(idx + 1)}
-                    </span>
-                    <span>{opt}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-
-            {!revealedRecall && !currentAnswer ? (
-              <button
-                type="button"
-                className="quiz-reveal-btn"
-                onClick={() => setRevealedRecall(true)}
-              >
-                查看参考答案
-              </button>
-            ) : (
-              <>
-                <div className="quiz-recall-answer">
-                  <span className="quiz-recall-answer__label">参考答案</span>
-                  <p className="quiz-recall-answer__text">
-                    {formatQuestionAnswerText(currentQuestion)}
-                  </p>
-                </div>
-                {!currentAnswer ? (
-                  <div
-                    className="quiz-self-rate-grid"
-                    role="group"
-                    aria-label="翻卡自评"
+          {currentQuestion.type === 'single' ? (
+            <div className="quiz-options" role="group" aria-label="单选题选项">
+              {currentQuestion.options.map((option, idx) => {
+                const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
+                const isSelected = currentAnswer?.selectedIndex === idx;
+                const isCorrectOption = idx === currentQuestion.answer;
+                const feedbackState = resolveOptionFeedbackState(
+                  Boolean(currentAnswer),
+                  isSelected,
+                  isCorrectOption,
+                );
+                const modifier = OPTION_STATE_CLASS[feedbackState];
+                const optionClass = modifier
+                  ? `quiz-option ${modifier}`
+                  : 'quiz-option';
+                return (
+                  <button
+                    key={`${currentQuestion.id}-${idx}`}
+                    type="button"
+                    className={optionClass}
+                    disabled={Boolean(currentAnswer)}
+                    onClick={() =>
+                      commitAnswer(
+                        currentQuestion,
+                        idx === currentQuestion.answer,
+                        { selectedIndex: idx },
+                      )
+                    }
                   >
-                    <button
-                      type="button"
-                      className="quiz-self-rate-btn quiz-self-rate-btn--again"
-                      onClick={() => commitAnswer(currentQuestion, false, {})}
-                    >
-                      没记住
-                    </button>
-                    <button
-                      type="button"
-                      className="quiz-self-rate-btn quiz-self-rate-btn--good"
-                      onClick={() => commitAnswer(currentQuestion, true, {})}
-                    >
-                      记住了
-                    </button>
-                  </div>
-                ) : null}
-              </>
-            )}
-          </div>
-        )}
+                    <span className="quiz-option__letter">{letter}</span>
+                    <span className="quiz-option__text">{option}</span>
+                    {currentAnswer && isCorrectOption ? (
+                      <span className="quiz-option__mark" aria-hidden="true">
+                        <CheckCircleIcon size={18} />
+                      </span>
+                    ) : currentAnswer && isSelected ? (
+                      <span className="quiz-option__mark" aria-hidden="true">
+                        <XCircleIcon size={18} />
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : currentQuestion.type === 'judge' ? (
+            <div className="quiz-judge-grid" role="group" aria-label="判断题选项">
+              {(
+                [
+                  { label: '对', value: true },
+                  { label: '错', value: false },
+                ] as const
+              ).map((choice) => {
+                const isSelected = currentAnswer?.selectedBool === choice.value;
+                const isCorrectChoice = choice.value === currentQuestion.answer;
+                const feedbackState = resolveOptionFeedbackState(
+                  Boolean(currentAnswer),
+                  isSelected,
+                  isCorrectChoice,
+                );
+                const modifier = OPTION_STATE_CLASS[feedbackState];
+                const judgeClass = modifier
+                  ? `quiz-option quiz-judge-btn ${modifier}`
+                  : 'quiz-option quiz-judge-btn';
+                return (
+                  <button
+                    key={choice.label}
+                    type="button"
+                    className={judgeClass}
+                    disabled={Boolean(currentAnswer)}
+                    onClick={() =>
+                      commitAnswer(
+                        currentQuestion,
+                        choice.value === currentQuestion.answer,
+                        { selectedBool: choice.value },
+                      )
+                    }
+                  >
+                    <span>{choice.label}</span>
+                    {currentAnswer && isCorrectChoice ? (
+                      <span className="quiz-option__mark" aria-hidden="true">
+                        <CheckCircleIcon size={18} />
+                      </span>
+                    ) : currentAnswer && isSelected ? (
+                      <span className="quiz-option__mark" aria-hidden="true">
+                        <XCircleIcon size={18} />
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="quiz-recall-area">
+              {currentQuestion.type === 'multi' ? (
+                <ul className="quiz-multi-list" aria-label="多选题候选选项">
+                  {currentQuestion.options.map((opt, idx) => (
+                    <li key={opt} className="quiz-multi-item">
+                      <span className="quiz-option__letter">
+                        {OPTION_LETTERS[idx] ?? String(idx + 1)}
+                      </span>
+                      <span>{opt}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
 
-        {currentAnswer ? (
+              {!revealedRecall && !currentAnswer ? (
+                <button
+                  type="button"
+                  className="quiz-reveal-btn"
+                  onClick={() => setRevealedRecall(true)}
+                >
+                  查看参考答案
+                </button>
+              ) : (
+                <>
+                  <div className="quiz-recall-answer">
+                    <span className="quiz-recall-answer__label">参考答案</span>
+                    <p className="quiz-recall-answer__text">
+                      {formatQuestionAnswerText(currentQuestion)}
+                    </p>
+                  </div>
+                  {!currentAnswer ? (
+                    <div
+                      className="quiz-self-rate-grid"
+                      role="group"
+                      aria-label="翻卡自评"
+                    >
+                      <button
+                        type="button"
+                        className="quiz-self-rate-btn quiz-self-rate-btn--again"
+                        onClick={() => commitAnswer(currentQuestion, false, {})}
+                      >
+                        没记住
+                      </button>
+                      <button
+                        type="button"
+                        className="quiz-self-rate-btn quiz-self-rate-btn--good"
+                        onClick={() => commitAnswer(currentQuestion, true, {})}
+                      >
+                        记住了
+                      </button>
+                    </div>
+                  ) : null}
+                </>
+              )}
+            </div>
+          )}
+        </m.div>
+      </div>
+
+      {currentAnswer ? (
+        <m.div
+          key={`drawer-${currentQuestion.id}`}
+          className={
+            currentAnswer.isCorrect
+              ? 'quiz-drawer quiz-drawer--correct'
+              : 'quiz-drawer quiz-drawer--wrong'
+          }
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={
+            prefersReducedMotion ? undefined : { duration: 0.2, ease: 'easeOut' }
+          }
+        >
           <section
             className={
               showWrongRevisionDiff
@@ -1027,7 +1106,12 @@ export function QuizPage() {
                     : 'quiz-verdict quiz-verdict--wrong'
                 }
               >
-                {currentAnswer.isCorrect ? '答对了' : '答错了'}
+                {currentAnswer.isCorrect ? (
+                  <CheckCircleIcon size={18} className="quiz-verdict__icon" />
+                ) : (
+                  <XCircleIcon size={18} className="quiz-verdict__icon" />
+                )}
+                <span>{currentAnswer.isCorrect ? '答对了' : '答错了'}</span>
               </span>
               <span className="quiz-next-due">下次复习：{nextDueText}</span>
             </div>
@@ -1053,20 +1137,22 @@ export function QuizPage() {
               </>
             ) : null}
           </section>
-        ) : null}
-      </div>
 
-      {currentAnswer ? (
-        <footer className="quiz-footer">
-          <button
-            type="button"
-            className="quiz-next-btn"
-            disabled={isFinishing}
-            onClick={() => void handleAdvance()}
-          >
-            {isFinishing ? '结算中…' : isLastQuestion ? '完成本组' : '下一题'}
-          </button>
-        </footer>
+          <footer className="quiz-footer">
+            <button
+              type="button"
+              className={
+                currentAnswer.isCorrect
+                  ? 'quiz-next-btn'
+                  : 'quiz-next-btn quiz-next-btn--wrong'
+              }
+              disabled={isFinishing}
+              onClick={() => void handleAdvance()}
+            >
+              {isFinishing ? '结算中…' : isLastQuestion ? '完成本组' : '下一题'}
+            </button>
+          </footer>
+        </m.div>
       ) : null}
 
       <FullRevisionDialog

@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
+import { FlameIcon, ShieldCheckIcon, TargetIcon } from '../components/Icons';
 import type { ColorScheme, FontSize } from '../db/dexie';
 import { useAuth } from '../hooks/useAuth';
 import { usePreferences } from '../hooks/usePreferences';
@@ -291,6 +292,12 @@ export function MePage() {
 
         <section className="stats-strip" aria-label="核心学习统计">
           <div className="stat-tile">
+            <span
+              className="stat-tile__icon stat-tile__icon--streak"
+              aria-hidden="true"
+            >
+              <FlameIcon size={16} />
+            </span>
             <span className="stat-tile__value">
               {progress.streakDays}
               <span className="stat-tile__unit">天</span>
@@ -298,6 +305,12 @@ export function MePage() {
             <span className="stat-tile__label">连续打卡</span>
           </div>
           <div className="stat-tile">
+            <span
+              className="stat-tile__icon stat-tile__icon--accent"
+              aria-hidden="true"
+            >
+              <ShieldCheckIcon size={16} />
+            </span>
             <span className="stat-tile__value">
               {progress.masteredCount}
               <span className="stat-tile__unit">题</span>
@@ -305,6 +318,12 @@ export function MePage() {
             <span className="stat-tile__label">已掌握</span>
           </div>
           <div className="stat-tile">
+            <span
+              className="stat-tile__icon stat-tile__icon--info"
+              aria-hidden="true"
+            >
+              <TargetIcon size={16} />
+            </span>
             <span className="stat-tile__value">{accuracyPct}%</span>
             <span className="stat-tile__label">正确率</span>
           </div>
@@ -328,12 +347,14 @@ export function MePage() {
                   className="week-chart__col"
                   aria-label={`${day.dayKey} 作答 ${day.total} 题，答对 ${day.correct} 题`}
                 >
-                  <span className="week-chart__count">
+                  <span
+                    className={`week-chart__count${isToday && day.total > 0 ? ' week-chart__count--today' : ''}`}
+                  >
                     {day.total > 0 ? day.total : ''}
                   </span>
                   <div className="week-chart__track" aria-hidden="true">
                     <div
-                      className="week-chart__fill"
+                      className={`week-chart__fill${isToday ? ' week-chart__fill--today' : ''}${day.total <= 0 ? ' week-chart__fill--empty' : ''}`}
                       style={{ height: `${barPct}%` }}
                     />
                   </div>

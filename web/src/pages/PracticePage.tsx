@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { ModeEmblem, SearchIcon, type PracticeModeId } from '../components/Icons';
 import { useBooks } from '../hooks/useBooks';
 import { useOverlays } from '../layouts/TabShell';
 import '../styles/tabs.css';
@@ -7,9 +8,9 @@ import '../styles/tabs.css';
 const QUICK_TOPICS = ['公司法', '刑法', '民法典', '珠峰'] as const;
 
 interface PracticeModeCard {
-  readonly id: string;
+  readonly id: PracticeModeId;
   readonly tag: string;
-  readonly tagTone?: 'default' | 'warn' | 'rev';
+  readonly tagTone?: 'default' | 'warn' | 'rev' | 'info';
   readonly title: string;
   readonly description: string;
   readonly path: '/quiz' | '/skim';
@@ -46,6 +47,7 @@ const PRACTICE_MODES: readonly PracticeModeCard[] = [
   {
     id: 'recall',
     tag: '主动回忆',
+    tagTone: 'info',
     title: '翻卡自测',
     description: '先想后翻 · 记牢问答要点',
     path: '/quiz',
@@ -111,17 +113,7 @@ export function PracticePage() {
             onClick={() => openSearch()}
             aria-label="打开全库考点速查"
           >
-            <svg
-              className="topbar-pill__icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="9" cy="9" r="6" />
-              <path d="M13.5 13.5L17.5 17.5" strokeLinecap="round" />
-            </svg>
+            <SearchIcon size={14} className="topbar-pill__icon" />
             <span>速查</span>
           </button>
         </div>
@@ -166,13 +158,20 @@ export function PracticePage() {
                 ? 'mode-card__tag mode-card__tag--warn'
                 : modeCard.tagTone === 'rev'
                   ? 'mode-card__tag mode-card__tag--rev'
-                  : 'mode-card__tag';
+                  : modeCard.tagTone === 'info'
+                    ? 'mode-card__tag mode-card__tag--info'
+                    : 'mode-card__tag';
             return (
               <Link
                 key={modeCard.id}
                 to={buildModeHref(modeCard, selectedBookId)}
-                className={`mode-card${modeCard.primary ? ' mode-card--primary' : ''}`}
+                className={`mode-card mode-card--${modeCard.id}${modeCard.primary ? ' mode-card--primary' : ''}`}
               >
+                <ModeEmblem
+                  modeId={modeCard.id}
+                  size={18}
+                  className="mode-card__emblem"
+                />
                 <span className={tagClass}>{modeCard.tag}</span>
                 <h2 className="mode-card__title">{modeCard.title}</h2>
                 <p className="mode-card__desc">{modeCard.description}</p>
@@ -191,17 +190,7 @@ export function PracticePage() {
             className="topic-search-trigger"
             onClick={() => openSearch()}
           >
-            <svg
-              className="topbar-pill__icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="9" cy="9" r="6" />
-              <path d="M13.5 13.5L17.5 17.5" strokeLinecap="round" />
-            </svg>
+            <SearchIcon size={15} className="topbar-pill__icon" />
             <span>搜关键词：公司法、刑法、民法典…</span>
           </button>
           <div className="topic-pills" role="group" aria-label="热门考点一键直查">

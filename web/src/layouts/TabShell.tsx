@@ -11,6 +11,7 @@ import {
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import type { AuthUser } from '@changshi/shared/schemas';
 import type { AuthModalMode } from '../components/AuthModal';
+import { TabIcon } from '../components/Icons';
 import type { SearchResultItem } from '../lib/search';
 
 const LazySearchOverlay = lazy(() => import('../components/SearchOverlay'));
@@ -226,7 +227,8 @@ export function TabShell({ tabs }: TabShellProps) {
       <nav className="tabbar" aria-label="主导航">
         {tabs.map((tab) => (
           <NavLink key={tab.to} to={tab.to} end={tab.end} className="tabbar-link">
-            {tab.label}
+            <TabIcon to={tab.to} className="tabbar-link__icon" />
+            <span className="tabbar-link__label">{tab.label}</span>
           </NavLink>
         ))}
       </nav>

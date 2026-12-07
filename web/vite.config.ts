@@ -13,8 +13,8 @@ export default defineConfig({
         lang: 'zh-CN',
         start_url: '/',
         display: 'standalone',
-        theme_color: '#1F5A4C',
-        background_color: '#F4F1EA',
+        theme_color: '#25A36B',
+        background_color: '#F5F8F6',
         icons: [
           {
             src: '/icons/icon-192.png',

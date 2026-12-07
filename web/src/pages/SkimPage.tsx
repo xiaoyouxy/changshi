@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import type { CardStateDto, Question } from '@changshi/shared/schemas';
+import { CheckCircleIcon } from '../components/Icons';
 import { RevisionDiffBlock } from '../components/RevisionDiffBlock';
 import {
   useAllCachedQuestions,
@@ -155,7 +156,10 @@ const SkimCard = memo(function SkimCard({
         <div className="skim-answer-panel">
           <div className="skim-answer-box">
             <div className="skim-answer-box__content">
-              <span className="skim-answer-box__label">参考答案</span>
+              <span className="skim-answer-box__label">
+                <CheckCircleIcon size={15} className="skim-answer-box__icon" />
+                <span>参考答案</span>
+              </span>
               <span className="skim-answer-box__text">{answerText}</span>
             </div>
             <button

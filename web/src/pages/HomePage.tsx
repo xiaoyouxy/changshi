@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import type { BookProgress, BookSummary, DeferProgressResponse } from '@changshi/shared/schemas';
+import { BookEmblem, FlameIcon, SearchIcon } from '../components/Icons';
 import { useAuth } from '../hooks/useAuth';
 import { useBooks } from '../hooks/useBooks';
 import { useStudyProgress } from '../hooks/useStudyProgress';
 import { useOverlays } from '../layouts/TabShell';
 import '../styles/tabs.css';
+
+const DAILY_GOAL = 10;
 
 function getBookBadge(book: BookSummary): {
   readonly label: string;
@@ -96,28 +99,32 @@ export function HomePage() {
       ? `待复 ${queuePreview.dueCount} 题 · 新题 ${queuePreview.newCount} 题`
       : `已掌握 ${progress.masteredCount} 题 · 连续 ${progress.streakDays} 天`;
 
+  const todayCount =
+    progress.dailyCounts[progress.dailyCounts.length - 1]?.total ?? 0;
+  const todayDone = Math.min(DAILY_GOAL, Math.max(0, todayCount));
+  const todayPct = Math.round((todayDone / DAILY_GOAL) * 100);
+
   return (
     <>
       <header className="topbar topbar--tab">
         <h1>常识校本</h1>
         <div className="topbar-actions">
+          {progress.streakDays > 0 ? (
+            <span
+              className="topbar-streak"
+              title={`已连续打卡 ${progress.streakDays} 天`}
+            >
+              <FlameIcon size={13} className="topbar-streak__icon" />
+              <span>{progress.streakDays}天</span>
+            </span>
+          ) : null}
           <button
             type="button"
             className="topbar-pill"
             onClick={() => openSearch()}
             aria-label="打开全库考点速查"
           >
-            <svg
-              className="topbar-pill__icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="9" cy="9" r="6" />
-              <path d="M13.5 13.5L17.5 17.5" strokeLinecap="round" />
-            </svg>
+            <SearchIcon size={14} className="topbar-pill__icon" />
             <span>速查</span>
           </button>
           {auth.isAuthenticated && auth.user ? (
@@ -183,6 +190,24 @@ export function HomePage() {
               <p className="home-hero__sub">
                 按 FSRS 遗忘曲线优先到期复习，通勤 3 分钟刷完一组
               </p>
+              <div className="home-hero__progress">
+                <div
+                  className="home-hero__bar"
+                  role="progressbar"
+                  aria-label="今日学习进度"
+                  aria-valuenow={todayDone}
+                  aria-valuemin={0}
+                  aria-valuemax={DAILY_GOAL}
+                >
+                  <div
+                    className={`home-hero__bar-fill${todayDone === 0 ? ' home-hero__bar-fill--empty' : ''}`}
+                    style={{ width: `${todayPct}%` }}
+                  />
+                </div>
+                <span className="home-hero__progress-text">
+                  {todayDone}/{DAILY_GOAL}
+                </span>
+              </div>
               <div className="home-hero__actions">
                 <Link to="/quiz" className="home-hero__cta">
                   开始今日 10 题
@@ -252,25 +277,33 @@ export function HomePage() {
                         to={`/quiz?bookId=${encodeURIComponent(book.id)}`}
                         className="book-row__main"
                       >
-                        <div className="book-row__top">
-                          <span className="book-row__name">{book.name}</span>
-                          <span className={badge.className}>{badge.label}</span>
-                        </div>
-                        <div className="book-row__meta">
-                          <span>
-                            已掌握 {mastered}/{total} 题
-                          </span>
-                          {book.revisedCount > 0 ? (
-                            <span className="book-row__rev">
-                              修订 {book.revisedCount}
+                        <BookEmblem
+                          bookId={book.id}
+                          sort={book.sort}
+                          size={18}
+                          className="book-row__emblem"
+                        />
+                        <div className="book-row__body">
+                          <div className="book-row__top">
+                            <span className="book-row__name">{book.name}</span>
+                            <span className={badge.className}>{badge.label}</span>
+                          </div>
+                          <div className="book-row__meta">
+                            <span>
+                              已掌握 {mastered}/{total} 题
                             </span>
-                          ) : null}
-                        </div>
-                        <div className="book-row__bar" aria-hidden="true">
-                          <div
-                            className="book-row__bar-fill"
-                            style={{ width: `${pct}%` }}
-                          />
+                            {book.revisedCount > 0 ? (
+                              <span className="book-row__rev">
+                                修订 {book.revisedCount}
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="book-row__bar" aria-hidden="true">
+                            <div
+                              className={`book-row__bar-fill${pct === 0 ? ' book-row__bar-fill--empty' : ''}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
                         </div>
                       </Link>
                       <Link
