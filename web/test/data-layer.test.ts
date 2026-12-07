@@ -1,4 +1,8 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import {
+  onlineManager,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
 import {
   act,
   cleanup,
@@ -28,17 +32,28 @@ import {
   enqueuePendingReview,
   getCachedBooks,
   getCachedQuestions,
+  getGuestDeferOverrides,
   getPreferences,
   listGuestReviews,
   listPendingReviews,
   replaceBookQuestionsCache,
+  saveGuestDeferOverrides,
   syncBooksAndQuestions,
 } from '../src/db/repository';
+import { AUTH_ME_QUERY_KEY, useAuth } from '../src/hooks/useAuth';
+import {
+  bookQuestionsQueryKey,
+  BOOKS_QUERY_KEY,
+  CACHED_QUESTIONS_QUERY_KEY,
+  UNLOCK_CONFIG_QUERY_KEY,
+} from '../src/hooks/useBooks';
 import { usePreferences } from '../src/hooks/usePreferences';
 import {
   applyOptimisticReviewToProgress,
   computeGuestProgressSummary,
   computeNextCardState,
+  PENDING_REVIEWS_QUERY_KEY,
+  SERVER_PROGRESS_QUERY_KEY,
   useStudyProgress,
 } from '../src/hooks/useStudyProgress';
 import {
@@ -147,6 +162,7 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
+  onlineManager.setOnline(true);
   cleanup();
   vi.restoreAllMocks();
   await db.transaction(
@@ -976,5 +992,481 @@ describe('Accessible native <dialog> components & RevisionDiffBlock', () => {
     const dialog = document.querySelector('dialog')!;
     fireEvent.click(dialog);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('displays the newest non-verified revision in SearchOverlay when multiple revisions exist', async () => {
+    const book = makeBook();
+    const qMulti = makeQuestion({
+      id: 'q-multi-rev',
+      revisions: [
+        makeRevision({
+          id: 'rev-old',
+          questionId: 'q-multi-rev',
+          kind: 'law',
+          reason: '旧版法条修订原因',
+          createdAt: '2026-01-01T00:00:00.000Z',
+        }),
+        makeRevision({
+          id: 'rev-latest',
+          questionId: 'q-multi-rev',
+          kind: 'correct',
+          reason: '最新权威勘误修订原因',
+          createdAt: '2026-06-01T00:00:00.000Z',
+        }),
+        makeRevision({
+          id: 'rev-verified',
+          questionId: 'q-multi-rev',
+          kind: 'verified',
+          reason: '二次核验通过记录',
+          createdAt: '2026-12-01T00:00:00.000Z',
+        }),
+      ],
+    });
+    await replaceBookQuestionsCache({
+      book,
+      questions: [qMulti],
+      truncated: false,
+      totalCount: 1,
+      trialLimit: null,
+    });
+
+    render(
+      createElement(SearchOverlay, {
+        open: true,
+        initialQuery: '公司法',
+        onClose: vi.fn(),
+      }),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('最新权威勘误修订原因')).toBeTruthy();
+    });
+    expect(screen.queryByText('旧版法条修订原因')).toBeNull();
+    expect(screen.queryByText('二次核验通过记录')).toBeNull();
+  });
+});
+
+describe('Offline networkMode, logout cache eviction, auto-merge, and guest re-defer regressions', () => {
+  it('evicts paid book questions from QueryClient memory and Dexie on offline logout', async () => {
+    const freeBook = makeBook({
+      id: 'book-free',
+      access: 'free',
+      unlocked: true,
+    });
+    const paidBook = makeBook({
+      id: 'book-paid',
+      name: '02 法律常识',
+      access: 'paid',
+      sort: 2,
+      questionCount: 20,
+      trialLimit: 10,
+      unlocked: true,
+    });
+    const qFree = makeQuestion({ id: 'q-free-1', bookId: 'book-free' });
+    const qPaid11 = makeQuestion({
+      id: 'q-paid-11',
+      bookId: 'book-paid',
+      stem: '付费册第 11 题核心考点',
+      revisions: [],
+    });
+
+    await replaceBookQuestionsCache({
+      book: freeBook,
+      questions: [qFree],
+      truncated: false,
+      totalCount: 1,
+      trialLimit: null,
+    });
+    await replaceBookQuestionsCache({
+      book: paidBook,
+      questions: [qPaid11],
+      truncated: false,
+      totalCount: 1,
+      trialLimit: null,
+    });
+    await enqueuePendingReview({
+      id: '11111111-1111-4111-8111-111111111112',
+      questionId: 'q-paid-11',
+      rating: 3,
+      source: 'solo',
+      reviewedAt: '2026-12-06T08:00:00.000Z',
+    });
+
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(
+      new TypeError('Failed to fetch'),
+    );
+
+    const { queryClient, Wrapper } = createWrapper();
+    queryClient.setQueryData(AUTH_ME_QUERY_KEY, {
+      user: {
+        id: 'user-paid-1',
+        email: 'paid@example.com',
+        maskedEmail: 'pa***@example.com',
+        entitled: true,
+        createdAt: '2026-12-06T00:00:00.000Z',
+      },
+    });
+    queryClient.setQueryData(bookQuestionsQueryKey('book-paid'), {
+      book: paidBook,
+      questions: [qPaid11],
+      truncated: false,
+      totalCount: 1,
+      trialLimit: null,
+    } satisfies BookQuestionsResponse);
+    queryClient.setQueryData(CACHED_QUESTIONS_QUERY_KEY, [qFree, qPaid11]);
+    queryClient.setQueryData(BOOKS_QUERY_KEY, [freeBook, paidBook]);
+    queryClient.setQueryData(SERVER_PROGRESS_QUERY_KEY, {
+      cardStates: [],
+      bookProgress: [],
+      dueCount: 0,
+      masteredCount: 1,
+      streakDays: 1,
+      accuracy: 1,
+      totalReviews: 1,
+      dailyCounts: [],
+    } satisfies ProgressResponse);
+    queryClient.setQueryData(PENDING_REVIEWS_QUERY_KEY, []);
+    queryClient.setQueryData(UNLOCK_CONFIG_QUERY_KEY, {
+      trialLimit: 10,
+      priceYuan: 19.9,
+      purchaseUrl: 'https://example.com',
+      purchaseTip: '提示',
+    });
+
+    let latestAuth!: ReturnType<typeof useAuth>;
+    function AuthProbe() {
+      latestAuth = useAuth();
+      return createElement(
+        'div',
+        null,
+        createElement(
+          'span',
+          { 'data-testid': 'auth-state' },
+          latestAuth.isAuthenticated ? 'in' : 'out',
+        ),
+        createElement(
+          'span',
+          { 'data-testid': 'logging-out' },
+          latestAuth.isLoggingOut ? 'yes' : 'no',
+        ),
+      );
+    }
+
+    onlineManager.setOnline(false);
+    render(createElement(Wrapper, null, createElement(AuthProbe)));
+    expect(screen.getByTestId('auth-state').textContent).toBe('in');
+
+    await act(async () => {
+      await latestAuth.logout();
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId('auth-state').textContent).toBe('out');
+      expect(screen.getByTestId('logging-out').textContent).toBe('no');
+    });
+
+    expect(
+      queryClient.getQueryData(bookQuestionsQueryKey('book-paid')),
+    ).toBeUndefined();
+    expect(
+      queryClient.getQueryCache().findAll({ queryKey: ['book-questions'] }),
+    ).toHaveLength(0);
+    expect(queryClient.getQueryData(CACHED_QUESTIONS_QUERY_KEY)).toBeUndefined();
+    expect(queryClient.getQueryData(BOOKS_QUERY_KEY)).toBeUndefined();
+    expect(queryClient.getQueryData(SERVER_PROGRESS_QUERY_KEY)).toBeUndefined();
+    expect(queryClient.getQueryData(PENDING_REVIEWS_QUERY_KEY)).toBeUndefined();
+    expect(queryClient.getQueryData(UNLOCK_CONFIG_QUERY_KEY)).toBeUndefined();
+
+    expect(await getCachedQuestions('book-paid')).toHaveLength(0);
+    expect(await getCachedQuestions('book-free')).toHaveLength(1);
+    expect(await listPendingReviews()).toHaveLength(0);
+    const booksAfter = await getCachedBooks();
+    expect(booksAfter.find((b) => b.id === 'book-paid')?.unlocked).toBe(false);
+  });
+
+  it('persists and reloads usePreferences in Dexie while offline', async () => {
+    onlineManager.setOnline(false);
+
+    const first = createWrapper();
+    function PrefsOfflineProbe() {
+      const { preferences, isSaving, setDailyNewLimit, setFontSize, setColorScheme } =
+        usePreferences();
+      return createElement(
+        'div',
+        null,
+        createElement('span', { 'data-testid': 'offline-limit' }, String(preferences.dailyNewLimit)),
+        createElement('span', { 'data-testid': 'offline-font' }, preferences.fontSize),
+        createElement('span', { 'data-testid': 'offline-scheme' }, preferences.colorScheme),
+        createElement('span', { 'data-testid': 'offline-saving' }, isSaving ? 'yes' : 'no'),
+        createElement(
+          'button',
+          {
+            type: 'button',
+            onClick: () => {
+              void setDailyNewLimit(35);
+              void setFontSize('large');
+              void setColorScheme('dark');
+            },
+          },
+          '离线保存',
+        ),
+      );
+    }
+
+    const view = render(
+      createElement(first.Wrapper, null, createElement(PrefsOfflineProbe)),
+    );
+    fireEvent.click(screen.getByText('离线保存'));
+
+    await waitFor(async () => {
+      expect(screen.getByTestId('offline-saving').textContent).toBe('no');
+      expect(screen.getByTestId('offline-limit').textContent).toBe('35');
+      expect(await getPreferences()).toEqual({
+        dailyNewLimit: 35,
+        fontSize: 'large',
+        colorScheme: 'dark',
+      });
+    });
+
+    view.unmount();
+
+    const reloaded = createWrapper();
+    render(
+      createElement(reloaded.Wrapper, null, createElement(PrefsOfflineProbe)),
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId('offline-limit').textContent).toBe('35');
+      expect(screen.getByTestId('offline-font').textContent).toBe('large');
+      expect(screen.getByTestId('offline-scheme').textContent).toBe('dark');
+    });
+  });
+
+  it('recomputes guestComputedQuery when re-deferring the exact same question keys offline', async () => {
+    const book = makeBook({
+      id: 'book-free',
+      questionCount: 35,
+    });
+    const questions = Array.from({ length: 35 }, (_, i) =>
+      makeQuestion({
+        id: `q-defer-${String(i + 1).padStart(2, '0')}`,
+        bookId: book.id,
+        revisions: [],
+      }),
+    );
+    await replaceBookQuestionsCache({
+      book,
+      questions,
+      truncated: false,
+      totalCount: 35,
+      trialLimit: null,
+    });
+
+    const oldReviewedAt = new Date(
+      Date.now() - 30 * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    for (let i = 0; i < questions.length; i += 1) {
+      await addGuestReview({
+        id: `10000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+        questionId: questions[i]!.id,
+        rating: 1,
+        source: 'solo',
+        reviewedAt: oldReviewedAt,
+      });
+    }
+
+    const expiredDueAt = new Date(
+      Date.now() - 2 * 60 * 60 * 1000,
+    ).toISOString();
+    const previousDeferredAt = new Date(
+      Date.now() - 5 * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    const initialOverrides: Record<
+      string,
+      { readonly dueAt: string; readonly deferredAt: string }
+    > = {};
+    for (let i = 20; i < 35; i += 1) {
+      initialOverrides[questions[i]!.id] = {
+        dueAt: expiredDueAt,
+        deferredAt: previousDeferredAt,
+      };
+    }
+    await saveGuestDeferOverrides(initialOverrides);
+
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(
+      new TypeError('Failed to fetch'),
+    );
+    onlineManager.setOnline(false);
+
+    const { Wrapper } = createWrapper();
+    let latestProgress!: ReturnType<typeof useStudyProgress>;
+
+    function DeferProbe() {
+      latestProgress = useStudyProgress();
+      return createElement(
+        'div',
+        null,
+        createElement(
+          'span',
+          { 'data-testid': 'guest-due' },
+          String(latestProgress.progress.dueCount),
+        ),
+        createElement(
+          'span',
+          { 'data-testid': 'offer-defer' },
+          latestProgress.shouldOfferDefer ? 'yes' : 'no',
+        ),
+      );
+    }
+
+    render(createElement(Wrapper, null, createElement(DeferProbe)));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('guest-due').textContent).toBe('35');
+      expect(screen.getByTestId('offer-defer').textContent).toBe('yes');
+    });
+
+    let deferOutcome!: Awaited<ReturnType<typeof latestProgress.deferBacklog>>;
+    await act(async () => {
+      deferOutcome = await latestProgress.deferBacklog();
+    });
+
+    expect(deferOutcome.applied).toBe(true);
+    expect(deferOutcome.deferredCount).toBe(15);
+
+    const updatedOverrides = await getGuestDeferOverrides();
+    expect(Object.keys(updatedOverrides).sort()).toEqual(
+      Object.keys(initialOverrides).sort(),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('guest-due').textContent).toBe('20');
+      expect(screen.getByTestId('offer-defer').textContent).toBe('no');
+    });
+  });
+
+  it('auto-merges stranded guestReviews once when an active authenticated session restores', async () => {
+    await addGuestReview({
+      id: 'cccccccc-cccc-4ccc-8ccc-000000000001',
+      questionId: 'q-1',
+      rating: 3,
+      source: 'solo',
+      reviewedAt: '2026-12-06T09:00:00.000Z',
+    });
+    await addGuestReview({
+      id: 'cccccccc-cccc-4ccc-8ccc-000000000002',
+      questionId: 'q-2',
+      rating: 1,
+      source: 'solo',
+      reviewedAt: '2026-12-06T09:01:00.000Z',
+    });
+
+    const mergedProgress: ProgressResponse = {
+      cardStates: [],
+      bookProgress: [],
+      dueCount: 0,
+      masteredCount: 1,
+      streakDays: 1,
+      accuracy: 0.5,
+      totalReviews: 2,
+      dailyCounts: [{ dayKey: '2026-12-06', total: 2, correct: 1 }],
+    };
+
+    let importCalls = 0;
+    let importedIds: string[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url =
+        typeof input === 'string'
+          ? input
+          : input instanceof URL
+            ? input.toString()
+            : input.url;
+      if (url.endsWith('/api/auth/me')) {
+        return new Response(
+          JSON.stringify({
+            user: {
+              id: 'user-restored-1',
+              email: 'restored@example.com',
+              maskedEmail: 're***@example.com',
+              entitled: false,
+              createdAt: '2026-12-06T00:00:00.000Z',
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.endsWith('/api/reviews/import-guest')) {
+        importCalls += 1;
+        const body = JSON.parse(String(init?.body ?? '{}')) as {
+          reviews?: Array<{ id: string }>;
+        };
+        importedIds = (body.reviews ?? []).map((r) => r.id);
+        return new Response(
+          JSON.stringify({
+            importedCount: importedIds.length,
+            skippedCount: 0,
+            progress: mergedProgress,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.endsWith('/api/progress')) {
+        return new Response(
+          JSON.stringify(
+            importCalls > 0
+              ? mergedProgress
+              : {
+                  ...mergedProgress,
+                  totalReviews: 0,
+                  masteredCount: 0,
+                },
+          ),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url.endsWith('/api/books')) {
+        return new Response(JSON.stringify({ books: [] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(null, { status: 304 });
+    });
+
+    const { Wrapper } = createWrapper();
+    function RestoreProbe() {
+      const study = useStudyProgress();
+      return createElement(
+        'div',
+        null,
+        createElement('span', { 'data-testid': 'restore-mode' }, study.mode),
+        createElement(
+          'span',
+          { 'data-testid': 'restore-total' },
+          String(study.progress.totalReviews),
+        ),
+        createElement(
+          'span',
+          { 'data-testid': 'restore-guest-count' },
+          String(study.guestReviewCount),
+        ),
+      );
+    }
+
+    render(createElement(Wrapper, null, createElement(RestoreProbe)));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('restore-mode').textContent).toBe(
+        'authenticated',
+      );
+      expect(screen.getByTestId('restore-total').textContent).toBe('2');
+      expect(screen.getByTestId('restore-guest-count').textContent).toBe('0');
+    });
+
+    expect(importCalls).toBe(1);
+    expect(importedIds).toEqual([
+      'cccccccc-cccc-4ccc-8ccc-000000000001',
+      'cccccccc-cccc-4ccc-8ccc-000000000002',
+    ]);
+    expect(await listGuestReviews()).toHaveLength(0);
   });
 });

@@ -34,6 +34,7 @@ export function useBooks() {
 
   const query = useQuery<BookSummary[]>({
     queryKey: BOOKS_QUERY_KEY,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       try {
@@ -122,6 +123,7 @@ export function useBookQuestions(bookId: string | undefined) {
   const query = useQuery<BookQuestionsResponse>({
     queryKey: bookQuestionsQueryKey(bookId ?? ''),
     enabled: Boolean(bookId),
+    networkMode: 'always',
     queryFn: async () => {
       if (!bookId) {
         throw new Error('bookId is required');
@@ -191,6 +193,7 @@ export function useBookQuestions(bookId: string | undefined) {
 export function useAllCachedQuestions() {
   const query = useQuery<Question[]>({
     queryKey: CACHED_QUESTIONS_QUERY_KEY,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       return repo.getAllCachedQuestionsWithRevisions();

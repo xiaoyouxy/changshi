@@ -27,6 +27,7 @@ export function usePreferences() {
 
   const query = useQuery<UserPreferences>({
     queryKey: PREFERENCES_QUERY_KEY,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       return repo.getPreferences();
@@ -47,6 +48,7 @@ export function usePreferences() {
     Partial<UserPreferences>,
     { previous: UserPreferences }
   >({
+    networkMode: 'always',
     mutationFn: async (patch) => {
       const repo = await import('../db/repository');
       return repo.updatePreferences(patch);
