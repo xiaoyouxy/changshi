@@ -1,5 +1,10 @@
-import { useCallback } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect } from 'react';
+import {
+  type QueryClient,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import type {
   AuthMeResponse,
   AuthUser,
@@ -16,6 +21,7 @@ import {
   authResetPassword,
   authSendCode,
   fetchAuthMe,
+  isApiClientError,
 } from '../lib/api';
 import {
   mergeGuestReviewsIntoAccount,
@@ -23,6 +29,22 @@ import {
 } from '../lib/sync';
 
 export const AUTH_ME_QUERY_KEY = ['auth', 'me'] as const;
+
+const AUTH_SCOPED_QUERY_KEYS = [
+  ['book-questions'],
+  ['cached-questions'],
+  ['books'],
+  ['progress'],
+  ['pending-reviews'],
+  ['unlock', 'config'],
+] as const;
+
+interface SessionGuestMergeEntry {
+  readonly userId: string;
+  readonly status: 'pending' | 'done' | 'failed';
+}
+
+const sessionGuestMergeState = new WeakMap<QueryClient, SessionGuestMergeEntry>();
 
 export interface AuthMutationOutcome {
   readonly user: AuthUser | null;
@@ -41,14 +63,27 @@ export function useAuth() {
 
   const invalidateUserScopedQueries = useCallback(async () => {
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['books'] }),
-      queryClient.invalidateQueries({ queryKey: ['book-questions'] }),
-      queryClient.invalidateQueries({ queryKey: ['cached-questions'] }),
-      queryClient.invalidateQueries({ queryKey: ['progress'] }),
+      ...AUTH_SCOPED_QUERY_KEYS.map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey }),
+      ),
       queryClient.invalidateQueries({ queryKey: ['guest-reviews'] }),
-      queryClient.invalidateQueries({ queryKey: ['pending-reviews'] }),
-      queryClient.invalidateQueries({ queryKey: ['unlock', 'config'] }),
     ]);
+  }, [queryClient]);
+
+  const evictAuthScopedQueries = useCallback(async () => {
+    await Promise.all(
+      AUTH_SCOPED_QUERY_KEYS.map((queryKey) =>
+        queryClient.cancelQueries({ queryKey }),
+      ),
+    );
+    sessionGuestMergeState.delete(queryClient);
+    queryClient.setQueryData<AuthMeResponse>(AUTH_ME_QUERY_KEY, {
+      user: null,
+    });
+    for (const queryKey of AUTH_SCOPED_QUERY_KEYS) {
+      queryClient.removeQueries({ queryKey });
+    }
+    await queryClient.invalidateQueries({ queryKey: ['guest-reviews'] });
   }, [queryClient]);
 
   const sendCodeMutation = useMutation<SendCodeResponse, Error, SendCodeRequest>({
@@ -110,20 +145,24 @@ export function useAuth() {
   });
 
   const logoutMutation = useMutation<void, Error, void>({
+    networkMode: 'always',
     mutationFn: async () => {
       try {
         await authLogout();
+      } catch (error) {
+        if (
+          !isApiClientError(error) ||
+          (!error.isNetworkError && error.status !== 401)
+        ) {
+          throw error;
+        }
       } finally {
         const repo = await import('../db/repository');
         await repo.clearAuthScopedCache();
       }
     },
-    onSuccess: async () => {
-      queryClient.setQueryData<AuthMeResponse>(AUTH_ME_QUERY_KEY, {
-        user: null,
-      });
-      queryClient.removeQueries({ queryKey: ['progress', 'server'] });
-      await invalidateUserScopedQueries();
+    onSettled: async () => {
+      await evictAuthScopedQueries();
     },
   });
 
@@ -141,6 +180,98 @@ export function useAuth() {
   }, [queryClient]);
 
   const user = meQuery.data?.user ?? null;
+  const userId = user?.id ?? null;
+
+  const runAutoMergeGuestReviews = useCallback(
+    async (activeUserId: string) => {
+      const current = sessionGuestMergeState.get(queryClient);
+      if (
+        current &&
+        current.userId === activeUserId &&
+        (current.status === 'pending' || current.status === 'done')
+      ) {
+        return;
+      }
+      sessionGuestMergeState.set(queryClient, {
+        userId: activeUserId,
+        status: 'pending',
+      });
+      try {
+        const repo = await import('../db/repository');
+        const stranded = await repo.listGuestReviews();
+        if (stranded.length === 0) {
+          sessionGuestMergeState.set(queryClient, {
+            userId: activeUserId,
+            status: 'done',
+          });
+          return;
+        }
+        const merged = await mergeGuestReviewsIntoAccount();
+        const latestAuth =
+          queryClient.getQueryData<AuthMeResponse>(AUTH_ME_QUERY_KEY);
+        if (latestAuth?.user?.id !== activeUserId) {
+          return;
+        }
+        sessionGuestMergeState.set(queryClient, {
+          userId: activeUserId,
+          status: 'done',
+        });
+        if (merged.progress) {
+          queryClient.setQueryData(['progress', 'server'], merged.progress);
+        }
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ['progress'] }),
+          queryClient.invalidateQueries({ queryKey: ['guest-reviews'] }),
+          queryClient.invalidateQueries({
+            queryKey: ['guest-defer-overrides'],
+          }),
+        ]);
+      } catch {
+        const latestAuth =
+          queryClient.getQueryData<AuthMeResponse>(AUTH_ME_QUERY_KEY);
+        if (latestAuth?.user?.id === activeUserId) {
+          sessionGuestMergeState.set(queryClient, {
+            userId: activeUserId,
+            status: 'failed',
+          });
+        }
+      }
+    },
+    [queryClient],
+  );
+
+  useEffect(() => {
+    if (!userId) {
+      sessionGuestMergeState.delete(queryClient);
+      return;
+    }
+    if (loginMutation.isPending || registerMutation.isPending) {
+      return;
+    }
+    const current = sessionGuestMergeState.get(queryClient);
+    if (!current || current.userId !== userId) {
+      void runAutoMergeGuestReviews(userId);
+    }
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const handleOnline = () => {
+      const state = sessionGuestMergeState.get(queryClient);
+      if (!state || state.userId !== userId || state.status === 'failed') {
+        void runAutoMergeGuestReviews(userId);
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+    };
+  }, [
+    loginMutation.isPending,
+    queryClient,
+    registerMutation.isPending,
+    runAutoMergeGuestReviews,
+    userId,
+  ]);
 
   return {
     user,

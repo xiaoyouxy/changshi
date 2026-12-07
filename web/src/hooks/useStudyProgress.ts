@@ -386,6 +386,7 @@ export function useStudyProgress() {
 
   const guestReviewsQuery = useQuery<GuestReviewRecord[]>({
     queryKey: GUEST_REVIEWS_QUERY_KEY,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       return repo.listGuestReviews();
@@ -396,6 +397,7 @@ export function useStudyProgress() {
   const guestDeferQuery = useQuery<GuestDeferOverridesMap>({
     queryKey: GUEST_DEFER_QUERY_KEY,
     enabled: !isAuthenticated,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       return repo.getGuestDeferOverrides();
@@ -406,6 +408,7 @@ export function useStudyProgress() {
   const pendingReviewsQuery = useQuery<PendingReviewRecord[]>({
     queryKey: PENDING_REVIEWS_QUERY_KEY,
     enabled: isAuthenticated,
+    networkMode: 'always',
     queryFn: async () => {
       const repo = await import('../db/repository');
       return repo.listPendingReviews();
@@ -417,6 +420,18 @@ export function useStudyProgress() {
   const guestDeferOverrides = guestDeferQuery.data ?? {};
   const pendingReviews = pendingReviewsQuery.data ?? [];
 
+  const guestDeferSignature = useMemo(
+    () =>
+      Object.entries(guestDeferOverrides)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(
+          ([questionId, entry]) =>
+            `${questionId}:${entry.deferredAt}:${entry.dueAt}`,
+        )
+        .join('|'),
+    [guestDeferOverrides],
+  );
+
   const guestComputedQuery = useQuery({
     queryKey: [
       'progress',
@@ -425,9 +440,10 @@ export function useStudyProgress() {
       guestReviews[guestReviews.length - 1]?.id ?? '',
       cachedQuestions.length,
       books.length,
-      Object.keys(guestDeferOverrides).length,
+      guestDeferSignature,
     ],
     enabled: !isAuthenticated,
+    networkMode: 'always',
     queryFn: () =>
       computeGuestProgressSummary({
         questions: cachedQuestions,
@@ -716,7 +732,13 @@ export function useStudyProgress() {
       };
     }
     await repo.saveGuestDeferOverrides(nextOverrides);
-    await queryClient.invalidateQueries({ queryKey: GUEST_DEFER_QUERY_KEY });
+    queryClient.setQueryData(GUEST_DEFER_QUERY_KEY, nextOverrides);
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: GUEST_DEFER_QUERY_KEY }),
+      queryClient.invalidateQueries({
+        queryKey: ['progress', 'guest-computed'],
+      }),
+    ]);
 
     return {
       deferredCount: plan.updates.length,
